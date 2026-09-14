@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDIATION | 美团骑手经验共享与即时配送协同系统</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        meituan: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            brand: '#ffd101', // Official Meituan Yellow Accent
+                            brandHover: '#f5c400',
+                            dark: '#1e2022'
+                        },
+                        mono: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        accent: {
+                            orange: '#ea580c',
+                            amber: '#d97706',
+                            cyan: '#0284c7',
+                            blue: '#2563eb'
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .shadow-float {
+            box-shadow: 0 10px 25px -5px rgba(255, 209, 1, 0.4), 0 8px 10px -6px rgba(15, 23, 42, 0.3);
+        }
+
+        .theme-orb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .theme-orb:hover {
+            transform: scale(1.35);
+        }
+
+        /* ============================================================
+           GLOBAL DARK MODE OVERRIDES
+           Light PRD page surfaces remapped to dark theme when <html class="dark">
+           ============================================================ */
+        html.dark body {
+            background-color: #0a0a0a;
+            color: #ededed;
+        }
+
+        /* Light surfaces → dark surfaces */
+        html.dark .bg-white { background-color: #161616 !important; }
+        html.dark .bg-mono-50 { background-color: #1b1b1b !important; }
+        html.dark .bg-mono-100 { background-color: #262626 !important; }
+
+        /* Amber callout / blueprint cells → dark amber tint */
+        html.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.08) !important; }
+        html.dark .bg-amber-50\/80 { background-color: rgba(245, 158, 11, 0.12) !important; }
+        html.dark .border-amber-200 { border-color: rgba(217, 119, 6, 0.35) !important; }
+        html.dark .border-amber-300\/80 { border-color: rgba(217, 119, 6, 0.4) !important; }
+        html.dark .bg-meituan-brand\/30 { background-color: rgba(255, 209, 1, 0.45) !important; }
+
+        /* Text on light surfaces → light text */
+        html.dark .text-mono-900 { color: #ededed !important; }
+        html.dark .text-mono-800,
+        html.dark .text-mono-700 { color: #d6d6d6 !important; }
+        html.dark .text-mono-600 { color: #a3a3a3 !important; }
+        html.dark .text-mono-500 { color: #8a8a8a !important; }
+        html.dark .text-amber-700,
+        html.dark .text-amber-800 { color: #fbbf24 !important; }
+
+        /* Borders on light surfaces */
+        html.dark .border-mono-100,
+        html.dark .border-mono-200,
+        html.dark .border-mono-300 { border-color: #2e2e2e !important; }
+
+        /* Solid yellow badges/buttons keep dark text for contrast */
+        html.dark .bg-meituan-brand.text-mono-900 { color: #0f172a !important; }
+
+        /* Phone mockup stays light in both themes (simulated device screen) */
+        html.dark #app-phone-screen {
+            background-color: #f1f5f9 !important;
+            border-color: #475569 !important;
+        }
+        html.dark #app-phone-screen .bg-white { background-color: #ffffff !important; }
+        html.dark #app-phone-screen .text-mono-900,
+        html.dark #app-phone-screen .text-mono-800,
+        html.dark #app-phone-screen .text-mono-700 { color: #1e293b !important; }
+        html.dark #app-phone-screen .text-mono-600 { color: #475569 !important; }
+        html.dark #app-phone-screen .text-mono-500 { color: #64748b !important; }
+        html.dark #app-phone-screen .border-mono-300 { border-color: #cbd5e1 !important; }
+    </style>
+</head>
+<body class="bg-white text-mono-900 font-sans antialiased selection:bg-meituan-brand selection:text-mono-900 relative">
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-mono-950/90 backdrop-blur-md border-b border-mono-200 dark:border-mono-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button onclick="window.location.href='../index.html'" class="inline-flex items-center space-x-1.5 text-xs font-mono text-neutral-600 dark:text-neutral-300 hover:text-accent-orange transition focus:outline-none">
+                    <span class="text-sm">←</span>
+                    <span data-en="Back" data-zh="返回首页">Back</span>
+                </button>
+                <span class="text-mono-300 dark:text-mono-700">|</span>
+                <span class="text-xs font-mono font-semibold tracking-wider truncate max-w-[180px] sm:max-w-none text-mono-900 dark:text-mono-100" data-en="MEDIATION SYSTEM | MEITUAN RIDER PRD" data-zh="MEDIATION | 美团骑手经验共享系统">MEDIATION SYSTEM | MEITUAN RIDER PRD</span>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-mono text-mono-600 dark:text-mono-400">
+                <a href="#overview" class="hover:text-accent-orange transition" data-en="01.OVERVIEW" data-zh="01.概述">01.OVERVIEW</a>
+                <a href="#research" class="hover:text-accent-orange transition" data-en="02.RESEARCH" data-zh="02.用户调研">02.RESEARCH</a>
+                <a href="#ideation" class="hover:text-accent-orange transition" data-en="03.IDEATION" data-zh="03.构思">03.IDEATION</a>
+                <a href="#system" class="hover:text-accent-orange transition" data-en="04.SYSTEM DESIGN" data-zh="04.系统设计">04.SYSTEM DESIGN</a>
+                <a href="#outcomes" class="hover:text-accent-orange transition" data-en="05.OUTCOMES" data-zh="05.成果">05.OUTCOMES</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <!-- Language Switcher -->
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" class="inline-flex items-center space-x-1.5 px-3 py-1 rounded border border-mono-300 dark:border-mono-700 bg-mono-100 dark:bg-mono-900 hover:border-accent-orange text-xs font-mono transition cursor-pointer shadow-sm">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-accent-orange"></i>
+                    <span id="lang-label" class="font-bold">EN / 中</span>
+                </button>
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" title="Switch Light/Dark Theme" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 border border-slate-300 dark:bg-slate-500/60 dark:hover:bg-slate-500/80 dark:border-slate-400/50 flex items-center justify-center transition shadow-sm focus:outline-none">
+                    <!-- Sun icon (light mode) -->
+                    <svg class="dark:hidden w-3 h-3 text-amber-300" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
+                    <!-- Moon icon (dark mode) -->
+                    <svg class="hidden dark:block w-3 h-3 text-white" fill="currentColor" viewBox="0 0 384 512" aria-hidden="true"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.3-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="progress-bar" class="h-[2px] bg-accent-orange w-0 transition-all duration-150"></div>
+    </header>
+
+    <main class="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+
+        <!-- ================= SECTION 01: PROJECT OVERVIEW ================= -->
+        <section id="overview" class="pt-4 space-y-8">
+            <div class="space-y-5">
+                <div class="flex items-center space-x-3 text-mono-600 font-mono text-xs tracking-widest">
+                    <span class="px-2 py-0.5 bg-meituan-brand text-mono-900 font-bold rounded text-[11px] border border-mono-900/10">[ 01. PROJECT OVERVIEW ]</span>
+                    <span>•</span>
+                    <span data-en="BEHAVIOR INFORMATION SHARING MECHANISM" data-zh="骑手经验共享与即时配送协同系统">BEHAVIOR INFORMATION SHARING MECHANISM</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-mono-900 leading-tight uppercase" data-en="MEDIATION: Rider Experience-Sharing & Instant Delivery Optimization System" data-zh="MEDIATION：基于骑手经验共享的即时配送优化系统">
+                    MEDIATION: Rider Experience-Sharing & Instant Delivery Optimization System
+                </h1>
+
+                <p class="text-mono-600 text-base sm:text-lg max-w-4xl leading-relaxed font-light" data-en="A system design project addressing instant delivery bottlenecks. When pure algorithm optimization encounters limits in real-world environments, MEDIATION structures tacit rider domain knowledge and operational friction points into reusable platform data assets for dispatch collaboration." data-zh="聚焦即时配送场景下的信息断层问题。当算法调度在复杂线下环境中逐渐接近优化极限时，MEDIATION 机制通过将骑手在配送过程中积累的隐性经验与现场异常结构化，转化为平台可调用的数据资产，探索从“算法驱动”向“信息协同驱动”演进的可能性。">
+                    A system design project addressing instant delivery bottlenecks. When pure algorithm optimization encounters limits in real-world environments, MEDIATION structures tacit rider domain knowledge and operational friction points into reusable platform data assets for dispatch collaboration.
+                </p>
+
+                <!-- Project Metadata Matrix -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-mono-200 font-mono text-xs">
+                    <div class="p-3.5 bg-mono-50 border border-mono-200 rounded shadow-sm">
+                        <div class="text-mono-500 mb-1 leading-snug" data-en="PROJECT NATURE" data-zh="项目定位">PROJECT NATURE</div>
+                        <div class="text-mono-900 font-bold" data-en="Concept Design & Verification" data-zh="概念设计 / PRD 方案验证">Concept Design & Verification</div>
+                    </div>
+                    <div class="p-3.5 bg-mono-50 border border-mono-200 rounded shadow-sm">
+                        <div class="text-mono-500 mb-1 leading-snug" data-en="MY RESPONSIBILITY" data-zh="个人职责">MY RESPONSIBILITY</div>
+                        <div class="text-mono-900 font-bold" data-en="User Research / System Design / APP Prototyping" data-zh="用户调研 / 系统设计 / APP原型制作">User Research / System Design / APP Prototyping</div>
+                    </div>
+                    <div class="p-3.5 bg-mono-50 border border-mono-200 rounded shadow-sm">
+                        <div class="text-mono-500 mb-1 leading-snug" data-en="METHODOLOGY" data-zh="研究与设计方法">METHODOLOGY</div>
+                        <div class="text-mono-900 font-bold" data-en="Shadowing, Interviews, Service Blueprint" data-zh="跟骑手跑单, 深度访谈, 服务蓝图">Shadowing, Interviews, Service Blueprint</div>
+                    </div>
+                    <div class="p-3.5 bg-mono-50 border border-mono-200 rounded shadow-sm">
+                        <div class="text-mono-500 mb-1 leading-snug" data-en="PROJECT CORE GOAL" data-zh="核心设计目标">PROJECT CORE GOAL</div>
+                        <div class="text-mono-900 font-bold flex items-center space-x-1">
+                            <span class="w-2 h-2 rounded-full bg-meituan-brand"></span>
+                            <span data-en="Tacit Knowledge → Platform Asset" data-zh="骑手隐性经验 → 平台数据资产">Tacit Knowledge → Data Asset</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem Horizon & Interactive Spatial Experience Map Simulator -->
+                <div class="relative w-full bg-mono-900 text-white rounded-lg border border-mono-800 p-6 overflow-hidden shadow-lg space-y-4">
+                    <div class="flex flex-wrap justify-between items-center border-b border-mono-800 pb-4 gap-2 font-mono">
+                        <div>
+                            <div class="text-meituan-brand font-bold text-xs uppercase" data-en="// SPATIAL INFORMATION GAP SIMULATOR" data-zh="// 线下真实配送信息断层与经验地图拟合">// SPATIAL INFORMATION GAP SIMULATOR</div>
+                            <div class="text-mono-400 text-xs mt-0.5" data-en="Click nodes to see how physical bottlenecks invisible to algorithms are digitized via MEDIATION." data-zh="点击下列表土节点，观察算法“看不到”的物理阻碍如何被 MEDIATION 结构化转化。">Click nodes to see how physical bottlenecks invisible to algorithms are digitized via MEDIATION.</div>
+                        </div>
+                        <div class="flex space-x-2 text-[11px]">
+                            <span class="px-2 py-1 bg-mono-800 rounded border border-mono-700 text-mono-300" data-en="Target: Information Synergy" data-zh="目标：信息协同">Target: Information Synergy</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Spatial Node Matrix Canvas -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs pt-2">
+                        <!-- Node 1: Merchant Prep Delay -->
+                        <div id="node-card-1" onclick="selectNode(1)" class="cursor-pointer p-4 bg-mono-800/80 border border-meituan-brand/60 rounded hover:bg-mono-800 transition space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-meituan-brand font-bold" data-en="[ NODE 01: MERCHANT ]" data-zh="[ 节点 01: 商家 ]">[ NODE 01: MERCHANT ]</span>
+                                <i data-lucide="clock" class="w-4 h-4 text-meituan-brand"></i>
+                            </div>
+                            <div class="font-bold text-white text-sm" data-en="Merchant Food Prep Latency" data-zh="商家出餐延迟与积单">Merchant Food Prep Latency</div>
+                            <p class="text-mono-400 text-[11px] leading-relaxed font-sans" data-en="Algorithm assumes fixed prep time. Real situation: Sudden dine-in peak causes 15m delay." data-zh="算法假定固定出餐耗时。实际情况：堂食爆单导致现场隐性积单 15 分钟以上。">Algorithm assumes fixed prep time. Real situation: Sudden dine-in peak causes 15m delay.</p>
+                            <div class="text-[10px] text-meituan-brand bg-meituan-brand/10 p-1.5 rounded border border-meituan-brand/20" data-en="MEDIATION Action: Quick dynamic prep status tag" data-zh="MEDIATION 转化: 一键打标实时出餐异常状态">MEDIATION Action: Quick dynamic prep status tag</div>
+                        </div>
+
+                        <!-- Node 2: Community Gate Restrictions -->
+                        <div id="node-card-2" onclick="selectNode(2)" class="cursor-pointer p-4 bg-mono-800/40 border border-mono-700 rounded hover:bg-mono-800 transition space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-mono-400 font-bold" data-en="[ NODE 02: COMMUNITY ]" data-zh="[ 节点 02: 社区 ]">[ NODE 02: COMMUNITY ]</span>
+                                <i data-lucide="shield-alert" class="w-4 h-4 text-mono-400"></i>
+                            </div>
+                            <div class="font-bold text-white text-sm" data-en="Community Gate Restrictions" data-zh="社区门禁与通行限制">Community Gate Restrictions</div>
+                            <p class="text-mono-400 text-[11px] leading-relaxed font-sans" data-en="Map route stops at gate. Real situation: E-bikes prohibited inside; 400m forced walk." data-zh="地图导航止于园区大门。实际情况：骑行车辆禁止入内，须徒步 400 米进入。">Map route stops at gate. Real situation: E-bikes prohibited inside; 400m forced walk.</p>
+                            <div class="text-[10px] text-mono-400 bg-mono-900 p-1.5 rounded border border-mono-800" data-en="MEDIATION Action: Gate policy & entry point tag" data-zh="MEDIATION 转化: 标注最佳进入入口与步行偏置">MEDIATION Action: Gate policy & entry point tag</div>
+                        </div>
+
+                        <!-- Node 3: Elevator Wait Times -->
+                        <div id="node-card-3" onclick="selectNode(3)" class="cursor-pointer p-4 bg-mono-800/40 border border-mono-700 rounded hover:bg-mono-800 transition space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-mono-400 font-bold" data-en="[ NODE 03: BUILDING ]" data-zh="[ 节点 03: 楼宇 ]">[ NODE 03: BUILDING ]</span>
+                                <i data-lucide="arrow-up-down" class="w-4 h-4 text-mono-400"></i>
+                            </div>
+                            <div class="font-bold text-white text-sm" data-en="Elevator Peak Waiting Time" data-zh="楼宇电梯高峰拥堵">Elevator Peak Waiting Time</div>
+                            <p class="text-mono-400 text-[11px] leading-relaxed font-sans" data-en="Algorithm calculates vertical elevation. Real situation: Lunch peak waiting time >8m." data-zh="算法计算直线垂直高度。实际情况：写字楼午高峰电梯等候耗时超过 8 分钟。">Algorithm calculates vertical elevation. Real situation: Lunch peak waiting time >8m.</p>
+                            <div class="text-[10px] text-mono-400 bg-mono-900 p-1.5 rounded border border-mono-800" data-en="MEDIATION Action: Temporal vertical latency tag" data-zh="MEDIATION 转化: 写字楼高层垂直耗时动态校准">MEDIATION Action: Temporal vertical latency tag</div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Output Display -->
+                    <div id="node-detail-panel" class="p-4 bg-mono-950 border border-mono-800 rounded font-mono text-xs flex flex-col md:flex-row justify-between items-center gap-3">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="database" class="w-5 h-5 text-meituan-brand"></i>
+                            <div>
+                                <span class="text-white font-bold" data-en="CURRENT SPATIAL CONVERTED DATA ASSET:" data-zh="当前选定物理节点所转化为的数据资产：">CURRENT SPATIAL CONVERTED DATA ASSET:</span>
+                                <span id="node-asset-text" class="text-meituan-brand ml-2">动态商家积单延迟标定 + 区域权重动态补偿</span>
+                            </div>
+                        </div>
+                        <div class="text-[11px] text-mono-400" data-en="Fed into Spatial Experience Database for Next Dispatch Loop" data-zh="即时注入区域经验数据库，用于下一次派单与 ETA 修正">Fed into Spatial Experience Database for Next Dispatch Loop</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 02: USER RESEARCH ================= -->
+        <section id="research" class="space-y-8 border-t border-mono-200 pt-16">
+            <div class="flex items-center space-x-2 text-mono-600 font-mono text-xs">
+                <span class="px-2 py-0.5 bg-meituan-brand text-mono-900 font-bold rounded text-[11px] border border-mono-900/10">[ 02. USER RESEARCH ]</span>
+                <span class="text-mono-500 uppercase tracking-widest" data-en="// FIELD STUDY & INSIGHT DEDUCTION" data-zh="// 实地跟跑调研与核心发现">// FIELD STUDY & INSIGHT DEDUCTION</span>
+            </div>
+
+            <!-- Rider Avatar & Voice Quotes Banner -->
+            <div class="p-6 bg-gradient-to-r from-mono-900 via-mono-800 to-mono-900 rounded-lg border border-mono-800 text-white relative overflow-hidden shadow-lg">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+                    <div class="flex items-center space-x-4 shrink-0">
+                        <div class="relative w-28 h-28 sm:w-32 sm:h-32 bg-amber-400/10 border-2 border-meituan-brand/60 rounded-full flex items-center justify-center p-2 opacity-95 shadow-inner">
+                            <svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 100 100">
+                                <path d="M 10,32 C 15,35 30,42 40,43 C 35,32 30,22 42,12 C 52,4 62,8 60,22 C 65,18 72,16 75,22 C 78,28 72,35 62,40 C 75,32 88,38 95,50 C 98,56 90,62 80,63 C 65,65 50,75 38,92 C 32,95 28,92 26,86 C 28,75 22,60 10,32 Z" fill="#FFD101" stroke="#1E2022" stroke-width="3" stroke-linejoin="round" />
+                                <circle cx="70" cy="46" r="4" fill="#FFFFFF" stroke="#1E2022" stroke-width="2" />
+                            </svg>
+                            <span class="absolute -bottom-1 bg-meituan-brand text-mono-900 font-mono text-[10px] font-bold px-2 py-0.5 rounded border border-mono-900/30 uppercase" data-en="Rider Xiao Li" data-zh="骑手“小李”">骑手“小李”</span>
+                        </div>
+                        <div>
+                            <div class="font-mono text-meituan-brand font-bold text-xs uppercase" data-en="// FIELD RIDER DIALOGUE" data-zh="// 配送现场骑手真实心声">// FIELD RIDER DIALOGUE</div>
+                            <h3 class="text-base font-bold text-white font-mono" data-en="Voice from Frontline Rider Xiao Li" data-zh="一线骑手“小李”的声音">Voice from Frontline Rider Xiao Li</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:max-w-2xl font-mono">
+                        <div class="p-3.5 bg-mono-800/90 border-l-4 border-l-meituan-brand border border-mono-700 rounded shadow-md flex items-center">
+                            <p class="text-white text-sm sm:text-base font-medium leading-snug" data-en="&quot;This route doesn't make sense&quot;" data-zh="“这路线根本不合理”">“这路线根本不合理”</p>
+                        </div>
+                        <div class="p-3.5 bg-mono-800/90 border-l-4 border-l-meituan-brand border border-mono-700 rounded shadow-md flex items-center">
+                            <p class="text-white text-sm sm:text-base font-medium leading-snug" data-en="&quot;I can't wait anymore&quot;" data-zh="“我不能再等下去了”">“我不能再等下去了”</p>
+                        </div>
+                        <div class="p-3.5 bg-mono-800/90 border-l-4 border-l-meituan-brand border border-mono-700 rounded shadow-md flex items-center">
+                            <p class="text-white text-sm sm:text-base font-medium leading-snug" data-en="&quot;I need to finish this first&quot;" data-zh="“我得先把单送完”">“我得先把单送完”</p>
+                        </div>
+                        <div class="p-3.5 bg-mono-800/90 border-l-4 border-l-meituan-brand border border-mono-700 rounded shadow-md flex items-center">
+                            <p class="text-white text-sm sm:text-base font-medium leading-snug" data-en="&quot;I still have many orders&quot;" data-zh="“我手头还有好多单”">“我手头还有好多单”</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Methods Overview -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Shadowing Research Card -->
+                <div class="p-6 bg-mono-50 border border-mono-200 rounded-lg space-y-3 shadow-sm">
+                    <div class="flex justify-between items-start font-mono">
+                        <span class="text-xs text-mono-900 font-bold flex items-center space-x-2">
+                            <i data-lucide="bike" class="w-4 h-4 text-mono-800"></i>
+                            <span data-en="1. SHADOWING RESEARCH" data-zh="1. 实地跟骑手跑单 (Shadowing)">1. SHADOWING RESEARCH</span>
+                        </span>
+                        <span class="text-[10px] text-mono-500 font-mono">QUALITATIVE OBSERVATION</span>
+                    </div>
+                    <p class="text-xs text-mono-600 leading-relaxed font-sans" data-en="Rode along with instant delivery riders across peak & off-peak shifts in urban business districts. Directly observed micro-decisions, stress responses, detour maneuvers, and unexpected wait times in offline delivery physical environments." data-zh="在高峰期与非高峰期穿梭于商圈与居民区，跟随骑手完成全流程真实配送。近距离观察骑手在遇到突发堵塞、商户出餐慢、小区封闭等情况下的微观决策、情绪变化与实际阻力。">
+                        Rode along with instant delivery riders across peak & off-peak shifts in urban business districts. Directly observed micro-decisions, stress responses, detour maneuvers, and unexpected wait times in offline delivery physical environments.
+                    </p>
+                </div>
+
+                <!-- In-depth Interviews Card -->
+                <div class="p-6 bg-mono-50 border border-mono-200 rounded-lg space-y-3 shadow-sm">
+                    <div class="flex justify-between items-start font-mono">
+                        <span class="text-xs text-mono-900 font-bold flex items-center space-x-2">
+                            <i data-lucide="users" class="w-4 h-4 text-mono-800"></i>
+                            <span data-en="2. IN-DEPTH INTERVIEWS" data-zh="2. 多方深度访谈 (Interviews)">2. IN-DEPTH INTERVIEWS</span>
+                        </span>
+                        <span class="text-[10px] text-mono-500 font-mono">MULTI-STAKEHOLDER</span>
+                    </div>
+                    <p class="text-xs text-mono-600 leading-relaxed font-sans" data-en="Conducted semi-structured interviews with 3 primary stakeholders: Delivery Riders (pain points & tacit tricks), Merchants (prep bottlenecks & order surges), and End Users (ETA expectations & comms friction)." data-zh="深入访谈三方角色：骑手（探究配送痛点、回避避坑技巧）、商家（出餐高峰瓶颈与接单逻辑）、用户（对 ETA 变动的心理预期与沟通偏好），建立完整的利益相关者痛点全景。">
+                        Conducted semi-structured interviews with 3 primary stakeholders: Delivery Riders (pain points & tacit tricks), Merchants (prep bottlenecks & order surges), and End Users (ETA expectations & comms friction).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Core Findings Breakdown -->
+            <div class="space-y-4">
+                <div class="font-mono text-xs font-bold text-mono-900 uppercase tracking-wider" data-en="Core Field Research Findings (3 Key Insights)" data-zh="核心调研发现 (3 项关键洞察)">Core Field Research Findings (3 Key Insights)</div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-white border border-mono-200 rounded-lg space-y-3 shadow-sm hover:border-meituan-brand transition relative">
+                        <div class="font-mono text-xs text-mono-500 font-bold">[ FINDING 01 ]</div>
+                        <h3 class="text-base font-bold text-mono-900 leading-snug" data-en="Result Visibility vs. Process Blindness" data-zh="平台只能看到结果，无法看到原因">Result Visibility vs. Process Blindness</h3>
+                        <p class="text-xs text-mono-600 leading-relaxed font-sans" data-en="The platform algorithm captures outcome data (order timeout, detour, long wait), but remains completely blind to the underlying cause (e.g., merchant kitchen breakdown or temporary entrance closure)." data-zh="平台调度能够精准捕获结果数据（超时、绕路、停留时长过长），但无法感知背后的真实原因（如商家厨房设备故障、临时物业封闭大门）。导致算法调整缺乏事实支撑。">
+                            The platform algorithm captures outcome data (order timeout, detour, long wait), but remains completely blind to the underlying cause (e.g., merchant kitchen breakdown or temporary entrance closure).
+                        </p>
+                        <div class="pt-2 border-t border-mono-100 font-mono text-[11px] text-mono-800 font-semibold" data-en="Data Void: Outcomes captured, Reasons missing." data-zh="现状：有“结果数据”，无“原因数据”">
+                            Data Void: Outcomes captured, Reasons missing.
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-white border border-mono-200 rounded-lg space-y-3 shadow-sm hover:border-meituan-brand transition relative">
+                        <div class="font-mono text-xs text-mono-500 font-bold">[ FINDING 02 ]</div>
+                        <h3 class="text-base font-bold text-mono-900 leading-snug" data-en="Riders Hold Rich Tacit Knowledge" data-zh="骑手掌握海量经验，但无法被系统记录">Riders Hold Rich Tacit Knowledge</h3>
+                        <p class="text-xs text-mono-600 leading-relaxed font-sans" data-en="Experienced riders possess hyper-local knowledge (which merchants delay during lunch, which gates require physical sign-in, which elevator to take). However, this tacit knowledge remains fragmented inside individual heads." data-zh="资深骑手积累了丰富的区域经验（哪些商家午高峰必然慢出餐、哪些小区门禁需要登记、哪栋写字楼货梯更快），但这些经验只停留在个人脑海中，无法沉淀为平台能力。">
+                            Experienced riders possess hyper-local knowledge (which merchants delay during lunch, which gates require physical sign-in, which elevator to take). However, this tacit knowledge remains fragmented inside individual heads.
+                        </p>
+                        <div class="pt-2 border-t border-mono-100 font-mono text-[11px] text-mono-800 font-semibold" data-en="Asset Loss: Individual experience cannot scale." data-zh="现状：个人经验离散，群体无法复用">
+                            Asset Loss: Individual experience cannot scale.
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-white border border-mono-200 rounded-lg space-y-3 shadow-sm hover:border-meituan-brand transition relative">
+                        <div class="font-mono text-xs text-mono-500 font-bold">[ FINDING 03 ]</div>
+                        <h3 class="text-base font-bold text-mono-900 leading-snug" data-en="High Anomaly Reporting Friction" data-zh="当前异常传递成本高、效率低">High Anomaly Reporting Friction</h3>
+                        <p class="text-xs text-mono-600 leading-relaxed font-sans" data-en="When discovering an unexpected issue, riders are forced to make phone calls, type long text notes, or contact customer support while driving, resulting in high cognitive load, safety risks, and low feedback willingness." data-zh="当骑手遇到异常时，目前主要依赖打电话、人工输入备注或联系客服。在骑行与高强度配送状态下，沟通成本极高且存在安全隐患，导致骑手极少主动上报。">
+                            When discovering an unexpected issue, riders are forced to make phone calls, type long text notes, or contact customer support while driving, resulting in high cognitive load, safety risks, and low feedback willingness.
+                        </p>
+                        <div class="pt-2 border-t border-mono-100 font-mono text-[11px] text-mono-800 font-semibold" data-en="Friction Trap: High manual effort suppresses reports." data-zh="现状：反馈门槛高，阻碍实时信息上报">
+                            Friction Trap: High manual effort suppresses reports.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 03: IDEATION ================= -->
+        <section id="ideation" class="space-y-10 border-t border-mono-200 pt-16">
+            <div class="flex justify-between items-end">
+                <div class="flex items-center space-x-2 text-mono-600 font-mono text-xs">
+                    <span class="px-2 py-0.5 bg-meituan-brand text-mono-900 font-bold rounded text-[11px] border border-mono-900/10">[ 03. IDEATION ]</span>
+                    <span class="text-mono-500 uppercase tracking-widest" data-en="// DEMAND ANALYSIS & HMW FRAMEWORK" data-zh="// 需求分析与 HMW 框架">// DEMAND ANALYSIS & HMW FRAMEWORK</span>
+                </div>
+                <span class="text-xs font-mono text-mono-500 font-bold hidden sm:inline" data-en="Demand → Conflict → HMW Opportunity" data-zh="需求分层 → 概念冲突 → HMW 机会点">Demand → Conflict → HMW Opportunity</span>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Conceptual Conflict Matrix Chart -->
+                <div class="p-6 bg-mono-900 text-white rounded-lg border border-mono-800 space-y-4 shadow-md font-mono">
+                    <div class="flex justify-between items-center border-b border-mono-800 pb-3">
+                        <div class="text-meituan-brand font-bold text-xs uppercase" data-en="// CONCEPTUAL CONFLICT MATRIX" data-zh="// 四方利益概念冲突分析">// CONCEPTUAL CONFLICT MATRIX</div>
+                        <span class="text-[11px] text-mono-400" data-en="Trade-off Axes: Rider vs Meituan | Merchant vs User" data-zh="张力坐标轴：骑手 vs 平台 | 商家 vs 用户">张力坐标轴：骑手 vs 平台 | 商家 vs 用户</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 items-center">
+                        <div class="relative w-full h-[240px] bg-mono-950 border border-mono-800 rounded-lg p-4 flex items-center justify-center overflow-hidden">
+                            <div class="absolute w-5/6 h-[1px] bg-mono-700"></div>
+                            <div class="absolute h-5/6 w-[1px] bg-mono-700"></div>
+
+                            <span class="absolute left-3 text-[11px] text-mono-300 font-bold bg-mono-950 px-1 z-10" data-en="Merchant" data-zh="商家">商家</span>
+                            <span class="absolute right-3 text-[11px] text-mono-300 font-bold bg-mono-950 px-1 z-10" data-en="User" data-zh="用户">用户</span>
+                            <span class="absolute top-2 text-[11px] text-meituan-brand font-bold bg-mono-950 py-0.5 z-10" data-en="Rider" data-zh="骑手">骑手</span>
+                            <span class="absolute bottom-2 text-[11px] text-meituan-brand font-bold bg-mono-950 py-0.5 z-10" data-en="Meituan Platform" data-zh="美团平台">美团平台</span>
+
+                            <div class="absolute top-8 left-8 border border-amber-500/80 bg-mono-950/90 text-amber-300 text-[10px] px-2 py-1 rounded shadow text-center z-10 backdrop-blur-sm" data-en="Individual Efficiency vs Prep Latency" data-zh="个人跑单效率 vs 商家出餐积单">
+                                个人跑单效率 vs 商家出餐积单
+                            </div>
+
+                            <div class="absolute top-8 right-8 border border-meituan-brand/80 bg-mono-950/90 text-meituan-brand text-[10px] px-2 py-1 rounded shadow text-center z-10 backdrop-blur-sm" data-en="Riding Speed vs Service Expectation" data-zh="配送赶时间 vs 用户对送达预期的确定性">
+                                配送赶时间 vs 用户送达预期
+                            </div>
+
+                            <div class="absolute bottom-8 left-8 border border-mono-600 bg-mono-950/90 text-mono-300 text-[10px] px-2 py-1 rounded shadow text-center z-10 backdrop-blur-sm" data-en="Dine-in Peak vs Order Push" data-zh="堂食爆单压力 vs 平台算法派单">
+                                堂食爆单压力 vs 算法派单
+                            </div>
+
+                            <div class="absolute bottom-8 right-8 border border-mono-600 bg-mono-950/90 text-mono-300 text-[10px] px-2 py-1 rounded shadow text-center z-10 backdrop-blur-sm" data-en="Overall Capacity vs Dynamic ETA" data-zh="平台全局运力 vs 动态 ETA 履约">
+                                全局运力平衡 vs 动态 ETA
+                            </div>
+
+                            <div class="absolute bg-meituan-brand text-mono-950 font-bold text-[10px] px-2.5 py-1 rounded-full shadow-lg z-20 border border-mono-900" data-en="MEDIATION Balancing Point" data-zh="MEDIATION 协同平衡点">
+                                MEDIATION 协同平衡点
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3 bg-mono-800/80 border-l-4 border-l-amber-500 border border-mono-700 rounded">
+                                <div class="font-bold text-amber-400" data-en="Conflict A: Individual Efficiency vs. Overall Capacity Balance" data-zh="冲突点 A：个人效率 vs 平台全局运力平衡">冲突点 A：个人效率 vs 平台全局运力平衡</div>
+                                <p class="text-mono-300 text-[11px] font-sans mt-1 leading-relaxed" data-en="Riders strive to maximize personal order volume & speed on preferred routes, while Meituan's algorithm prioritizes total system coverage and order distribution equity across all orders." data-zh="骑手追求特定高效路线下的个人跑单收益最大化，而美团平台算法需优先保证全商圈订单的整体履约覆盖与压单平衡。">
+                                    骑手追求特定高效路线下的个人跑单收益最大化，而美团平台算法需优先保证全商圈订单的整体履约覆盖与压单平衡。
+                                </p>
+                            </div>
+
+                            <div class="p-3 bg-mono-800/80 border-l-4 border-l-meituan-brand border border-mono-700 rounded">
+                                <div class="font-bold text-meituan-brand" data-en="Conflict B: Delivery Speed vs. Traffic & Food Safety" data-zh="冲突点 B：送达速度 vs 交通安全与品质">冲突点 B：送达速度 vs 交通安全与品质</div>
+                                <p class="text-mono-300 text-[11px] font-sans mt-1 leading-relaxed" data-en="Users expect predictable delivery and intact food safety, forcing riders into a high-stress dilemma between riding speed and traffic compliance during unexpected delay events." data-zh="用户期待确定的送达时间与餐品完好，使骑手在遭遇线下异常时陷入赶时间与交通合规之间的两难抉择。">
+                                    用户期待确定的送达时间与餐品完好，使骑手在遭遇线下异常时陷入赶时间与交通合规之间的两难抉择。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HMW STATEMENT BANNER -->
+            <div class="p-4 sm:p-5 bg-amber-50 border border-amber-300/80 text-mono-900 rounded-lg shadow-sm font-mono space-y-1">
+                <div class="flex items-center space-x-2">
+                    <span class="px-2 py-0.5 bg-amber-200/90 text-amber-950 font-bold text-[11px] rounded uppercase">HOW MIGHT WE</span>
+                </div>
+                <h2 class="text-base sm:text-lg font-bold leading-snug pt-1 font-sans text-mono-900" data-en="&quot;Build a real-time coordination and trust mechanism among platform, riders, and users?&quot;" data-zh="“如何在平台、骑手与用户之间建立一套即时的协同与信任机制？”">
+                    “如何在平台、骑手与用户之间建立一套即时的协同与信任机制？”
+                </h2>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 04: SYSTEM DESIGN ================= -->
+        <section id="system" class="space-y-12 border-t border-mono-200 pt-16">
+            <div class="flex justify-between items-end">
+                <div class="flex items-center space-x-2 text-mono-600 font-mono text-xs">
+                    <span class="px-2 py-0.5 bg-meituan-brand text-mono-900 font-bold rounded text-[11px] border border-mono-900/10">[ 04. SYSTEM DESIGN ]</span>
+                    <span class="text-mono-500 uppercase tracking-widest" data-en="// TECHNICAL ARCHITECTURE & SERVICE BLUEPRINT" data-zh="// 技术架构与服务蓝图">// TECHNICAL ARCHITECTURE & SERVICE BLUEPRINT</span>
+                </div>
+                <span class="text-xs font-mono text-mono-500 font-bold hidden sm:inline" data-en="Language AI + Spatial Partition Synergy" data-zh="语言 AI + 空间分配系统协同">Language AI + Spatial Partition Synergy</span>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-xl sm:text-2xl font-bold text-mono-900 font-sans" data-en="Technical Demonstration: Language AI & Spatial Partition System" data-zh="技术展示：语言 AI 与空间分配协同系统">
+                    技术展示：语言 AI 与空间分配协同系统
+                </h2>
+                <p class="text-xs font-mono text-mono-600" data-en="Transforming delivery from rule-based dispatching to real-time adaptive decision making." data-zh="推动即时配送从“基于固定规则的硬性调度”向“基于实时情境的自适应自洽决策”转型。">
+                    推动即时配送从“基于固定规则的硬性调度”向“基于实时情境的自适应自洽决策”转型。
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start font-mono">
+                <!-- Pillar 1: Language AI System -->
+                <div class="p-6 bg-mono-900 text-white rounded-lg border border-mono-800 space-y-5 shadow-md">
+                    <div class="flex justify-between items-center border-b border-mono-800 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="mic" class="w-5 h-5 text-meituan-brand"></i>
+                            <span class="text-meituan-brand font-bold text-sm uppercase" data-en="01. Language AI System" data-zh="01. 语音/语言 AI 系统">01. 语音/语言 AI 系统</span>
+                        </div>
+                        <span class="text-[10px] text-mono-400" data-en="Voice-based Interaction" data-zh="语音交互与自适应决策">语音交互与自适应决策</span>
+                    </div>
+
+                    <div class="p-4 bg-mono-800/80 border border-mono-700 rounded space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white text-xs" data-en="01 Interaction Layer" data-zh="01 交互层 (Interaction Layer)">01 交互层 (Interaction Layer)</span>
+                            <span class="text-[10px] text-meituan-brand">ASR • NLU • TTS</span>
+                        </div>
+                        <p class="text-[11px] text-mono-300 font-sans" data-en="Voice-based interaction with riders during hands-free movement." data-zh="骑行过程中针对骑手的全语音免提即时交互。">骑行过程中针对骑手的全语音免提即时交互。</p>
+                    </div>
+
+                    <div class="p-4 bg-mono-800/80 border border-mono-700 rounded space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white text-xs" data-en="02 Decision Layer" data-zh="02 决策层 (Decision Layer)">02 决策层 (Decision Layer)</span>
+                            <span class="text-[10px] text-meituan-brand">LLM Agent • RL • Spatio-temporal</span>
+                        </div>
+                        <p class="text-[11px] text-mono-300 font-sans" data-en="Personalized routing & dynamic negotiation engine." data-zh="个性化路由规划与动态协商决策引擎。">个性化路由规划与动态协商决策引擎。</p>
+                    </div>
+
+                    <div class="p-4 bg-mono-800/80 border border-mono-700 rounded space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white text-xs" data-en="03 Data Layer" data-zh="03 数据层 (Data Layer)">03 数据层 (Data Layer)</span>
+                            <span class="text-[10px] text-meituan-brand">Streaming Data • Flywheel</span>
+                        </div>
+                        <p class="text-[11px] text-mono-300 font-sans" data-en="Real-time data processing & trajectory analysis." data-zh="实时流数据处理与轨迹模式挖掘。">实时流数据处理与轨迹模式挖掘。</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Spatial Partition System -->
+                <div class="p-6 bg-mono-900 text-white rounded-lg border border-mono-800 space-y-5 shadow-md">
+                    <div class="flex justify-between items-center border-b border-mono-800 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="map" class="w-5 h-5 text-meituan-brand"></i>
+                            <span class="text-meituan-brand font-bold text-sm uppercase" data-en="02. Spatial Partition System" data-zh="02. 空间分配系统">02. 空间分配系统</span>
+                        </div>
+                        <span class="text-[10px] text-mono-400" data-en="Demand Prediction & Workforce Allocation" data-zh="需求评估与精准运力部署">需求评估与精准运力部署</span>
+                    </div>
+
+                    <div class="text-xs text-mono-300 font-sans leading-relaxed" data-en="First evaluates user demand to deduce urban micro-unit division logic; then analyzes rider delivery and experience advantages to allocate workforce into designated micro-units, achieving precise delivery capacity deployment." data-zh="首先根据用户需求评估推导出城市微单元划分逻辑；在此基础上分析骑手的区域运力与经验优势，将合适运力精准分配至对应的城市微单元，以此完成运力的精准部署与高效协同。">
+                        首先根据用户需求评估推导出城市微单元划分逻辑；在此基础上分析骑手的区域运力与经验优势，将合适运力精准分配至对应的城市微单元，以此完成运力的精准部署与高效协同。
+                    </div>
+
+                    <div class="relative p-4 bg-mono-950 border border-mono-800 rounded-lg space-y-3.5 text-center font-mono text-xs overflow-hidden">
+                        <div class="flex justify-between items-center text-[10px] text-mono-400 border-b border-mono-800/80 pb-2">
+                            <span class="px-2 py-0.5 bg-mono-900 rounded border border-mono-800" data-en="Demand & Unit Division" data-zh="需求与网格划分">需求与网格划分</span>
+                            <span class="px-2 py-0.5 bg-mono-900 rounded border border-mono-800" data-en="Capacity Allocation" data-zh="运力匹配与部署">运力匹配与部署</span>
+                        </div>
+
+                        <div class="mx-auto w-full max-w-md p-3 bg-meituan-brand/20 border border-meituan-brand rounded-full shadow-sm space-y-1 backdrop-blur-sm">
+                            <div class="font-bold text-meituan-brand text-xs uppercase" data-en="1. User Demand Evaluation" data-zh="1. 用户需求评估">1. 用户需求评估</div>
+                            <div class="flex justify-center flex-wrap gap-2 text-[10px] text-mono-200">
+                                <span>下单时段</span> • <span>配送距离</span> • <span>时效偏好</span> • <span>需求密度</span>
+                            </div>
+                        </div>
+
+                        <div class="text-mono-600 text-[10px]" data-en="↓ Deduces Urban Unit Division Logic ↓" data-zh="↓ 推导城市微单元划分逻辑 ↓">↓ 推导城市微单元划分逻辑 ↓</div>
+
+                        <div class="mx-auto w-11/12 max-w-sm p-2.5 bg-meituan-brand/15 border border-meituan-brand/80 rounded-full shadow-sm space-y-1 backdrop-blur-sm">
+                            <div class="font-bold text-white text-xs" data-en="2. Urban Micro-Unit Partitioning" data-zh="2. 城市微单元划分 (责任地块)">2. 城市微单元划分 (责任地块)</div>
+                            <div class="flex justify-center flex-wrap gap-2 text-[10px] text-mono-300">
+                                <span>合理网格拆解</span> • <span>商圈/社区特征</span> • <span>通行阻力标定</span>
+                            </div>
+                        </div>
+
+                        <div class="text-mono-600 text-[10px]" data-en="↓ Analyzes Rider Capacity & Experience ↓" data-zh="↓ 分析骑手运力与经验优势 ↓">↓ 分析骑手运力与经验优势 ↓</div>
+
+                        <div class="mx-auto w-4/5 max-w-xs p-2.5 bg-meituan-brand/10 border border-meituan-brand/60 rounded-full shadow-sm space-y-1 backdrop-blur-sm">
+                            <div class="font-bold text-mono-200 text-xs" data-en="3. Rider Capacity & Experience Analysis" data-zh="3. 骑手运力与经验优势分析">3. 骑手运力与经验优势分析</div>
+                            <div class="flex justify-center flex-wrap gap-2 text-[10px] text-mono-400">
+                                <span>区域熟路度</span> • <span>驻点分布</span> • <span>历史履约表现</span>
+                            </div>
+                        </div>
+
+                        <div class="text-mono-600 text-[10px]" data-en="↓ Allocates Capacity into Micro-Units ↓" data-zh="↓ 运力分配至不同微单元 ↓">↓ 运力分配至不同微单元 ↓</div>
+
+                        <div class="mx-auto w-3/4 max-w-xs p-2.5 bg-meituan-brand text-mono-950 font-bold rounded-lg shadow-md space-y-0.5">
+                            <div class="text-xs" data-en="4. Precise Capacity Deployment" data-zh="4. 运力精准部署 (协同履约)">4. 运力精准部署 (协同履约)</div>
+                            <div class="text-[9px] font-normal opacity-90" data-en="Micro-unit assigned • Experience sharing • Reduce delivery complexity" data-zh="地块责任化 • 经验共享复用 • 降低配送复杂性">地块责任化 • 经验共享复用 • 降低配送复杂性</div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-[10px] text-mono-400 pt-2 border-t border-mono-800/80">
+                            <span class="px-2 py-0.5 bg-mono-900 rounded border border-mono-800" data-en="Reduce Complexity" data-zh="降低配送复杂性">降低配送复杂性</span>
+                            <span class="px-2 py-0.5 bg-mono-900 rounded border border-mono-800" data-en="Improve Efficiency" data-zh="提升履约效率">提升履约效率</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow Diagram -->
+            <div class="p-6 bg-mono-50 border border-mono-200 rounded-lg space-y-6 shadow-sm">
+                <div class="flex justify-between items-center border-b border-mono-200 pb-3 font-mono text-xs">
+                    <span class="text-mono-900 font-bold uppercase" data-en="How the Two Systems Work Together" data-zh="二者如何协同工作 (How the System Works)">二者如何协同工作 (How the System Works)</span>
+                    <span class="text-meituan-brand bg-mono-900 px-2 py-0.5 rounded text-[10px] font-bold" data-en="Autonomous Delivery Ecosystem" data-zh="自适应即时配送生态系统">自适应即时配送生态系统</span>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 font-mono text-xs text-center">
+                    <div class="p-4 bg-white border border-mono-200 rounded space-y-2">
+                        <div class="text-[10px] text-mono-500 uppercase font-bold" data-en="[ FOR RIDER / USER ]" data-zh="[ 骑手 / 用户端 ]">[ FOR RIDER / USER ]</div>
+                        <div class="p-2 bg-meituan-brand/20 border border-meituan-brand rounded font-bold text-mono-900" data-en="Input: Rider / User Voice" data-zh="输入：骑手 / 用户实时语音">
+                            输入：骑手 / 用户实时语音
+                        </div>
+                        <p class="text-[11px] text-mono-600 font-sans" data-en="Requirement & exception input in real time." data-zh="现场情况与诉求的免手操实时输入。">现场情况与诉求的免手操实时输入。</p>
+                    </div>
+
+                    <div class="p-4 bg-white border border-mono-200 rounded space-y-2">
+                        <div class="text-[10px] text-mono-500 uppercase font-bold" data-en="[ FOR MEITUAN PLATFORM ]" data-zh="[ 美团平台调度中台 ]">[ FOR MEITUAN PLATFORM ]</div>
+                        <div class="p-2 bg-mono-900 text-meituan-brand rounded font-bold" data-en="Analysis & Decision: Interact with AI" data-zh="分析与决策：AI 智能体交互与处理">
+                            分析与决策：AI 智能体交互与处理
+                        </div>
+                        <p class="text-[11px] text-mono-600 font-sans" data-en="Data update & Partition system recording." data-zh="与空间分区系统双向同步更新计算。">与空间分区系统双向同步更新计算。</p>
+                    </div>
+
+                    <div class="p-4 bg-white border border-mono-200 rounded space-y-2">
+                        <div class="text-[10px] text-mono-500 uppercase font-bold" data-en="[ FOR RIDER / USER ]" data-zh="[ 骑手 / 用户端 ]">[ FOR RIDER / USER ]</div>
+                        <div class="p-2 bg-meituan-brand/20 border border-meituan-brand rounded font-bold text-mono-900" data-en="Output: AI Voice Feedback" data-zh="输出：AI 语音实时调控反馈">
+                            输出：AI 语音实时调控反馈
+                        </div>
+                        <p class="text-[11px] text-mono-600 font-sans" data-en="Live coverage & dynamic decision guidance." data-zh="实时路线重计算与免罚补时说明。">实时路线重计算与免罚补时说明。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICE BLUEPRINT -->
+            <div class="space-y-4 pt-6 border-t border-mono-200">
+                <div class="flex justify-between items-center font-mono text-xs border-b border-mono-200 pb-2">
+                    <span class="text-mono-900 font-bold uppercase flex items-center space-x-2">
+                        <i data-lucide="git-commit" class="w-4 h-4 text-meituan-brand"></i>
+                        <span data-en="End-to-End Delivery Service Blueprint" data-zh="即时配送全流程服务蓝图 (Service Blueprint)">即时配送全流程服务蓝图 (Service Blueprint)</span>
+                    </span>
+                    <span class="text-mono-500 text-[11px]" data-en="Pre-Delivery → In-Transit → Post-Delivery → Future Orders" data-zh="配送前 → 配送中 → 配送后 → 后续订单闭环">配送前 → 配送中 → 配送后 → 后续订单闭环</span>
+                </div>
+
+                <div class="w-full bg-mono-50 text-mono-900 border border-mono-200 rounded-lg p-6 font-mono text-xs overflow-x-auto shadow-sm">
+                    <div class="min-w-[760px] space-y-6">
+                        <div class="grid grid-cols-4 gap-4 text-center border-b border-mono-200 pb-3 font-bold text-mono-900">
+                            <div data-en="1. PRE-DELIVERY" data-zh="1. 配送前" class="px-2 py-1 bg-meituan-brand/20 rounded border border-meituan-brand/40">1. 配送前</div>
+                            <div data-en="2. IN-TRANSIT" data-zh="2. 配送中" class="px-2 py-1 bg-meituan-brand/20 rounded border border-meituan-brand/40">2. 配送中</div>
+                            <div data-en="3. POST-DELIVERY" data-zh="3. 配送后" class="px-2 py-1 bg-meituan-brand/20 rounded border border-meituan-brand/40">3. 配送后</div>
+                            <div data-en="4. SUBSEQUENT ORDERS" data-zh="4. 后续订单" class="px-2 py-1 bg-meituan-brand/20 rounded border border-meituan-brand/40">4. 后续订单</div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-[10px] text-mono-500 font-bold uppercase" data-en="[ PHYSICAL EVIDENCE ]" data-zh="[ 物理接触点 ]">[ 物理接触点 ]</div>
+                            <div class="grid grid-cols-4 gap-4 text-[11px]">
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="Merchant Kitchen Order Terminal, Order Dispatch Notification." data-zh="商家出餐小票机/接单终端、骑手派单通知推送">商家出餐小票机/接单终端、骑手派单通知推送</div>
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="Merchant Counter, Gate Barrier, Elevator Control, Rider App Map." data-zh="商家取餐出餐台、社区园区门禁岗亭、写字楼梯控大堂、骑手端导航地图">商家取餐出餐台、社区园区门禁岗亭、写字楼梯控大堂、骑手端导航地图</div>
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="Customer Doorstep, Delivery Handover Confirmation Screen." data-zh="用户所处门前/指定交付点、送达完成确认界面">用户所处门前/指定交付点、送达完成确认界面</div>
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="Regional Experience Map, Dynamic ETA Display on User App." data-zh="区域经验热力地图、用户端动态 ETA 预计送达显示">区域经验热力地图、用户端动态 ETA 预计送达显示</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-[10px] text-amber-700 font-bold uppercase" data-en="[ FRONTSTAGE ACTION - RIDER ]" data-zh="[ 前台骑手行为 ]">[ 前台骑手行为 ]</div>
+                            <div class="grid grid-cols-4 gap-4 text-[11px]">
+                                <div class="p-3 bg-amber-50/80 border border-amber-200 rounded text-mono-900" data-en="Receives assigned order, views route and pre-warning tips for merchant/gate." data-zh="接收派单，查看系统预警的商家出餐历史与门禁避坑提示">接收派单，查看系统预警的商家出餐历史与门禁避坑提示</div>
+                                <div class="p-3 bg-meituan-brand/30 border border-meituan-brand rounded text-mono-950 font-bold" data-en="Encounter prep/gate anomaly → Voice / 1-Tap Tag Upload on App." data-zh="现场遭遇出餐慢/门禁卡顿 → 通过语音交互或一键标签上报">现场遭遇出餐慢/门禁卡顿 → 通过语音交互或一键标签上报</div>
+                                <div class="p-3 bg-amber-50/80 border border-amber-200 rounded text-mono-900" data-en="Completes handover, views automatic delay buffer approval if tagged." data-zh="完成订单交付，若有有效异常标定则自动获得系统补时与免罚保障">完成订单交付，若有有效异常标定则自动获得系统补时与免罚保障</div>
+                                <div class="p-3 bg-amber-50/80 border border-amber-200 rounded text-mono-900" data-en="Benefits from group-shared experience on next dispatch in area." data-zh="在后续同区域配送中共享复用其他骑手标定的避坑经验">在后续同区域配送中共享复用其他骑手标定的避坑经验</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-[10px] text-mono-500 font-bold uppercase" data-en="[ ONSTAGE SYSTEM & MERCHANT ]" data-zh="[ 前台系统与商家 ]">[ 前台系统与商家 ]</div>
+                            <div class="grid grid-cols-4 gap-4 text-[11px]">
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="Merchant confirms order start; platform calculates initial ETA." data-zh="商家接单开始备餐；平台计算初始派单时间与默认 ETA">商家接单开始备餐；平台计算初始派单时间与默认 ETA</div>
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="Language AI captures voice feedback & Tag options." data-zh="语言 AI 实时捕获骑手语音信息，并提供极速反馈选项">语言 AI 实时捕获骑手语音信息，并提供极速反馈选项</div>
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="System updates user-side expected ETA with transparent explanation." data-zh="系统同步更新用户端 ETA 并展示透明的异常延误解释说明">系统同步更新用户端 ETA 并展示透明的异常延误解释说明</div>
+                                <div class="p-3 bg-white border border-mono-200 rounded text-mono-700 shadow-xs" data-en="Displays adjusted merchant prep buffer for incoming riders." data-zh="为后续接单骑手展示调整后的商家备餐与到店时间建议">为后续接单骑手展示调整后的商家备餐与到店时间建议</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-[10px] text-mono-800 font-bold uppercase" data-en="[ BACKSTAGE AI & SPATIAL ENGINE ]" data-zh="[ 后台 AI 与空间计算引擎 ]">[ 后台 AI 与空间计算引擎 ]</div>
+                            <div class="grid grid-cols-4 gap-4 text-[11px]">
+                                <div class="p-3 bg-mono-100 border border-mono-300 rounded text-mono-700" data-en="Queries Regional Experience DB for micro-node spatial tags." data-zh="实时调取区域经验数据库，核查微节点历史通行与出餐数据">实时调取区域经验数据库，核查微节点历史通行与出餐数据</div>
+                                <div class="p-3 bg-mono-800 text-white border border-mono-900 rounded font-bold" data-en="Validates tag authenticity → Injects into Spatial Partition DB." data-zh="校验上报真实性与置信度 → 写入空间网格分块数据库">校验上报真实性与置信度 → 写入空间网格分块数据库</div>
+                                <div class="p-3 bg-mono-100 border border-mono-300 rounded text-mono-700" data-en="Applies temporary weight offset & time-decay algorithm." data-zh="对动态异常施加衰减权重因子，重新精细化校准订单派发路径">对动态异常施加衰减权重因子，重新精细化校准订单派发路径</div>
+                                <div class="p-3 bg-mono-100 border border-mono-300 rounded text-mono-700" data-en="Calibrates order batching and dispatch route calculations for area." data-zh="持续迭代区域经验地图，优化该商圈后续压单组单与调度策略">持续迭代区域经验地图，优化该商圈后续压单组单与调度策略</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 05: OUTCOMES ================= -->
+        <section id="outcomes" class="space-y-10 border-t border-mono-200 pt-16">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-2 text-mono-600 font-mono text-xs">
+                        <span class="px-2 py-0.5 bg-meituan-brand text-mono-900 font-bold rounded text-[11px] border border-mono-900/10">[ 05. OUTCOMES & PROTOTYPE ]</span>
+                        <span class="text-mono-500 uppercase tracking-widest" data-en="// RIDER APP PROTOTYPE" data-zh="// 骑手端智能助手APP原型与成果验证">// RIDER APP PROTOTYPE</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-mono-900 font-sans" data-en="Interactive Prototype: Rider AI Delivery Assistant" data-zh="实机交互原型：美团骑手 AI 智能助手 APP">
+                        实机交互原型：美团骑手 AI 智能助手 APP
+                    </h2>
+                </div>
+                <div class="text-xs font-mono text-mono-700 bg-mono-100 px-3 py-1.5 rounded-full border border-mono-300 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-hand-pointer text-meituan-500 animate-bounce"></i>
+                    <span data-en="Interactive Mobile Prototype - Click elements inside screen" data-zh="可实时点击并交互体验下方 App 原型">可实时点击并交互体验下方 App 原型</span>
+                </div>
+            </div>
+
+            <!-- Academic Portfolio Frame & Rider AI App Container -->
+            <div class="w-full bg-mono-900 text-mono-900 rounded-2xl shadow-2xl overflow-hidden border border-mono-800 flex flex-col md:flex-row min-h-[820px] font-sans relative">
+                
+                <!-- Left Sidebar: Architectural Intro & Information Architecture -->
+                <div class="w-full md:w-80 bg-mono-950 text-mono-100 p-6 flex flex-col justify-between hidden md:flex border-r border-mono-800 shrink-0 font-mono">
+                    <div class="space-y-6">
+                        <!-- Brand Header -->
+                        <div class="flex items-center space-x-3 border-b border-mono-800 pb-4">
+                            <div class="w-10 h-10 rounded-xl bg-meituan-brand flex items-center justify-center text-mono-950 font-bold text-xl shadow-md">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold tracking-tight text-white uppercase">Rider AI App Prototype</h3>
+                                <p class="text-[11px] text-mono-400" data-en="MEDIATION System Client" data-zh="MEDIATION 协同终端">MEDIATION 协同终端</p>
+                            </div>
+                        </div>
+
+                        <!-- Info Architecture Details -->
+                        <div class="space-y-4 text-xs">
+                            <div class="p-3 bg-mono-900 rounded-xl border border-mono-800 space-y-2">
+                                <div class="text-[11px] text-mono-400 font-bold" data-en="UI / DESIGN SPECIFICATION" data-zh="设计风格与规范">设计风格与规范</div>
+                                <div class="flex items-center space-x-2 text-[11px] font-medium text-mono-200">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>24 ok</span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 ml-2"></span><span>3 ask</span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 ml-2"></span><span>0 no</span>
+                                </div>
+                                <p class="text-[10px] text-mono-400 font-sans leading-relaxed" data-en="High-contrast mobile cards, quick-tagging gestures, hands-free voice commands." data-zh="极简圆角卡片、高对比度导航与针对骑行场景优化的无障碍语音大词条。">极简圆角卡片、高对比度导航与针对骑行场景优化的无障碍语音大词条。</p>
+                            </div>
+
+                            <!-- Navigation Structure -->
+                            <div class="space-y-2">
+                                <span class="text-[11px] font-semibold text-mono-400 uppercase tracking-wider" data-en="Information Architecture (IA)" data-zh="核心信息架构 (IA)">核心信息架构 (IA)</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-mono-900 text-mono-300 border border-mono-800">
+                                        <span><i class="fa-solid fa-list-check w-5 text-meituan-brand"></i> 1. 任务 (Task)</span>
+                                        <span class="text-[10px] bg-mono-800 text-mono-300 px-2 py-0.5 rounded">抢单/智能分析</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-mono-900 text-mono-300 border border-mono-800">
+                                        <span><i class="fa-solid fa-truck-fast w-5 text-meituan-brand"></i> 2. 配送 (Delivery)</span>
+                                        <span class="text-[10px] bg-mono-800 text-mono-300 px-2 py-0.5 rounded">一键换单/申报</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-mono-900 text-mono-300 border border-mono-800">
+                                        <span><i class="fa-solid fa-map-location-dot w-5 text-meituan-brand"></i> 3. 路线 (Route)</span>
+                                        <span class="text-[10px] bg-mono-800 text-mono-300 px-2 py-0.5 rounded">经验地图/避坑</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-mono-900 text-mono-300 border border-mono-800">
+                                        <span><i class="fa-solid fa-user w-5 text-meituan-brand"></i> 4. 我的 (Profile)</span>
+                                        <span class="text-[10px] bg-mono-800 text-mono-300 px-2 py-0.5 rounded">经验等级/申诉</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Global AI Assistant Callout -->
+                            <div class="p-3 bg-mono-900/80 rounded-xl border border-meituan-brand/40 text-xs space-y-1">
+                                <div class="flex items-center text-meituan-brand font-semibold text-[11px]">
+                                    <i class="fa-solid fa-lines-leaning mr-1.5"></i> Global Voice AI Assistant
+                                </div>
+                                <p class="text-[10px] text-mono-300 font-sans leading-relaxed" data-en="Floating AI console supporting real-time voice negotiation & dynamic route recalculation." data-zh="悬浮全局控制台，支持骑行过程中实时语音交互、免罚自动申诉与改道。">悬浮全局控制台，支持骑行过程中实时语音交互、免罚自动申诉与改道。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-mono-800 text-[10px] text-mono-500 leading-relaxed">
+                        美团骑手 AI 智能终端 Prototype v2.4<br/>
+                        Designed for MEDIATION System Case Study
+                    </div>
+                </div>
+
+                <!-- Right Main Viewport: Interactive Mobile Mockup Area -->
+                <div id="app-phone-screen" class="flex-1 bg-slate-100 relative flex flex-col h-[780px] max-w-md mx-auto w-full overflow-hidden shadow-2xl my-auto md:my-4 md:rounded-2xl border border-mono-300">
+                    
+                    <!-- Mobile Top Status Bar -->
+                    <div class="bg-slate-100 pt-3 pb-2 px-5 flex justify-between items-center text-xs font-semibold text-mono-800 z-30 select-none border-b border-slate-200/50">
+                        <span>09:41</span>
+                        <div class="flex items-center space-x-2">
+                            <span id="rider-status-tag" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                <span class="w-1.5 h-1.5 mr-1 rounded-full bg-emerald-500"></span>开工接单中
+                            </span>
+                            <i class="fa-solid fa-wifi text-mono-600"></i>
+                            <i class="fa-solid fa-battery-full text-mono-700"></i>
+                        </div>
+                    </div>
+
+                    <!-- Notification Toast Container -->
+                    <div id="toast-container" class="absolute top-12 left-4 right-4 z-50 pointer-events-none space-y-2"></div>
+
+                    <!-- Scrollable Content Viewport -->
+                    <div id="app-viewport" class="flex-1 overflow-y-auto px-4 pb-20 pt-3 space-y-4 font-sans">
+                        
+                        <!-- ==================== TAB 1: TASK (任务) ==================== -->
+                        <div id="tab-task" class="tab-content space-y-3.5">
+                            
+                            <!-- Header Card & Rider Shield -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="relative">
+                                            <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center border border-slate-200">
+                                                <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none">
+                                                    <circle cx="50" cy="50" r="45" fill="#F3F4F6"/>
+                                                    <path d="M50 20 C35 20 25 35 25 55 C25 75 35 85 50 85 C65 85 75 75 75 55 C75 35 65 20 50 20 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                                                    <circle cx="42" cy="45" r="4" fill="#0F172A"/>
+                                                    <circle cx="58" cy="45" r="4" fill="#0F172A"/>
+                                                    <ellipse cx="50" cy="56" rx="8" ry="5" fill="#FFD101" stroke="#1E293B" stroke-width="2"/>
+                                                </svg>
+                                            </div>
+                                            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white"></span>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center space-x-1.5">
+                                                <span class="font-bold text-slate-900 text-sm">小李 (金牌骑手)</span>
+                                                <i class="fa-solid fa-shield-halved text-amber-500 text-xs"></i>
+                                            </div>
+                                            <span class="text-[11px] text-slate-500">AI 护航中 · 华南理工网格区</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="toggleOnboarding(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-mono font-medium transition flex items-center space-x-1">
+                                        <i class="fa-regular fa-circle-question text-xs"></i>
+                                        <span>引导</span>
+                                    </button>
+                                </div>
+
+                                <!-- Shield Risk Monitor Indicator Pill Row -->
+                                <div class="bg-slate-50 rounded-xl p-2.5 flex items-center justify-between border border-slate-200/80 font-mono text-xs">
+                                    <div class="flex items-center space-x-1.5 text-xs font-bold text-slate-800">
+                                        <i class="fa-solid fa-shield-cat text-amber-500"></i>
+                                        <span>AI Risk Shield</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2.5 text-[11px] font-medium">
+                                        <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>24 <span class="text-slate-400 text-[9px] ml-0.5">ok</span></span>
+                                        <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-amber-500 mr-1"></span>3 <span class="text-slate-400 text-[9px] ml-0.5">ask</span></span>
+                                        <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-rose-500 mr-1"></span>0 <span class="text-slate-400 text-[9px] ml-0.5">no</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Filter Tabs -->
+                            <div class="flex space-x-2 overflow-x-auto pb-0.5 text-xs font-mono">
+                                <button class="px-3.5 py-1.5 rounded-full bg-slate-900 text-white font-medium shadow-xs shrink-0">全部推荐 (3)</button>
+                                <button class="px-3.5 py-1.5 rounded-full bg-white text-slate-600 font-medium border border-slate-200 shrink-0">高收益</button>
+                                <button class="px-3.5 py-1.5 rounded-full bg-white text-slate-600 font-medium border border-slate-200 shrink-0">顺路 98%</button>
+                            </div>
+
+                            <!-- Pending Order Card 1 -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3 relative">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[11px] font-bold flex items-center border border-amber-200 font-mono">
+                                            <i class="fa-solid fa-wand-magic-sparkles mr-1 text-amber-500"></i>AI 极推荐 · 顺路
+                                        </span>
+                                        <span class="text-xs text-slate-400 font-mono">1.2km</span>
+                                    </div>
+                                    <span class="text-lg font-bold text-slate-900 font-mono">￥ 18.5</span>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-bold text-slate-900 text-sm">霸王茶姬 (华南理工大学店)</h4>
+                                        <span class="text-[11px] text-slate-500 font-mono"><i class="fa-regular fa-clock mr-1"></i>约 25m</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1 flex items-center">
+                                        <i class="fa-solid fa-location-dot text-slate-400 mr-1.5"></i>创智大厦 B 座 1204 室 (距 2.8km)
+                                    </p>
+                                </div>
+
+                                <!-- AI Analysis Box -->
+                                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80 space-y-1 text-xs font-mono">
+                                    <div class="flex justify-between items-center text-slate-700 font-semibold">
+                                        <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span>风险等级：极低 (绿灯)</span>
+                                        <span class="text-emerald-600 font-bold">超时率 &lt; 2%</span>
+                                    </div>
+                                    <div class="text-slate-500 text-[11px] flex justify-between">
+                                        <span>出餐预测: ~5分钟</span>
+                                        <span>时薪效率: ￥44.0/h</span>
+                                    </div>
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="flex space-x-2 pt-0.5">
+                                    <button onclick="openOrderDetail('ORDER-8821')" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+                                        详情
+                                    </button>
+                                    <button onclick="grabOrder('霸王茶姬')" class="flex-1 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-md hover:bg-slate-800 transition">
+                                        一键抢单
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Pending Order Card 2 -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold flex items-center border border-blue-200 font-mono">
+                                            <i class="fa-solid fa-layer-group mr-1"></i>可组合压单
+                                        </span>
+                                        <span class="text-xs text-slate-400 font-mono">0.5km</span>
+                                    </div>
+                                    <span class="text-lg font-bold text-slate-900 font-mono">￥ 12.0</span>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">麦当劳 (港科大教工餐厅)</h4>
+                                    <p class="text-xs text-slate-500 mt-1 flex items-center">
+                                        <i class="fa-solid fa-location-dot text-slate-400 mr-1.5"></i>送至：红鸟学堂 C3 栋宿舍
+                                    </p>
+                                </div>
+
+                                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80 space-y-1 text-xs font-mono">
+                                    <div class="flex justify-between items-center text-slate-700 font-medium">
+                                        <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-amber-500 mr-1.5"></span>AI 预警：梯控午高峰</span>
+                                        <span class="text-amber-700 font-bold">已自动添加 +8m 补时</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex space-x-2 pt-0.5">
+                                    <button onclick="openOrderDetail('ORDER-8822')" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+                                        详情
+                                    </button>
+                                    <button onclick="grabOrder('麦当劳')" class="flex-1 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-md hover:bg-slate-800 transition">
+                                        一键抢单
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- ==================== TAB 2: DELIVERY (配送) ==================== -->
+                        <div id="tab-delivery" class="tab-content hidden space-y-3.5">
+                            
+                            <!-- Delivery Status Card -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-meituan-brand animate-ping"></span>
+                                        <span class="font-bold text-sm text-slate-900">进行中配送 (2单)</span>
+                                    </div>
+                                    <span class="text-xs font-mono font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">ETA 剩 14m</span>
+                                </div>
+
+                                <!-- Sequence List -->
+                                <div class="space-y-2.5 pt-1">
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 relative">
+                                        <div class="flex justify-between items-start mb-1 font-mono">
+                                            <span class="text-xs font-bold text-slate-900 bg-meituan-brand px-2 py-0.5 rounded">1. 待取餐</span>
+                                            <span class="text-xs font-semibold text-slate-600">距 350m</span>
+                                        </div>
+                                        <div class="font-bold text-sm text-slate-900 mt-1">太二酸菜鱼 (广州N307店)</div>
+                                        <div class="text-xs text-slate-500 mt-0.5 font-mono">订单号 #4008 · 3件商品</div>
+                                        <div class="mt-2.5 flex space-x-2">
+                                            <button onclick="showToast('正在呼叫商家...', 'info')" class="text-xs px-3 py-1 bg-white border border-slate-200 rounded-lg text-slate-700 font-bold hover:bg-slate-100">
+                                                <i class="fa-solid fa-phone text-xs mr-1"></i>联系商家
+                                            </button>
+                                            <button onclick="confirmPickup()" class="text-xs px-3 py-1 bg-slate-900 text-white rounded-lg font-bold ml-auto shadow-sm hover:bg-slate-800">
+                                                确认取餐
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3 bg-white rounded-xl border border-slate-200 opacity-75">
+                                        <div class="flex justify-between items-start mb-1 font-mono">
+                                            <span class="text-xs font-bold text-slate-600 bg-slate-200 px-2 py-0.5 rounded">2. 待送达</span>
+                                            <span class="text-xs text-slate-400">预计 10:05</span>
+                                        </div>
+                                        <div class="font-bold text-sm text-slate-800 mt-1">送至：张先生 (138****9920)</div>
+                                        <div class="text-xs text-slate-500 mt-0.5">科技园二期 5 栋 802</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Order Swap Recommendation Banner -->
+                            <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-lg space-y-2.5 border border-slate-800">
+                                <div class="flex justify-between items-center font-mono">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fa-solid fa-shuffle text-meituan-brand text-sm"></i>
+                                        <span class="font-bold text-xs text-meituan-brand uppercase">AI Dynamic Order Swap</span>
+                                    </div>
+                                    <span class="text-[10px] bg-meituan-brand text-slate-950 px-2 py-0.5 rounded font-bold">节省 8 分钟</span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                                    检测到“太二酸菜鱼”堂食爆单积压，AI 建议优先送达顺路“麦当劳”，可规避 15m 延误并自动获系统免罚备案。
+                                </p>
+                                <button onclick="executeOrderSwap()" class="w-full py-2.5 rounded-xl bg-meituan-brand text-slate-950 font-bold text-xs hover:bg-meituan-brandHover transition shadow-md font-mono">
+                                    一键按 AI 推荐顺序换单
+                                </button>
+                            </div>
+
+                            <!-- Exception Reporting Card -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-xs text-slate-900 uppercase font-mono"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i>现场配送异常极速申报</span>
+                                    <span class="text-[10px] text-slate-400 font-mono">AI 免责极速沉淀</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+                                    <button onclick="reportException('商家出餐慢')" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium text-left hover:bg-slate-100">
+                                        🐢 商家出餐慢
+                                    </button>
+                                    <button onclick="reportException('社区门禁禁止骑行')" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium text-left hover:bg-slate-100">
+                                        🚧 门禁禁行/强步行
+                                    </button>
+                                    <button onclick="reportException('写字楼电梯拥堵')" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium text-left hover:bg-slate-100">
+                                        🛗 电梯拥堵>8m
+                                    </button>
+                                    <button onclick="reportException('顾客联系不上')" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-medium text-left hover:bg-slate-100">
+                                        📱 顾客失联/改地址
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- ==================== TAB 3: ROUTE (路线/经验地图) ==================== -->
+                        <div id="tab-route" class="tab-content hidden space-y-3.5">
+                            
+                            <!-- Interactive Map Preview Area -->
+                            <div class="relative w-full h-48 bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-inner flex flex-col justify-between p-3 font-mono text-white">
+                                <div class="absolute inset-0 bg-slate-900 opacity-80 pointer-events-none"></div>
+                                <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" viewBox="0 0 300 180">
+                                    <path d="M 20 140 Q 90 20 180 100 T 280 40" fill="none" stroke="#ffd101" stroke-width="3" stroke-dasharray="4 2"/>
+                                    <circle cx="180" cy="100" r="8" fill="#ffd101" />
+                                    <circle cx="90" cy="55" r="6" fill="#f59e0b" />
+                                </svg>
+
+                                <div class="relative z-10 flex justify-between items-center">
+                                    <span class="px-2.5 py-1 bg-slate-950/90 rounded-md border border-slate-700 text-[11px] text-meituan-brand font-bold">
+                                        <i class="fa-solid fa-location-arrow mr-1"></i>华南理工核心网格区域地图
+                                    </span>
+                                    <span class="text-[10px] text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded">实时导航中</span>
+                                </div>
+
+                                <div class="relative z-10 bg-slate-950/90 p-2.5 rounded-xl border border-slate-700/80 text-xs space-y-1 backdrop-blur-sm">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-white font-bold">推荐避坑路线：创智大厦西门进</span>
+                                        <span class="text-meituan-brand font-bold text-[10px]">省 4 分钟</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-300 font-sans">东门临时封闭施工，同区域骑手已更新西门货梯入口标定。</p>
+                                </div>
+                            </div>
+
+                            <!-- Tacit Experience Insights Feed -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                                    <span class="font-bold text-xs text-slate-900 font-mono uppercase"><i class="fa-solid fa-chalkboard-user text-amber-500 mr-1.5"></i>区域经验黑板报 (已验真)</span>
+                                    <span class="text-[10px] text-slate-400 font-mono">共 14 条活跃标记</span>
+                                </div>
+
+                                <div class="space-y-2 text-xs font-sans">
+                                    <div class="p-2.5 bg-amber-50/80 border border-amber-200/80 rounded-xl space-y-1">
+                                        <div class="flex justify-between items-center font-mono text-[11px]">
+                                            <span class="font-bold text-amber-900">📍 C3 栋宿舍三号门</span>
+                                            <span class="text-slate-400">骑手老张 10m前更新</span>
+                                        </div>
+                                        <p class="text-slate-700 text-[11px]">保安禁止骑行进入，建议将车辆停放于西侧地下室斜坡口，步行 150 米更省时。</p>
+                                    </div>
+
+                                    <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+                                        <div class="flex justify-between items-center font-mono text-[11px]">
+                                            <span class="font-bold text-slate-800">☕ 霸王茶姬出餐时段</span>
+                                            <span class="text-slate-400">系统数据融合</span>
+                                        </div>
+                                        <p class="text-slate-600 text-[11px]">11:30 - 12:15 为线上压单高峰，现场需等待 6-10 分钟，系统已将该时段 ETA 上调。</p>
+                                    </div>
+                                </div>
+
+                                <button onclick="toggleVoiceAI(true)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl font-mono transition">
+                                    + 我要补充语音避坑标签
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- ==================== TAB 4: PROFILE (我的) ==================== -->
+                        <div id="tab-profile" class="tab-content hidden space-y-3.5">
+                            
+                            <!-- Profile Header -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-14 h-14 rounded-2xl bg-meituan-brand flex items-center justify-center text-slate-950 font-bold text-xl shadow-md">
+                                        李
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center space-x-2">
+                                            <h4 class="font-bold text-slate-900 text-base">小李</h4>
+                                            <span class="px-2 py-0.5 rounded bg-slate-900 text-meituan-brand text-[10px] font-mono font-bold">经验达人 L5</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-0.5 font-mono">华南理工网格责任骑手 · 经验贡献分 890</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center font-mono">
+                                    <div class="p-2 bg-slate-50 rounded-xl">
+                                        <div class="text-[10px] text-slate-400">今日收益</div>
+                                        <div class="text-base font-bold text-slate-900">￥218.5</div>
+                                    </div>
+                                    <div class="p-2 bg-slate-50 rounded-xl">
+                                        <div class="text-[10px] text-slate-400">完成单数</div>
+                                        <div class="text-base font-bold text-slate-900">24 单</div>
+                                    </div>
+                                    <div class="p-2 bg-slate-50 rounded-xl">
+                                        <div class="text-[10px] text-slate-400">经验打标</div>
+                                        <div class="text-base font-bold text-amber-600">14 条</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tacit Knowledge Contributions -->
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2 font-mono">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-xs text-slate-900">我的经验资产与复用结果</span>
+                                    <span class="text-[10px] text-emerald-600 font-bold">已帮助 128 名骑手</span>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1 font-sans">
+                                    <div class="font-bold text-slate-800">贡献度最高的标签：</div>
+                                    <p class="text-slate-600 text-[11px]">“写字楼 B 座货梯高峰等待预警” —— 被采纳 42 次，获系统算力补贴 ￥21.0</p>
+                                </div>
+                            </div>
+
+                            <!-- AI Dispute Appeal Button -->
+                            <button onclick="showToast('AI 智能体已完成历史订单扫描，当前无异常扣款', 'success')" class="w-full p-3 bg-slate-900 text-white font-mono font-bold text-xs rounded-2xl shadow-md hover:bg-slate-800 transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-gavel text-meituan-brand"></i>
+                                <span>发起历史争议订单 AI 自动申诉</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Floating Global Voice AI Mic Button (Updated Custom Voice Icon) -->
+                    <button type="button" onclick="toggleVoiceAI(true)" title="点击或按住 AI 语音助手" class="absolute bottom-16 right-4 z-40 w-14 h-14 rounded-full bg-slate-900 text-meituan-brand shadow-float flex items-center justify-center border-[3px] border-meituan-brand hover:scale-105 active:scale-95 transition-transform group">
+                        <svg class="w-7 h-7 text-meituan-brand group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="22"></line>
+                            <path d="M3 10c0-1 1-1.5 1.5-1.5" stroke-width="1.8" opacity="0.8"></path>
+                            <path d="M21 10c0-1-1-1.5-1.5-1.5" stroke-width="1.8" opacity="0.8"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Bottom App Navigation Bar -->
+                    <div class="bg-white border-t border-slate-200 h-16 px-4 grid grid-cols-4 items-center text-center font-mono text-[10px] font-bold z-30 select-none">
+                        <button onclick="switchTab('task')" id="nav-task" class="nav-btn text-slate-900 flex flex-col items-center space-y-1">
+                            <i class="fa-solid fa-list-check text-base"></i>
+                            <span>任务</span>
+                        </button>
+                        <button onclick="switchTab('delivery')" id="nav-delivery" class="nav-btn text-slate-400 flex flex-col items-center space-y-1 hover:text-slate-700">
+                            <i class="fa-solid fa-truck-fast text-base"></i>
+                            <span>配送</span>
+                        </button>
+                        <button onclick="switchTab('route')" id="nav-route" class="nav-btn text-slate-400 flex flex-col items-center space-y-1 hover:text-slate-700">
+                            <i class="fa-solid fa-map-location-dot text-base"></i>
+                            <span>路线</span>
+                        </button>
+                        <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn text-slate-400 flex flex-col items-center space-y-1 hover:text-slate-700">
+                            <i class="fa-solid fa-user text-base"></i>
+                            <span>我的</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal 1: Order Detail Sheet -->
+            <div id="modal-order-detail" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden font-sans">
+                <div class="bg-white w-full max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3 font-mono">
+                        <div>
+                            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">AI 分析推演矩阵</span>
+                            <h3 id="modal-order-title" class="text-base font-bold text-slate-900 mt-1">霸王茶姬 (华南理工大学店)</h3>
+                        </div>
+                        <button onclick="closeModal('modal-order-detail')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="space-y-3 font-mono text-xs">
+                        <div class="p-3 bg-slate-50 rounded-xl space-y-1 border border-slate-200">
+                            <div class="text-slate-400 text-[10px]">基础预计路线</div>
+                            <div class="text-slate-800 font-bold">接单点 → 取餐 (1.2km) → 创智大厦 B 座 1204 (2.8km)</div>
+                        </div>
+
+                        <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1.5">
+                            <div class="font-bold text-emerald-900 text-xs">AI 评估收益与风险：</div>
+                            <ul class="text-[11px] text-emerald-800 space-y-1 list-disc list-inside">
+                                <span>顺路重合度高 (98%)，边际配送成本极低</span><br/>
+                                <span>商家当前无积单，预计到店 2 分钟内可完成出餐</span><br/>
+                                <span>目标大楼开放骑手货梯，垂直通行延迟预期 &lt; 3 分钟</span>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex space-x-2">
+                        <button onclick="closeModal('modal-order-detail')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">
+                            返回列表
+                        </button>
+                        <button onclick="grabOrder('霸王茶姬'); closeModal('modal-order-detail');" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 shadow-md">
+                            立即确认接单
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal 2: Global Voice AI Console Modal -->
+            <div id="modal-voice-ai" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden font-mono">
+                <div class="bg-slate-900 text-white w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl border border-slate-800 relative">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-microphone-lines text-meituan-brand text-lg"></i>
+                            <span class="font-bold text-sm text-meituan-brand">AI 语音协同助手</span>
+                        </div>
+                        <button onclick="toggleVoiceAI(false)" class="text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center py-6 space-y-4">
+                        <div class="relative">
+                            <div class="w-20 h-20 rounded-full bg-meituan-brand/20 border-2 border-meituan-brand flex items-center justify-center text-meituan-brand text-3xl animate-pulse">
+                                <i class="fa-solid fa-microphone"></i>
+                            </div>
+                            <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-meituan-brand text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
+                                倾听中...
+                            </span>
+                        </div>
+                        <p id="voice-recognized-text" class="text-xs text-slate-300 text-center font-sans px-2 min-h-[36px]">
+                            “小李，请直接说出您遇到的异常（如：太二酸菜鱼还要等多久，或创智大厦保安不给进）”
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <button onclick="simulateVoiceInput('帮我打标：商家积单严重')" class="p-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:bg-slate-700 text-left">
+                            🗣️ “打标商家积单”
+                        </button>
+                        <button onclick="simulateVoiceInput('申请梯控迟到免罚')" class="p-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:bg-slate-700 text-left">
+                            🗣️ “申请梯控免罚”
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Language Toggle State — default 'en' to match homepage
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            const elements = document.querySelectorAll('[data-en][data-zh]');
+            elements.forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) el.textContent = text;
+            });
+            const langLabel = document.getElementById('lang-label');
+            if (langLabel) langLabel.textContent = currentLang === 'zh' ? 'EN / 中' : '中 / EN';
+            try { localStorage.setItem('portfolio_lang', currentLang); } catch(e) {}
+        }
+
+        function applySavedLanguage() {
+            try {
+                const saved = localStorage.getItem('portfolio_lang') || 'en';
+                currentLang = saved;
+                const elements = document.querySelectorAll('[data-en][data-zh]');
+                elements.forEach(el => {
+                    const text = el.getAttribute(`data-${currentLang}`);
+                    if (text) el.textContent = text;
+                });
+                const langLabel = document.getElementById('lang-label');
+                if (langLabel) langLabel.textContent = currentLang === 'zh' ? 'EN / 中' : '中 / EN';
+            } catch(e) {}
+        }
+
+        // Spatial Simulator Node Switching Logic
+        const nodeAssets = {
+            1: "动态商家积单延迟标定 + 区域权重动态补偿",
+            2: "园区大门强步行限制 + 最佳骑行入口导航修正",
+            3: "高层写字楼午高峰电梯垂直延误 +8m 自动补时"
+        };
+
+        function selectNode(nodeId) {
+            [1, 2, 3].forEach(id => {
+                const card = document.getElementById(`node-card-${id}`);
+                if (card) {
+                    if (id === nodeId) {
+                        card.className = "cursor-pointer p-4 bg-mono-800/80 border border-meituan-brand/60 rounded hover:bg-mono-800 transition space-y-2";
+                    } else {
+                        card.className = "cursor-pointer p-4 bg-mono-800/40 border border-mono-700 rounded hover:bg-mono-800 transition space-y-2";
+                    }
+                }
+            });
+
+            const assetElement = document.getElementById('node-asset-text');
+            if (assetElement && nodeAssets[nodeId]) {
+                assetElement.textContent = nodeAssets[nodeId];
+            }
+        }
+
+        // Mobile Prototype Navigation Tabs
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-slate-900');
+                btn.classList.add('text-slate-400');
+            });
+
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) targetTab.classList.remove('hidden');
+
+            const targetNav = document.getElementById(`nav-${tabId}`);
+            if (targetNav) {
+                targetNav.classList.remove('text-slate-400');
+                targetNav.classList.add('text-slate-900');
+            }
+        }
+
+        // Toast Feedback System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `p-3 rounded-xl text-xs font-mono font-bold shadow-lg transition-all transform translate-y-0 opacity-100 flex items-center justify-between ${
+                type === 'success' ? 'bg-emerald-900 text-emerald-100 border border-emerald-700' : 'bg-slate-900 text-white border border-slate-700'
+            }`;
+            toast.innerHTML = `<span>${message}</span><i class="fa-solid fa-check text-meituan-brand ml-2"></i>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // Modal Controls
+        function openOrderDetail(orderId) {
+            const modal = document.getElementById('modal-order-detail');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function grabOrder(storeName) {
+            showToast(`成功强抢并录入订单 [${storeName}]！`, 'success');
+        }
+
+        function toggleVoiceAI(show) {
+            const modal = document.getElementById('modal-voice-ai');
+            if (modal) {
+                if (show) modal.classList.remove('hidden');
+                else modal.classList.add('hidden');
+            }
+        }
+
+        function simulateVoiceInput(text) {
+            const label = document.getElementById('voice-recognized-text');
+            if (label) label.textContent = `识别中: "${text}"`;
+            setTimeout(() => {
+                showToast(`AI 已收到语音指令: "${text}"，已在全局更新！`, 'success');
+                toggleVoiceAI(false);
+            }, 800);
+        }
+
+        function executeOrderSwap() {
+            showToast('已完成 AI 动态换单！避开出餐积压，预计节省 8 分钟！', 'success');
+        }
+
+        function confirmPickup() {
+            showToast('取餐成功！已自动开启极速配路线规划', 'success');
+        }
+
+        function reportException(reason) {
+            showToast(`异常 [${reason}] 已打标，AI 已为该单免罚申报备案`, 'success');
+        }
+
+        // Scroll Progress Indicator
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = scrolled + '%';
+        });
+
+        // Initialize Lucide Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            // Sync language with portfolio-wide localStorage
+            applySavedLanguage();
+            // Sync theme with portfolio-wide localStorage
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved === 'dark' || (!saved && !document.documentElement.classList.contains('dark'))) {
+                    if (saved === 'dark') document.documentElement.classList.add('dark');
+                    else if (saved === 'light') document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        });
+
+        // Theme toggle with localStorage sync
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch(e) {}
+        }
+    </script>
+</body>
+</html>

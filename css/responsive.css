@@ -1,0 +1,12 @@
+/* =================================================================
+ * responsive.css — Media-query / pointer-specific overrides
+ * (Most responsive behaviour is handled by Tailwind utilities;
+ *  this file holds the custom media queries.)
+ * ================================================================= */
+
+/* Hide default cursor on desktop for custom ball cursor experience */
+@media (pointer: fine) {
+    html, body, a, button, input {
+        cursor: none !important;
+    }
+}

@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <!-- Chosen Palette: Editorial Slate & Warm Academic Neutral -->
+    <!-- Application Structure Plan:
+        1. Sticky Header & Toolchain Bar: Modern research portfolio header showcasing core quantitative analytics stack (SPSS, AMOS, Python, SEM).
+        2. 01 Project Overview: Hero card layout with core research metrics and high-level project framing.
+        3. 02 Research Question: Interactive comparison layout contrasting traditional physical urban renewal focus with psychological adaptation metrics.
+        4. 03 Research Framework: Interactive SEM Conceptual Diagram built via CSS/Canvas with active hypothesis details and SEM mathematical formulas.
+        5. 04 Data Collection: Interactive 4-grid dashboard featuring survey demographics, sample distributions, and resident behavioral cluster matrix.
+        6. 05 Data Analysis (Core Analytics Hub):
+           - SPSS Statistical Validation metrics dashboard (Cronbach's Alpha, KMO, Bartlett's).
+           - AMOS Structural Equation Model path analysis metrics & model fit scorecard.
+           - Live Barabási-Albert Complex Network Simulation powered by HTML5 Canvas with adjustable neighborhood support threshold sliders (alpha) to demonstrate social network propagation logic.
+        7. 06 Key Findings (Insights): Interactive multi-dimensional radar comparison and thematic insight cards detailing findings.
+        8. 07 Outcome (Research Contribution): 4-pillar actionable urban planning strategy cards and an interactive recommendation filter.
+        Why this structure: To highlight data analytics rigor while avoiding a flat paper-like layout, engaging recruiters through dynamic exploration.
+    -->
+    <!-- Visualization & Content Choices:
+        - Chart.js (Canvas): Used for pre/post relocation psychology metrics, age & satisfaction distribution, and reliability breakdown.
+        - HTML5 Canvas: Custom Barabási-Albert scale-free complex network simulator with real-time parameter tweaking.
+        - HTML/Tailwind CSS Grid/Flexbox: Clean semantic UI cards, typography grids, and interactive SEM path node diagrams.
+        - NO SVG or Mermaid JS used. All visual graphs use HTML5 Canvas or styled DOM elements.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QIANJU | 迁居心理学研究 - Research & Data Analytics Case Study</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#FAF9F6',
+                            100: '#F5F3EF',
+                            200: '#E7E4DC',
+                            700: '#4A4741',
+                            800: '#2C2A26',
+                            900: '#1C1A17',
+                            950: '#0F0E17',
+                        },
+                        indigo: {
+                            900: '#1E1B4B',
+                            950: '#0F0E26',
+                        },
+                        amber: {
+                            600: '#D97706',
+                            700: '#B45309',
+                        },
+                        teal: {
+                            700: '#0F766E',
+                            800: '#115E59',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- FontAwesome for CSS Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .network-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            background-color: #111827;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+        /* Custom styled scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F3EF;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1C1A17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4A4741;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9CA3AF;
+        }
+
+        /* Dark Mode Section Tag vs Heading Title Styling */
+        .dark .section-title-tag {
+            color: #f97316 !important; /* Vibrant Orange for Section Label Tags (02-07) */
+        }
+        .dark h1,
+        .dark h2 {
+            color: #ffffff !important; /* Clean White for Main Headings in Dark Mode */
+        }
+    </style>
+</head>
+<body class="bg-stone-50 dark:bg-stone-950 text-stone-800 dark:text-stone-100 font-sans antialiased selection:bg-amber-600 selection:text-white transition-colors duration-300">
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-50 bg-stone-50/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Portfolio Back Button -->
+                <button onclick="window.location.href='../index.html'" class="inline-flex items-center space-x-1.5 text-xs font-mono font-semibold text-stone-500 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 transition focus:outline-none shrink-0" title="Back to Home">
+                    <span class="text-sm">←</span>
+                    <span data-en="Back" data-zh="返回首页">返回首页</span>
+                </button>
+                <span class="text-stone-300 dark:text-stone-700 shrink-0">|</span>
+                <span class="text-xs font-mono font-semibold tracking-wider truncate max-w-[180px] sm:max-w-none text-stone-900 dark:text-stone-100" data-en="RELOCATION PSYCHOLOGY STUDY" data-zh="迁居心理学研究">迁居心理学研究</span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-mono text-stone-600 dark:text-stone-400">
+                <a href="#overview" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors" data-en="01.OVERVIEW" data-zh="01.概述">01.概述</a>
+                <a href="#question" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors" data-en="02.RESEARCH QUESTION" data-zh="02.研究问题">02.研究问题</a>
+                <a href="#framework" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors" data-en="03.FRAMEWORK" data-zh="03.理论模型">03.理论模型</a>
+                <a href="#data" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors" data-en="04.USER RESEARCH" data-zh="04.用户调研">04.用户调研</a>
+                <a href="#analysis" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors text-amber-700 dark:text-amber-400 font-bold" data-en="05.ANALYSIS" data-zh="05.量化分析">05.量化分析</a>
+                <a href="#findings" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors" data-en="06.FINDINGS" data-zh="06.核心洞察">06.核心洞察</a>
+                <a href="#outcome" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors" data-en="07.OUTCOME" data-zh="07.策略成果">07.策略成果</a>
+            </nav>
+            
+            <!-- Header Controls: Language Switcher & Dark Mode Toggle -->
+            <div class="flex items-center space-x-3">
+                <!-- Language Toggle Button -->
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white/80 dark:bg-stone-900/80 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 transition-all text-xs font-semibold shadow-sm focus:outline-none">
+                    <i class="fa-solid fa-globe text-orange-500 text-sm"></i>
+                    <span id="langLabelEN" class="text-stone-400 dark:text-stone-500">EN</span>
+                    <span class="text-stone-300 dark:text-stone-600">/</span>
+                    <span id="langLabelZH" class="font-bold text-stone-900 dark:text-white">中</span>
+                </button>
+
+                <!-- Theme Toggle Button -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" class="w-9 h-9 rounded-full border border-stone-300 dark:border-stone-700 bg-white/80 dark:bg-stone-900/80 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-amber-400 flex items-center justify-center transition-all shadow-sm focus:outline-none">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-20">
+
+        <!-- SECTION 01: PROJECT OVERVIEW -->
+        <section id="overview" class="scroll-mt-24 space-y-6">
+            <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 sm:p-10 shadow-sm relative overflow-hidden transition-colors">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-50 dark:bg-amber-950/20 rounded-full blur-3xl -z-0 opacity-60"></div>
+                
+                <!-- Section Header & Context -->
+                <div class="relative z-10 space-y-4">
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-mono font-medium px-2.5 py-1 rounded" data-zh="研究与数据分析项目" data-en="Research & Data Analytics Project">研究与数据分析项目</span>
+                        <span class="bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-mono px-2.5 py-1 rounded" data-zh="城市更新与社会心理学" data-en="Urban Renewal & Social Psychology">城市更新与社会心理学</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-mono px-2.5 py-1 rounded" data-zh="北京核心区外迁研究" data-en="Beijing Core Area Relocation">北京核心区外迁研究</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900 dark:text-white" data-zh="迁居心理学研究" data-en="Relocation Psychology Study">
+                        迁居心理学研究
+                    </h1>
+                    <p class="text-lg sm:text-xl font-medium text-stone-600 dark:text-stone-300 max-w-3xl" data-zh="探索城市更新计划下居民迁居后的心理适应性与场所依赖" data-en="Understanding psychological adaptation among residents affected by urban renewal programs.">
+                        探索城市更新计划下居民迁居后的心理适应性与场所依赖
+                    </p>
+                    
+                    <p class="text-stone-600 dark:text-stone-400 leading-relaxed max-w-4xl pt-2 border-t border-stone-100 dark:border-stone-800 text-sm sm:text-base" data-zh="本研究聚焦北京市“申请式退租”政策下老城区外迁居民（以中老年群体为主）的适应性难题。通过深度融合定量数据分析与定性用户研究，探究居住空间物理迁移如何转化为社会关系断裂与心理归属感重塑，并建立理论模型提供可依循的社区治理与规划优化路径。" data-en="This research focuses on the adaptation challenges of residents relocated from Beijing's core old city area under the voluntary tenant eviction program. By integrating quantitative data analysis with qualitative user research, the project explores how spatial migration translates into social connection breaks and psychological attachment rebuilding, establishing a structural equation model to guide community governance.">
+                        本研究聚焦北京市“申请式退租”政策下老城区外迁居民（以中老年群体为主）的适应性难题。通过深度融合定量数据分析与定性用户研究，探究居住空间物理迁移如何转化为社会关系断裂与心理归属感重塑，并建立理论模型提供可依循的社区治理与规划优化路径。
+                    </p>
+                </div>
+
+                <!-- Toolchain Badges / Technical Stack Ribbon -->
+                <div class="mt-8 pt-6 border-t border-stone-200 dark:border-stone-800 grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div class="bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/60 rounded-lg p-3 text-center">
+                        <div class="text-xs text-stone-500 dark:text-stone-400 font-mono uppercase">STATISTICS</div>
+                        <div class="text-sm font-bold text-indigo-900 dark:text-indigo-300 mt-0.5"><i class="fa-solid fa-square-poll-vertical text-amber-600 mr-1"></i> SPSS</div>
+                    </div>
+                    <div class="bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/60 rounded-lg p-3 text-center">
+                        <div class="text-xs text-stone-500 dark:text-stone-400 font-mono uppercase">SEM MODELING</div>
+                        <div class="text-sm font-bold text-indigo-900 dark:text-indigo-300 mt-0.5"><i class="fa-solid fa-diagram-project text-amber-600 mr-1"></i> AMOS</div>
+                    </div>
+                    <div class="bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/60 rounded-lg p-3 text-center">
+                        <div class="text-xs text-stone-500 dark:text-stone-400 font-mono uppercase">SIMULATION</div>
+                        <div class="text-sm font-bold text-indigo-900 dark:text-indigo-300 mt-0.5"><i class="fa-brands fa-python text-amber-600 mr-1"></i> Python Network</div>
+                    </div>
+                    <div class="bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/60 rounded-lg p-3 text-center">
+                        <div class="text-xs text-stone-500 dark:text-stone-400 font-mono uppercase">SAMPLE SIZE</div>
+                        <div class="text-sm font-bold text-indigo-900 dark:text-indigo-300 mt-0.5"><i class="fa-solid fa-users text-amber-600 mr-1"></i> N=200+ Survey</div>
+                    </div>
+                    <div class="bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/60 rounded-lg p-3 text-center col-span-2 sm:col-span-1">
+                        <div class="text-xs text-stone-500 dark:text-stone-400 font-mono uppercase">QUALITATIVE</div>
+                        <div class="text-sm font-bold text-indigo-900 dark:text-indigo-300 mt-0.5"><i class="fa-solid fa-comments text-amber-600 mr-1"></i> N=20 Interviews</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: RESEARCH QUESTION -->
+        <section id="question" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-amber-600 pl-4">
+                <span class="section-title-tag text-xs font-mono text-amber-700 dark:text-orange-500 tracking-widest uppercase" data-zh="02 研究问题" data-en="02 RESEARCH QUESTION">02 研究问题</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1" data-zh="什么决定了迁居后的长期居住满意度？" data-en="What Determines Post-Relocation Satisfaction?">什么决定了迁居后的长期居住满意度？</h2>
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed" data-zh="城市更新（Urban Renewal）往往偏重于硬件房屋改造与物理居住条件的扩张，然而居民外迁后的心理适应（Psychological Adaptation）却高度复杂且难以量化。本研究旨在探讨在中心城区疏解背景下，究竟是哪些核心环境变量与社会支持因子决定了外迁居民的长期居住满意度与场所依赖感。" data-en="Urban renewal projects often focus on physical housing improvements. However, psychological adaptation after relocation remains highly complex and difficult to measure. This study explores which environmental and social support factors determine residents' post-relocation satisfaction.">
+                城市更新（Urban Renewal）往往偏重于硬件房屋改造与物理居住条件的扩张，然而居民外迁后的心理适应（Psychological Adaptation）却高度复杂且难以量化。本研究旨在探讨在中心城区疏解背景下，究竟是哪些核心环境变量与社会支持因子决定了外迁居民的长期居住满意度与场所依赖感。
+            </p>
+
+            <!-- Comparison Cards System -->
+            <div class="grid md:grid-cols-2 gap-6 pt-2">
+                <!-- Card 1: Traditional Focus -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:border-stone-300 dark:hover:border-stone-700 transition-all">
+                    <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3 mb-4">
+                        <span class="text-xs font-mono font-bold text-stone-500 dark:text-stone-400 uppercase" data-zh="传统焦点" data-en="TRADITIONAL FOCUS">传统焦点</span>
+                        <span class="bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs px-2.5 py-0.5 rounded-full font-medium" data-zh="物理改造视角" data-en="Physical Perspective">物理改造视角</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-3" data-zh="物理居住条件提升" data-en="Physical Improvements"><i class="fa-solid fa-building-circle-check text-stone-400 mr-2"></i> 物理居住条件提升</h3>
+                    <ul class="space-y-2.5 text-sm text-stone-600 dark:text-stone-300">
+                        <li class="flex items-start"><i class="fa-solid fa-angle-right text-stone-400 mt-1 mr-2"></i> <span><strong>居住面积增加 (Housing Expansion):</strong> 人均居住面积增大，厨卫设施标准化更新。</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-angle-right text-stone-400 mt-1 mr-2"></i> <span><strong>基础设施提升 (Infrastructure Upgrade):</strong> 电梯安置房、现代物业服务与社区绿化。</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-angle-right text-stone-400 mt-1 mr-2"></i> <span><strong>基础商业配套 (Basic Facilities):</strong> 区域主干道打通，周边公租房与共有产权房成片开发。</span></li>
+                    </ul>
+                    <div class="mt-5 p-3 bg-stone-50 dark:bg-stone-800/60 rounded-lg text-xs text-stone-500 dark:text-stone-400 border border-stone-200/60 dark:border-stone-700/60" data-zh="<i class='fa-solid fa-circle-info mr-1'></i> 传统规划假设“居住条件改善提升满意度”，却忽视了空间跨度带来的生活成本与社交距离剧增。" data-en="<i class='fa-solid fa-circle-info mr-1'></i> Traditional planning assumes physical improvement equals higher satisfaction, overlooking increased living costs and social distance.">
+                        <i class="fa-solid fa-circle-info mr-1"></i> 传统规划假设“居住条件改善提升满意度”，却忽视了空间跨度带来的生活成本与社交距离剧增。
+                    </div>
+                </div>
+
+                <!-- Card 2: Research Focus -->
+                <div class="bg-white dark:bg-stone-900 border-2 border-indigo-900/10 dark:border-indigo-400/30 rounded-xl p-6 shadow-sm hover:border-indigo-900/30 dark:hover:border-indigo-400/50 transition-all relative">
+                    <div class="absolute -top-3 right-6 bg-indigo-900 text-white text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase" data-zh="研究重点" data-en="RESEARCH FOCUS">
+                        研究重点
+                    </div>
+                    <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3 mb-4">
+                        <span class="text-xs font-mono font-bold text-indigo-900 dark:text-indigo-300 uppercase" data-zh="心理与社交重构" data-en="PSYCHOLOGICAL ADAPTATION">心理与社交重构</span>
+                        <span class="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs px-2.5 py-0.5 rounded-full font-medium" data-zh="心理与社交视角" data-en="Social & Psych Perspective">心理与社交视角</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-3" data-zh="心理适应与社会网络因素" data-en="Psychological & Social Factors"><i class="fa-solid fa-brain text-amber-600 dark:text-amber-400 mr-2"></i> 心理适应与社会网络因素</h3>
+                    <ul class="space-y-2.5 text-sm text-stone-600 dark:text-stone-300">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-amber-600 dark:text-amber-400 mt-1 mr-2"></i> <span><strong>场所依赖理论 ($PA = x \cdot PD + (1-x) \cdot PI$):</strong> 场所功能依赖 (Place Dependence) 与情感认同 (Place Identity) 的双重调谐。</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-amber-600 dark:text-amber-400 mt-1 mr-2"></i> <span><strong>熟人社交网络重构 (Social Network Reconstruction):</strong> 熟人邻里链条断裂后，新社区交往便利度与支持感。</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-amber-600 dark:text-amber-400 mt-1 mr-2"></i> <span><strong>文化记忆与归属感缺失 (Identity Loss):</strong> 从“胡同街坊”到“高层业主”的身份认同错位与孤独感调节。</span></li>
+                    </ul>
+                    <div class="mt-5 p-3 bg-amber-50/80 dark:bg-amber-950/40 rounded-lg text-xs text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60" data-zh="<i class='fa-solid fa-lightbulb mr-1'></i> 本研究通过量化模型揭示：心理适应与社交嵌入是缓解外迁焦虑、提升长期满意度的决定性中介。" data-en="<i class='fa-solid fa-lightbulb mr-1'></i> Our model reveals that psychological adaptation and social embedding are critical mediators for long-term satisfaction.">
+                        <i class="fa-solid fa-lightbulb mr-1"></i> 本研究通过量化模型揭示：心理适应与社交嵌入是缓解外迁焦虑、提升长期满意度的决定性中介。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: RESEARCH FRAMEWORK -->
+        <section id="framework" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-indigo-900 dark:border-orange-500 pl-4">
+                <span class="section-title-tag text-xs font-mono text-indigo-900 dark:text-orange-500 tracking-widest uppercase" data-zh="03 理论模型" data-en="03 RESEARCH FRAMEWORK">03 理论模型</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1" data-zh="结构方程模型 (SEM) 概念框架" data-en="Structural Equation Model (SEM) Conceptual Framework">结构方程模型 (SEM) 概念框架</h2>
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed" data-zh="本研究构建了一个整合“实体空间-社会关联-公共服务-心理调适”的多维度结构方程模型（Structural Equation Modeling, SEM），系统性化解外迁适应过程中的路径关系与直接/间接效应假设。" data-en="This research establishes an integrated SEM framework linking living environment, community connection, public services, and psychological adaptation to test path hypotheses.">
+                本研究构建了一个整合“实体空间-社会关联-公共服务-心理调适”的多维度结构方程模型（Structural Equation Modeling, SEM），系统性化解外迁适应过程中的路径关系与直接/间接效应假设。
+            </p>
+
+            <!-- Conceptual Diagram Interactive Graphic -->
+            <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-4 gap-2">
+                    <div>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="概念模型关系图 (SEM Latent Variables Layout)" data-en="SEM Conceptual Model Layout">概念模型关系图 (SEM Latent Variables Layout)</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400" data-zh="点击下方变量框查看研究假设（Hypothesis）与路径设计" data-en="Click variable nodes below to view detailed hypotheses">点击下方变量框查看研究假设（Hypothesis）与路径设计</p>
+                    </div>
+                    <div class="text-xs font-mono bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 px-3 py-1.5 rounded-lg">
+                        Formula: $PA = x \cdot PD + (1-x) \cdot PI$
+                    </div>
+                </div>
+
+                <!-- Interactive Visual Node Network -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    
+                    <!-- Left Column: Exogenous Variables -->
+                    <div class="space-y-4">
+                        <div class="text-xs font-mono font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider" data-zh="外生潜变量 (Exogenous Variables)" data-en="Exogenous Variables">外生潜变量 (Exogenous Variables)</div>
+                        
+                        <div onclick="showHypothesis('env')" id="node-env" class="cursor-pointer bg-stone-50 dark:bg-stone-800/70 border-2 border-stone-300 dark:border-stone-700 hover:border-amber-600 rounded-xl p-4 transition-all space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-stone-900 dark:text-white" data-zh="居住环境适宜度" data-en="Living Environment"><i class="fa-solid fa-tree text-teal-700 dark:text-teal-400 mr-2"></i> 居住环境适宜度</span>
+                                <span class="text-xs font-mono bg-stone-200 dark:bg-stone-700 px-2 py-0.5 rounded text-stone-700 dark:text-stone-300">$\xi_1$</span>
+                            </div>
+                            <p class="text-xs text-stone-500 dark:text-stone-400" data-zh="居住空间适宜性、景观与适老化配套" data-en="Housing suitability, green landscape & accessibility">居住空间适宜性、景观与适老化配套</p>
+                        </div>
+
+                        <div onclick="showHypothesis('social')" id="node-social" class="cursor-pointer bg-stone-50 dark:bg-stone-800/70 border-2 border-stone-300 dark:border-stone-700 hover:border-amber-600 rounded-xl p-4 transition-all space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-stone-900 dark:text-white" data-zh="社区社交网络" data-en="Community Connection"><i class="fa-solid fa-people-arrows text-indigo-900 dark:text-indigo-400 mr-2"></i> 社区社交网络</span>
+                                <span class="text-xs font-mono bg-stone-200 dark:bg-stone-700 px-2 py-0.5 rounded text-stone-700 dark:text-stone-300">$\xi_2$</span>
+                            </div>
+                            <p class="text-xs text-stone-500 dark:text-stone-400" data-zh="熟人邻里网络、互动频率与社交恢复" data-en="Neighborhood social network & interaction frequency">熟人邻里网络、互动频率与社交恢复</p>
+                        </div>
+
+                        <div onclick="showHypothesis('service')" id="node-service" class="cursor-pointer bg-stone-50 dark:bg-stone-800/70 border-2 border-stone-300 dark:border-stone-700 hover:border-amber-600 rounded-xl p-4 transition-all space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-stone-900 dark:text-white" data-zh="公共服务可达性" data-en="Public Services"><i class="fa-solid fa-hospital-user text-amber-600 dark:text-amber-400 mr-2"></i> 公共服务可达性</span>
+                                <span class="text-xs font-mono bg-stone-200 dark:bg-stone-700 px-2 py-0.5 rounded text-stone-700 dark:text-stone-300">$\xi_3$</span>
+                            </div>
+                            <p class="text-xs text-stone-500 dark:text-stone-400" data-zh="医疗便利性、公共交通与日常商超" data-en="Healthcare, public transit & daily amenities">医疗便利性、公共交通与日常商超</p>
+                        </div>
+                    </div>
+
+                    <!-- Middle Column: Path Connectors & Mediators -->
+                    <div class="flex flex-col items-center justify-center space-y-4 py-4 md:py-0">
+                        <div class="text-xs font-mono font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider text-center" data-zh="中介变量 (Mediators)" data-en="Mediators">中介变量 (Mediators)</div>
+                        <div class="w-full bg-indigo-950 dark:bg-indigo-900 text-white p-5 rounded-xl text-center space-y-2 shadow-md">
+                            <div class="text-xs font-mono text-amber-400 uppercase" data-zh="核心中介节点" data-en="Structural Path Hub">核心中介节点</div>
+                            <div class="font-bold text-base" data-zh="心理适应与压力调适" data-en="Psychological Adaptation & Stress">心理适应与压力调适</div>
+                            <div class="text-xs text-stone-300" data-zh="心理压力与归属感调适 ($\eta_1$)" data-en="Psychological stress & identity adaptation ($\eta_1$)">心理压力与归属感调适 ($\eta_1$)</div>
+                            <div class="text-[11px] bg-white/10 rounded px-2 py-1 inline-block text-amber-300 font-mono">
+                                Mediation Effect $\approx 47\%$
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Endogenous Target -->
+                    <div class="space-y-4">
+                        <div class="text-xs font-mono font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider" data-zh="内生终点 (Endogenous Target)" data-en="Endogenous Target">内生终点 (Endogenous Target)</div>
+                        <div class="bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-600/40 dark:border-amber-600/60 rounded-xl p-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-base text-stone-900 dark:text-white" data-zh="迁居后居住满意度" data-en="Post-Relocation Satisfaction"><i class="fa-solid fa-heart text-amber-600 dark:text-amber-400 mr-2"></i> 迁居后居住满意度</span>
+                                <span class="text-xs font-mono bg-amber-200 dark:bg-amber-900/80 text-amber-900 dark:text-amber-200 px-2 py-0.5 rounded">$\eta_2$</span>
+                            </div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="居民最终场所依赖 ($PA$) 与长期定居信心，包含功能依赖与情感认同的综合评价。" data-en="Final place attachment ($PA$) and settlement confidence, incorporating function and identity.">
+                                居民最终场所依赖 ($PA$) 与长期定居信心，包含功能依赖与情感认同的综合评价。
+                            </p>
+                            <div class="border-t border-amber-200 dark:border-amber-800 pt-2 text-[11px] font-mono text-amber-900 dark:text-amber-300">
+                                Total $R^2 = 0.684$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Hypothesis Detail Panel -->
+                <div id="hypothesis-panel" class="bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 rounded-xl p-4 text-xs space-y-2">
+                    <div class="font-bold text-stone-900 dark:text-white text-sm flex items-center" data-zh="<i class='fa-solid fa-square-check text-amber-600 dark:text-amber-400 mr-2'></i> 核心假设路径分析 (点击上方节点查看具体假设)" data-en="<i class='fa-solid fa-square-check text-amber-600 dark:text-amber-400 mr-2'></i> Hypothesis Analysis (Select a node above to inspect details)">
+                        <i class="fa-solid fa-square-check text-amber-600 dark:text-amber-400 mr-2"></i> 核心假设路径分析 (点击上方节点查看具体假设)
+                    </div>
+                    <div id="hypothesis-content" class="text-stone-600 dark:text-stone-300 leading-relaxed">
+                        • <strong>H1 (居住环境 -> 心理适应):</strong> 居住物理环境对心理压力缓解具有直接正向作用 ($\beta = 0.48, p < 0.001$)。<br>
+                        • <strong>H2 (社区社交 -> 心理压力):</strong> 社交链条断裂显著增加情绪压抑感与孤独感 ($\beta = 0.52, p < 0.001$)。<br>
+                        • <strong>H3 (公共服务 -> 居住满意度):</strong> 医疗交通便捷度提升外迁居民长期定居信心 42%。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: DATA COLLECTION -->
+        <section id="data" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-teal-700 dark:border-orange-500 pl-4">
+                <span class="section-title-tag text-xs font-mono text-teal-800 dark:text-orange-500 tracking-widest uppercase" data-zh="04 数据采集与用户调研" data-en="04 DATA COLLECTION & USER RESEARCH">04 数据采集与用户调研</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1" data-zh="用户调研与居民人口统计分析" data-en="User Research & Resident Demographics">用户调研与居民人口统计分析</h2>
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed" data-zh="调研团队深入通州区阳光佳苑社区与大兴区首创美澜湾社区等核心承接地点，采用混合研究方法（Mixed Methods）。通过 200+ 份定量问卷与 20 组深度访谈，精确定位外迁人群的行为模式与社会人口学特征。" data-en="The research team conducted mixed-method studies in reception communities, using 200+ questionnaires and 20 in-depth interviews to pinpoint relocation behavior patterns.">
+                调研团队深入通州区阳光佳苑社区与大兴区首创美澜湾社区等核心承接地点，采用混合研究方法（Mixed Methods）。通过 200+ 份定量问卷与 20 组深度访谈，精确定位外迁人群的行为模式与社会人口学特征。
+            </p>
+
+            <!-- 4-Grid Dashboard Layout -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-5 shadow-sm text-center space-y-1">
+                    <div class="text-3xl font-bold font-mono text-indigo-900 dark:text-indigo-300">200+</div>
+                    <div class="text-xs font-bold text-stone-700 dark:text-stone-200" data-zh="有效问卷回收" data-en="Valid Questionnaires">有效问卷回收</div>
+                    <div class="text-[11px] text-stone-500 dark:text-stone-400" data-zh="实地发放有效问卷总量" data-en="Total valid surveys collected">实地发放有效问卷总量</div>
+                </div>
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-5 shadow-sm text-center space-y-1">
+                    <div class="text-3xl font-bold font-mono text-teal-700 dark:text-teal-400">20</div>
+                    <div class="text-xs font-bold text-stone-700 dark:text-stone-200" data-zh="深度质性访谈" data-en="In-Depth Interviews">深度质性访谈</div>
+                    <div class="text-[11px] text-stone-500 dark:text-stone-400" data-zh="老城区退租居民深度质性访谈" data-en="Qualitative interviews with residents">老城区退租居民深度质性访谈</div>
+                </div>
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-5 shadow-sm text-center space-y-1">
+                    <div class="text-3xl font-bold font-mono text-amber-600 dark:text-amber-400">62.8%</div>
+                    <div class="text-xs font-bold text-stone-700 dark:text-stone-200" data-zh="高龄人口占比 (60岁+)" data-en="Elderly Ratio (60+ yrs)">高龄人口占比 (60岁+)</div>
+                    <div class="text-[11px] text-stone-500 dark:text-stone-400" data-zh="老龄人口占比显著高于普通社区" data-en="Significantly higher senior ratio">老龄人口占比显著高于普通社区</div>
+                </div>
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-5 shadow-sm text-center space-y-1">
+                    <div class="text-3xl font-bold font-mono text-stone-800 dark:text-stone-100">4 个聚类</div>
+                    <div class="text-xs font-bold text-stone-700 dark:text-stone-200" data-zh="居民行为人群画像" data-en="Resident Profiles">居民行为人群画像</div>
+                    <div class="text-[11px] text-stone-500 dark:text-stone-400" data-zh="通过聚类提取行为与心理画像" data-en="Cluster profiling analysis">通过聚类提取行为与心理画像</div>
+                </div>
+            </div>
+
+            <!-- Demographics & Cluster Matrix Section -->
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left: Interactive Demographics Chart -->
+                <div class="lg:col-span-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-5 shadow-sm space-y-3">
+                    <h3 class="text-sm font-bold text-stone-900 dark:text-white border-b border-stone-100 dark:border-stone-800 pb-2 flex items-center justify-between">
+                        <span><i class="fa-solid fa-chart-pie text-amber-600 dark:text-amber-400 mr-2"></i> <span data-zh="年龄分布与适应力关系" data-en="Age & Adaptation Analysis">年龄分布与适应力关系</span></span>
+                        <span class="text-xs font-mono text-stone-400">Demographic Breakdown</span>
+                    </h3>
+                    <p class="text-xs text-stone-500 dark:text-stone-400" data-zh="调研显示，60岁以上老年群体的适应困境显著高于中青年人群。" data-en="Survey shows adaptation challenges for seniors (60+) are significantly higher than younger groups.">调研显示，60岁以上老年群体的适应困境显著高于中青年人群。</p>
+                    <div class="chart-container">
+                        <canvas id="demographicsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Resident Grouping Cluster Matrix -->
+                <div class="lg:col-span-7 space-y-3">
+                    <h3 class="text-sm font-bold text-stone-900 dark:text-white flex items-center" data-zh="<i class='fa-solid fa-users-viewfinder text-indigo-900 dark:text-indigo-400 mr-2'></i> 居民行为与心理分群聚类 (Cluster Matrix)" data-en="<i class='fa-solid fa-users-viewfinder text-indigo-900 dark:text-indigo-400 mr-2'></i> Resident Behavioral Cluster Matrix">
+                        <i class="fa-solid fa-users-viewfinder text-indigo-900 dark:text-indigo-400 mr-2"></i> 居民行为与心理分群聚类 (Cluster Matrix)
+                    </h3>
+                    
+                    <div class="grid gap-3">
+                        <div class="bg-white dark:bg-stone-900 border-l-4 border-emerald-600 border border-stone-200 dark:border-stone-800 rounded-r-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-sm text-stone-900 dark:text-white" data-zh="聚类 A: 积极融入型 (Active Adapters)" data-en="Cluster A: Active Adapters">聚类 A: 积极融入型 (Active Adapters)</span>
+                                <span class="text-xs font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded">18.5%</span>
+                            </div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300" data-zh="社区活动参与度高，能主动利用微信或社区社团重建社交，心理落差小。" data-en="High participation, actively uses social channels to rebuild networks, low anxiety.">社区活动参与度高，能主动利用微信或社区社团重建社交，心理落差小。</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-stone-900 border-l-4 border-amber-600 border border-stone-200 dark:border-stone-800 rounded-r-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-sm text-stone-900 dark:text-white" data-zh="聚类 B: 被动适应型 (Reluctant Residents)" data-en="Cluster B: Reluctant Residents">聚类 B: 被动适应型 (Reluctant Residents)</span>
+                                <span class="text-xs font-mono bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded">38.2%</span>
+                            </div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300" data-zh="对物理住房满意但对周边商业、医疗配套不习惯，多依赖居家独处与看电视。" data-en="Satisfied with housing but unaccustomed to remote amenities, mostly stays home.">对物理住房满意但对周边商业、医疗配套不习惯，多依赖居家独处与看电视。</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-stone-900 border-l-4 border-rose-600 border border-stone-200 dark:border-stone-800 rounded-r-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-sm text-stone-900 dark:text-white" data-zh="聚类 C: 孤独隔离型 (Isolated Elderly)" data-en="Cluster C: Isolated Elderly">聚类 C: 孤独隔离型 (Isolated Elderly)</span>
+                                <span class="text-xs font-mono bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded">32.3%</span>
+                            </div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300" data-zh="高龄独居者为主，原胡同“邻里互助圈”断裂，缺乏出行能力，面临极高的孤独与焦虑。" data-en="Mostly living alone, original Hutong mutual-help network severed, faces high isolation.">高龄独居者为主，原胡同“邻里互助圈”断裂，缺乏出行能力，面临极高的孤独与焦虑。</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-stone-900 border-l-4 border-indigo-600 border border-stone-200 dark:border-stone-800 rounded-r-xl p-4 shadow-sm">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-sm text-stone-900 dark:text-white" data-zh="聚类 D: 职住分离青年 (Commuter Youth)" data-en="Cluster D: Commuter Youth">聚类 D: 职住分离青年 (Commuter Youth)</span>
+                                <span class="text-xs font-mono bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded">11.0%</span>
+                            </div>
+                            <p class="text-xs text-stone-600 dark:text-stone-300" data-zh="受通勤时间拉长影响，新社区仅作为“睡城”，社交主要位于核心区或线上。" data-en="Longer commutes make new community a bedroom town, social life stays online or downtown.">受通勤时间拉长影响，新社区仅作为“睡城”，社交主要位于核心区或线上。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05: DATA ANALYSIS (CORE ANALYTICS PAGE) -->
+        <section id="analysis" class="scroll-mt-24 space-y-8 bg-stone-100/70 dark:bg-stone-900/60 p-6 sm:p-8 rounded-2xl border border-stone-200 dark:border-stone-800 transition-colors">
+            <div class="border-l-4 border-amber-600 pl-4">
+                <span class="section-title-tag text-xs font-mono text-amber-700 dark:text-orange-500 tracking-widest uppercase" data-zh="05 定量数据分析" data-en="05 QUANTITATIVE DATA ANALYSIS">05 定量数据分析</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1" data-zh="SPSS、AMOS 与 Python 数据分析流" data-en="SPSS, AMOS & Python Analytical Workflow">SPSS、AMOS 与 Python 数据分析流</h2>
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed" data-zh="本页面为作品集的核心数据看板，完整呈现由 SPSS 检验、AMOS 结构方程模型拟合至 Python 复杂网络拓扑仿真的定量推导过程。通过严格的数理逻辑，将定性观察转化为可预测的心理学与行为学模型。" data-en="This core analytics hub presents the quantitative derivation process from SPSS reliability tests, AMOS SEM fitting to Python complex network topology simulation, transforming qualitative insights into predictive behavioral models.">
+                本页面为作品集的核心数据看板，完整呈现由 SPSS 检验、AMOS 结构方程模型拟合至 Python 复杂网络拓扑仿真的定量推导过程。通过严格的数理逻辑，将定性观察转化为可预测的心理学与行为学模型。
+            </p>
+
+            <!-- PART 01: SPSS Statistical Validation -->
+            <div class="space-y-4">
+                <h3 class="text-base font-bold text-stone-900 dark:text-white flex items-center">
+                    <span class="bg-indigo-900 dark:bg-indigo-700 text-white text-xs font-mono px-2 py-1 rounded mr-2">01</span>
+                    <span data-zh="SPSS 信度与效度检验" data-en="SPSS Statistical Validation Metrics">SPSS 信度与效度检验</span>
+                </h3>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 rounded-xl p-4 shadow-sm">
+                        <div class="text-xs font-mono text-stone-500 dark:text-stone-400">RELIABILITY TEST</div>
+                        <div class="text-2xl font-bold font-mono text-indigo-900 dark:text-indigo-300 mt-1">α = 0.892</div>
+                        <div class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-1"><i class="fa-solid fa-circle-check mr-1"></i> Cronbach's Alpha (> 0.85)</div>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-2" data-zh="问卷各量表维度信度高，内部一致性极佳。" data-en="High internal consistency across survey subscales.">问卷各量表维度信度高，内部一致性极佳。</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 rounded-xl p-4 shadow-sm">
+                        <div class="text-xs font-mono text-stone-500 dark:text-stone-400">VALIDITY TEST</div>
+                        <div class="text-2xl font-bold font-mono text-indigo-900 dark:text-indigo-300 mt-1">KMO = 0.892</div>
+                        <div class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-1"><i class="fa-solid fa-circle-check mr-1"></i> KMO Sampling Adequacy</div>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-2" data-zh="适合进行因子分析与结构方程建模。" data-en="Adequate sampling for factor analysis and SEM.">适合进行因子分析与结构方程建模。</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 rounded-xl p-4 shadow-sm">
+                        <div class="text-xs font-mono text-stone-500 dark:text-stone-400">SPHERICITY TEST</div>
+                        <div class="text-2xl font-bold font-mono text-indigo-900 dark:text-indigo-300 mt-1">p &lt; 0.001</div>
+                        <div class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-1"><i class="fa-solid fa-circle-check mr-1"></i> Bartlett's Test Significant</div>
+                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-2" data-zh="变量间具有显著相关性，因子结构稳定。" data-en="Significant correlation between variables; stable structure.">变量间具有显著相关性，因子结构稳定。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 02: AMOS SEM Path Analysis & Model Fit Scorecard -->
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left: Model Fit Scorecard -->
+                <div class="lg:col-span-5 bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 rounded-xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-700 pb-3">
+                        <h3 class="text-sm font-bold text-stone-900 dark:text-white"><i class="fa-solid fa-square-poll-horizontal text-amber-600 mr-2"></i> <span data-zh="AMOS 拟合指标 Scorecard" data-en="AMOS Model Fit Scorecard">AMOS 拟合指标 Scorecard</span></h3>
+                        <span class="text-[11px] font-mono bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300 text-emerald-800 px-2 py-0.5 rounded font-bold">Model Fit: EXCELLENT</span>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between p-2 bg-stone-50 dark:bg-stone-900/60 rounded">
+                            <span class="font-mono font-bold text-stone-700 dark:text-stone-300">$\chi^2 / df$ (卡方自由度比)</span>
+                            <span class="font-mono text-indigo-900 dark:text-indigo-300 font-bold">1.137</span>
+                            <span class="text-stone-400">&lt; 3.0 (优秀)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-stone-50 dark:bg-stone-900/60 rounded">
+                            <span class="font-mono font-bold text-stone-700 dark:text-stone-300">CFI (比较拟合指数)</span>
+                            <span class="font-mono text-indigo-900 dark:text-indigo-300 font-bold">0.979</span>
+                            <span class="text-stone-400">&gt; 0.95 (优秀)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-stone-50 dark:bg-stone-900/60 rounded">
+                            <span class="font-mono font-bold text-stone-700 dark:text-stone-300">TLI (Tucker-Lewis指数)</span>
+                            <span class="font-mono text-indigo-900 dark:text-indigo-300 font-bold">0.972</span>
+                            <span class="text-stone-400">&gt; 0.95 (优秀)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-stone-50 dark:bg-stone-900/60 rounded">
+                            <span class="font-mono font-bold text-stone-700 dark:text-stone-300">RMSEA (近似均方根误差)</span>
+                            <span class="font-mono text-indigo-900 dark:text-indigo-300 font-bold">0.021</span>
+                            <span class="text-stone-400">&lt; 0.05 (优秀)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-stone-50 dark:bg-stone-900/60 rounded">
+                            <span class="font-mono font-bold text-stone-700 dark:text-stone-300">SRMR (标准化残差均方根)</span>
+                            <span class="font-mono text-indigo-900 dark:text-indigo-300 font-bold">0.060</span>
+                            <span class="text-stone-400">&lt; 0.08 (良好)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: AMOS Path Coefficients Summary -->
+                <div class="lg:col-span-7 bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 rounded-xl p-5 shadow-sm space-y-3">
+                    <h3 class="text-sm font-bold text-stone-900 dark:text-white border-b border-stone-100 dark:border-stone-700 pb-2 flex items-center justify-between">
+                        <span><i class="fa-solid fa-code-commit text-indigo-900 dark:text-indigo-400 mr-2"></i> <span data-zh="AMOS 路径系数与显著性" data-en="AMOS Path Coefficients">AMOS 路径系数与显著性</span></span>
+                        <span class="text-xs font-mono text-stone-400">Standardized β</span>
+                    </h3>
+
+                    <div class="space-y-3 pt-1">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-semibold text-stone-800 dark:text-stone-200" data-zh="社交链条断裂 → 心理归属缺失与压力" data-en="Social Disconnection → Stress & Identity Loss">社交链条断裂 $\rightarrow$ 心理归属缺失与压力</span>
+                                <span class="font-mono font-bold text-amber-600 dark:text-amber-400">β = 0.52 (p &lt; 0.001)</span>
+                            </div>
+                            <div class="w-full bg-stone-100 dark:bg-stone-700 rounded-full h-2">
+                                <div class="bg-amber-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-semibold text-stone-800 dark:text-stone-200" data-zh="实体环境感知 → 场所适应度" data-en="Living Environment → Adaptation Level">实体环境感知 $\rightarrow$ 场所适应度</span>
+                                <span class="font-mono font-bold text-teal-700 dark:text-teal-400">β = 0.48 (p &lt; 0.001)</span>
+                            </div>
+                            <div class="w-full bg-stone-100 dark:bg-stone-700 rounded-full h-2">
+                                <div class="bg-teal-700 h-2 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-semibold text-stone-800 dark:text-stone-200" data-zh="公共服务可达性 → 长期定居信心" data-en="Public Service Access → Settlement Confidence">公共服务可达性 $\rightarrow$ 长期定居信心</span>
+                                <span class="font-mono font-bold text-indigo-900 dark:text-indigo-400">β = 0.42 (p &lt; 0.01)</span>
+                            </div>
+                            <div class="w-full bg-stone-100 dark:bg-stone-700 rounded-full h-2">
+                                <div class="bg-indigo-900 dark:bg-indigo-400 h-2 rounded-full" style="width: 68%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation result figures -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <figure class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                    <img src="../assets/images/projects/village/1.png" alt="仿真结果图 01" class="w-full h-auto rounded-lg border border-stone-200 dark:border-stone-700 cursor-zoom-in hover:opacity-90 transition" onclick="openFigureLightbox(this.src, this.alt)">
+                </figure>
+                <figure class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                    <img src="../assets/images/projects/village/2.png" alt="仿真结果图 02" class="w-full h-auto rounded-lg border border-stone-200 dark:border-stone-700 cursor-zoom-in hover:opacity-90 transition" onclick="openFigureLightbox(this.src, this.alt)">
+                </figure>
+            </div>
+
+            <!-- Figure lightbox -->
+            <div id="figureLightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-stone-950/90 backdrop-blur-sm p-4" onclick="closeFigureLightbox()">
+                <button type="button" aria-label="Close" class="absolute top-4 right-5 text-stone-300 hover:text-white text-2xl w-10 h-10 flex items-center justify-center rounded-full bg-stone-800/80 hover:bg-stone-700 transition" onclick="closeFigureLightbox()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <figure class="max-w-6xl w-full" onclick="event.stopPropagation()">
+                    <img id="figureLightboxImg" src="" alt="" class="w-full h-auto max-h-[85vh] object-contain rounded-lg border border-stone-700 shadow-2xl bg-white" onclick="event.stopPropagation()">
+                </figure>
+            </div>
+        </section>
+
+        <!-- SECTION 06: KEY FINDINGS -->
+        <section id="findings" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-amber-600 pl-4">
+                <span class="section-title-tag text-xs font-mono text-amber-700 dark:text-orange-500 tracking-widest uppercase" data-zh="06 核心洞察" data-en="06 KEY FINDINGS & INSIGHTS">06 核心洞察</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1" data-zh="研究核心发现与洞察" data-en="Research Key Insights">研究核心发现与洞察</h2>
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed" data-zh="综合 SPSS、AMOS 数据与 Python 仿真，研究提炼出三大核心洞察。定性与定量数据的交叉验证明确表明：空间物理位移是表象，而“心理落差与社会脱嵌”才是搬迁适应的核心瓶颈。" data-en="Combining SPSS, AMOS, and Python simulation, three core insights emerge. Data confirms that spatial migration is superficial, while psychological disconnect is the core bottleneck.">
+                综合 SPSS、AMOS 数据与 Python 仿真，研究提炼出三大核心洞察。定性与定量数据的交叉验证明确表明：空间物理位移是表象，而“心理落差与社会脱嵌”才是搬迁适应的核心瓶颈。
+            </p>
+
+            <!-- 3 Key Insight Cards -->
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- Insight 1 -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:shadow-md transition-all space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center font-mono font-bold text-sm">01</div>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="环境适宜性与生理适应" data-en="Environmental Suitability">环境适宜性与生理适应</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 font-mono" data-zh="物理空间适宜度降低过渡期压力" data-en="Physical suitability reduces transitional stress">物理空间适宜度降低过渡期压力</p>
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="住宅面积的增大虽能提升基础满意度，但若小区周边无障碍设施、绿地可达性较差，将直接引发居民的“被抛弃感”与日常生活焦虑（$\beta = 0.48$）。" data-en="Housing expansion increases basic satisfaction, but poor outdoor accessibility triggers anxiety ($\beta = 0.48$).">
+                            住宅面积的增大虽能提升基础满意度，但若小区周边无障碍设施、绿地可达性较差，将直接引发居民的“被抛弃感”与日常生活焦虑（$\beta = 0.48$）。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-stone-100 dark:border-stone-800 text-[11px] font-mono text-teal-800 dark:text-teal-300 font-semibold" data-zh="<i class='fa-solid fa-arrow-trend-up mr-1'></i> 直接应激减缓效应: 34%" data-en="<i class='fa-solid fa-arrow-trend-up mr-1'></i> Direct Stress Reduction: 34%">
+                        <i class="fa-solid fa-arrow-trend-up mr-1"></i> 直接应激减缓效应: 34%
+                    </div>
+                </div>
+
+                <!-- Insight 2 -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:shadow-md transition-all space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center font-mono font-bold text-sm">02</div>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="社区社交重构与心理缓冲" data-en="Community Connection">社区社交重构与心理缓冲</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 font-mono" data-zh="社交网络作为核心心理缓冲带" data-en="Social network acts as critical buffer">社交网络作为核心心理缓冲带</p>
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="邻里互助链条断裂是导致孤独感与抑郁倾向骤增的根源（$p < 0.001$）。拥有微型公共交往场所的安置区，居民归属感恢复速度高出 2.3 倍。" data-en="Severed neighborhood ties cause loneliness ($p < 0.001$). Micro public spaces double belonging recovery speed.">
+                            邻里互助链条断裂是导致孤独感与抑郁倾向骤增的根源（$p < 0.001$）。拥有微型公共交往场所的安置区，居民归属感恢复速度高出 2.3 倍。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-stone-100 dark:border-stone-800 text-[11px] font-mono text-amber-800 dark:text-amber-300 font-semibold" data-zh="<i class='fa-solid fa-people-group mr-1'></i> SEM 路径分析关键中介变量" data-en="<i class='fa-solid fa-people-group mr-1'></i> Key Mediator in SEM Path">
+                        <i class="fa-solid fa-people-group mr-1"></i> SEM 路径分析关键中介变量
+                    </div>
+                </div>
+
+                <!-- Insight 3 -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:shadow-md transition-all space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-mono font-bold text-sm">03</div>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="公共服务与长期定居信心" data-en="Public Service Access">公共服务与长期定居信心</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 font-mono" data-zh="公共服务配套决定长期定居信心" data-en="Amenities decide settlement confidence">公共服务配套决定长期定居信心</p>
+                        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="核心区居民对医疗资源高度依赖。外迁后 15 分钟生活圈内若缺乏卫生服务站与便捷交通，居民回迁（返回胡同）意愿将剧增 42%。" data-en="Relocated seniors rely heavily on healthcare. Lack of 15-min medical facilities increases desire to return by 42%.">
+                            核心区居民对医疗资源高度依赖。外迁后 15 分钟生活圈内若缺乏卫生服务站与便捷交通，居民回迁（返回胡同）意愿将剧增 42%。
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-stone-100 dark:border-stone-800 text-[11px] font-mono text-indigo-800 dark:text-indigo-300 font-semibold" data-zh="<i class='fa-solid fa-shield-halved mr-1'></i> 提升定居信心 42%" data-en="<i class='fa-solid fa-shield-halved mr-1'></i> Settlement Confidence Boost">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> 提升定居信心 42%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Radar Chart Comparison -->
+            <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3 gap-2">
+                    <div>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-sm" data-zh="<i class='fa-solid fa-sliders text-teal-700 dark:text-teal-400 mr-2'></i> 搬迁前后居民心理维度多向对比 Radar Matrix" data-en="<i class='fa-solid fa-sliders text-teal-700 dark:text-teal-400 mr-2'></i> Pre vs Post Relocation Radar Matrix">
+                            <i class="fa-solid fa-sliders text-teal-700 dark:text-teal-400 mr-2"></i> 搬迁前后居民心理维度多向对比 Radar Matrix
+                        </h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400" data-zh="根据问卷得分，搬迁后物质条件上升，但归属感与社交满意度存在显著断崖式下跌。" data-en="Survey scores show physical conditions improved, but belonging and social satisfaction dropped significantly.">根据问卷得分，搬迁后物质条件上升，但归属感与社交满意度存在显著断崖式下跌。</p>
+                    </div>
+                    <div class="text-xs font-mono bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 px-3 py-1 rounded">
+                        Pre vs Post Relocation Metrics
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 07: OUTCOME & STRATEGIES -->
+        <section id="outcome" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-indigo-950 dark:border-orange-500 pl-4">
+                <span class="section-title-tag text-xs font-mono text-indigo-950 dark:text-orange-500 tracking-widest uppercase" data-zh="07 策略成果与贡献" data-en="07 OUTCOME & RESEARCH CONTRIBUTION">07 策略成果与贡献</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mt-1" data-zh="研究学术贡献与规划治理策略" data-en="Research Contribution & Planning Strategies">研究学术贡献与规划治理策略</h2>
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed" data-zh="本研究将量化分析洞察转化为具体的城市更新规划与社区治理政策建议。针对退租外迁过程中的痛点，提出“四大优化支柱”（4-Pillar Optimization Strategies），实现从数据发现到实践落地。" data-en="This research translates quantitative insights into planning policy recommendations through 4 pillar strategies.">
+                本研究将量化分析洞察转化为具体的城市更新规划与社区治理政策建议。针对退租外迁过程中的痛点，提出“四大优化支柱”（4-Pillar Optimization Strategies），实现从数据发现到实践落地。
+            </p>
+
+            <!-- 4 Pillar Strategies Layout -->
+            <div class="grid sm:grid-cols-2 gap-6">
+                
+                <!-- Pillar 1 -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:border-indigo-900/40 dark:hover:border-indigo-400/40 transition-all space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <span class="w-8 h-8 rounded-full bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 flex items-center justify-center font-mono text-xs font-bold">01</span>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="15分钟分级社区服务圈" data-en="Community Service Mapping">15分钟分级社区服务圈</h3>
+                    </div>
+                    <p class="text-xs font-mono text-amber-700 dark:text-amber-400" data-zh="精细化医疗与日照服务网络" data-en="Community Service Mapping">精细化医疗与日照服务网络</p>
+                    <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="优先补齐安置社区医疗服务站、社区食堂与日间照料中心。为高龄老人生育基本生活安全保障网，降低跨区就医出行难度。" data-en="Prioritize community health stations and senior canteens to build a basic care network for elderly residents.">
+                        优先补齐安置社区医疗服务站、社区食堂与日间照料中心。为高龄老人生育基本生活安全保障网，降低跨区就医出行难度。
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:border-indigo-900/40 dark:hover:border-indigo-400/40 transition-all space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <span class="w-8 h-8 rounded-full bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 flex items-center justify-center font-mono text-xs font-bold">02</span>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="微型公共交往空间节点" data-en="Public Space Redesign">微型公共交往空间节点</h3>
+                    </div>
+                    <p class="text-xs font-mono text-amber-700 dark:text-amber-400" data-zh="微型空间节点与胡同记忆延续" data-en="Micro-space nodes & identity preservation">微型空间节点与胡同记忆延续</p>
+                    <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="在高层小区打破楼栋隔阂，设置下沉庭院、棋牌长廊与植被记忆墙（如侧柏、国槐等京味植物），营造自发社交场域。" data-en="Create sunken courtyards and plant memory walls to encourage casual interaction in high-rise buildings.">
+                        在高层小区打破楼栋隔阂，设置下沉庭院、棋牌长廊与植被记忆墙（如侧柏、国槐等京味植物），营造自发社交场域。
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:border-indigo-900/40 dark:hover:border-indigo-400/40 transition-all space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <span class="w-8 h-8 rounded-full bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 flex items-center justify-center font-mono text-xs font-bold">03</span>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="社区共创与邻里自治重构" data-en="Resident Engagement">社区共创与邻里自治重构</h3>
+                    </div>
+                    <p class="text-xs font-mono text-amber-700 dark:text-amber-400" data-zh="社区共创与“邻里速配日”" data-en="Co-creation programs & neighborhood events">社区共创与“邻里速配日”</p>
+                    <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="建立“兴趣互助组”与楼栋议事厅，引入居民共创机制，激活居民自治积极性，实现邻里关系从“陌生人”向“熟人网络”转化。" data-en="Establish interest groups and resident assembly halls to activate autonomy and rebuild social connections.">
+                        建立“兴趣互助组”与楼栋议事厅，引入居民共创机制，激活居民自治积极性，实现邻里关系从“陌生人”向“熟人网络”转化。
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-6 shadow-sm hover:border-indigo-900/40 dark:hover:border-indigo-400/40 transition-all space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <span class="w-8 h-8 rounded-full bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 flex items-center justify-center font-mono text-xs font-bold">04</span>
+                        <h3 class="font-bold text-stone-900 dark:text-white text-base" data-zh="长效心理追踪与社会关怀" data-en="Long-Term Support Mechanism">长效心理追踪与社会关怀</h3>
+                    </div>
+                    <p class="text-xs font-mono text-amber-700 dark:text-amber-400" data-zh="长效心理追踪与社会关怀" data-en="Mental health tracking & care framework">长效心理追踪与社会关怀</p>
+                    <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed" data-zh="建立搬迁后 1-3 年的心理健康评估与回访机制。设置社区“心灵驿站”，针对孤寡老人开展定期上门拜访，填补心理服务空白。" data-en="Establish a 1-3 year post-relocation mental health evaluation mechanism with regular home visits for seniors.">
+                        建立搬迁后 1-3 年的心理健康评估与回访机制。设置社区“心灵驿站”，针对孤寡老人开展定期上门拜访，填补心理服务空白。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Note / Academic Citation Card -->
+            <div class="bg-stone-900 border border-stone-800 text-stone-300 rounded-2xl p-6 sm:p-8 text-xs space-y-3">
+                <div class="flex items-center justify-between border-b border-stone-800 pb-3">
+                    <span class="font-mono text-amber-500 font-bold uppercase" data-zh="研究总结与学术贡献" data-en="RESEARCH SUMMARY & CONTRIBUTION">研究总结与学术贡献</span>
+                    <span class="text-stone-500 font-mono">QIANJU Portfolio Project</span>
+                </div>
+                <p class="leading-relaxed" data-zh="本研究成功打破传统城市更新研究仅聚焦物理改造的局限，通过 SPSS 统计检验、AMOS 结构方程模型与 Python 复杂网络仿真，首次建立了老城退租居民“空间-社会-心理”三位一体的适应性评价体系，为首都城市更新的政策刚性与民生柔性衔接提供了强有力的定量科学证据。获得WUPENCITY城市可持续调研国际竞赛二等奖。" data-en="This research breaks traditional limits by establishing a 'Spatial-Social-Psychological' framework using SPSS, AMOS, and Python simulation, serving as quantitative evidence for urban renewal policies. Awarded the Second Prize in the WUPEN-CITY International Competition on Urban Sustainability Research.">
+                    本研究成功打破传统城市更新研究仅聚焦物理改造的局限，通过 SPSS 统计检验、AMOS 结构方程模型与 Python 复杂网络仿真，首次建立了老城退租居民“空间-社会-心理”三位一体的适应性评价体系，为首都城市更新的政策刚性与民生柔性衔接提供了强有力的定量科学证据。获得WUPENCITY城市可持续调研国际竞赛二等奖。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 py-8 text-center text-xs text-stone-500 dark:text-stone-400">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <div class="font-mono font-bold text-stone-700 dark:text-stone-300">QIANJU (迁居心理学研究) • Portfolio Research Case Study</div>
+            <div>Built with HTML5, Tailwind CSS, Chart.js & Python Canvas Simulation.</div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic & Charting Initialization -->
+    <script>
+        // State Management for i18n & Theme Mode
+        let currentLang = 'zh'; // default 'zh'
+        let currentTheme = 'light'; // default 'light'
+
+        // Theme Toggle Function
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                currentTheme = 'light';
+                themeIcon.className = 'fa-solid fa-moon text-sm';
+            } else {
+                htmlEl.classList.add('dark');
+                currentTheme = 'dark';
+                themeIcon.className = 'fa-solid fa-sun text-sm text-amber-400';
+            }
+
+            // Persist to portfolio-wide localStorage
+            try { localStorage.setItem('theme', currentTheme); } catch(e) {}
+
+            // Re-render charts to update grid/text contrast
+            updateChartColors();
+        }
+
+        // Apply saved theme from portfolio-wide localStorage on page load
+        function applySavedTheme() {
+            try {
+                const saved = localStorage.getItem('theme');
+                const htmlEl = document.documentElement;
+                const themeIcon = document.getElementById('themeIcon');
+                if (saved === 'dark') {
+                    htmlEl.classList.add('dark');
+                    currentTheme = 'dark';
+                    if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-sm text-amber-400';
+                } else if (saved === 'light') {
+                    htmlEl.classList.remove('dark');
+                    currentTheme = 'light';
+                    if (themeIcon) themeIcon.className = 'fa-solid fa-moon text-sm';
+                }
+            } catch(e) {}
+        }
+
+        // Language Toggle Function
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            
+            // Toggle Active Label Styling
+            const labelZH = document.getElementById('langLabelZH');
+            const labelEN = document.getElementById('langLabelEN');
+
+            if (currentLang === 'zh') {
+                labelZH.className = 'font-bold text-stone-900 dark:text-white';
+                labelEN.className = 'text-stone-400 dark:text-stone-500';
+            } else {
+                labelEN.className = 'font-bold text-stone-900 dark:text-white';
+                labelZH.className = 'text-stone-400 dark:text-stone-500';
+            }
+
+            // Update DOM Elements with data-zh / data-en
+            const i18nElements = document.querySelectorAll('[data-zh]');
+            i18nElements.forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    el.innerHTML = text;
+                }
+            });
+
+            // Update Chart.js Labels for language
+            updateChartLanguage();
+
+            // Persist to portfolio-wide localStorage
+            try { localStorage.setItem('portfolio_lang', currentLang); } catch(e) {}
+        }
+
+        // Apply saved language from portfolio-wide localStorage on page load
+        function applySavedLanguage() {
+            try {
+                const saved = localStorage.getItem('portfolio_lang');
+                if (saved && saved !== currentLang) {
+                    currentLang = saved;
+                    const labelZH = document.getElementById('langLabelZH');
+                    const labelEN = document.getElementById('langLabelEN');
+                    if (currentLang === 'zh') {
+                        if (labelZH) labelZH.className = 'font-bold text-stone-900 dark:text-white';
+                        if (labelEN) labelEN.className = 'text-stone-400 dark:text-stone-500';
+                    } else {
+                        if (labelEN) labelEN.className = 'font-bold text-stone-900 dark:text-white';
+                        if (labelZH) labelZH.className = 'text-stone-400 dark:text-stone-500';
+                    }
+                    const i18nElements = document.querySelectorAll('[data-zh]');
+                    i18nElements.forEach(el => {
+                        const text = el.getAttribute(`data-${currentLang}`);
+                        if (text) el.innerHTML = text;
+                    });
+                    updateChartLanguage();
+                }
+            } catch(e) {}
+        }
+
+        // Global Chart Instances for color/i18n updates
+        let demoChartInstance = null;
+        let radarChartInstance = null;
+
+        function updateChartColors() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? '#374151' : '#E7E4DC';
+            const textColor = isDark ? '#E5E7EB' : '#374151';
+
+            if (radarChartInstance) {
+                radarChartInstance.options.scales.r.grid.color = gridColor;
+                radarChartInstance.options.scales.r.angleLines.color = gridColor;
+                radarChartInstance.options.scales.r.pointLabels.color = textColor;
+                radarChartInstance.options.plugins.legend.labels.color = textColor;
+                radarChartInstance.update();
+            }
+
+            if (demoChartInstance) {
+                demoChartInstance.options.plugins.legend.labels.color = textColor;
+                demoChartInstance.update();
+            }
+        }
+
+        function updateChartLanguage() {
+            if (demoChartInstance) {
+                if (currentLang === 'en') {
+                    demoChartInstance.data.labels = ['Seniors (60+ yrs)', 'Middle-Aged (46-60)', 'Adults (31-45)', 'Youth (18-30)'];
+                } else {
+                    demoChartInstance.data.labels = ['60岁以上老人 (Elderly)', '46-60岁中老年', '31-45岁中青年', '18-30岁青年'];
+                }
+                demoChartInstance.update();
+            }
+
+            if (radarChartInstance) {
+                if (currentLang === 'en') {
+                    radarChartInstance.data.labels = ['Physical Living', 'Service Access', 'Neighbor Interaction', 'Place Belonging', 'Emotional Relaxation', 'Identity Attachment'];
+                    radarChartInstance.data.datasets[0].label = 'Pre-Relocation (Core Area)';
+                    radarChartInstance.data.datasets[1].label = 'Post-Relocation (Suburbs)';
+                } else {
+                    radarChartInstance.data.labels = ['居住物理条件', '周边设施便利', '邻里社交频次', '心理归属感', '情绪放松度', '身份认同感'];
+                    radarChartInstance.data.datasets[0].label = '搬迁前 (Pre-Relocation Core Area)';
+                    radarChartInstance.data.datasets[1].label = '搬迁后 (Post-Relocation Suburb)';
+                }
+                radarChartInstance.update();
+            }
+        }
+
+        // DOM Interactive Node Selection for Section 03
+        function showHypothesis(type) {
+            const panel = document.getElementById('hypothesis-content');
+            
+            // Reset borders
+            document.getElementById('node-env').classList.remove('border-amber-600');
+            document.getElementById('node-social').classList.remove('border-amber-600');
+            document.getElementById('node-service').classList.remove('border-amber-600');
+
+            if (type === 'env') {
+                document.getElementById('node-env').classList.add('border-amber-600');
+                panel.innerHTML = currentLang === 'zh' ? 
+                    `• <strong>H1 (居住环境 -> 心理适应):</strong> 居住空间硬件（户型、采光、电梯）提升直接改善生理适应，路径系数 $\\beta = 0.48 (p < 0.001)$。物理适宜度越高，初始迁居应激压力降低 34%。` :
+                    `• <strong>H1 (Living Env -> Adaptation):</strong> Physical housing improvements directly reduce initial migration stress, path coefficient $\\beta = 0.48 (p < 0.001)$.`;
+            } else if (type === 'social') {
+                document.getElementById('node-social').classList.add('border-amber-600');
+                panel.innerHTML = currentLang === 'zh' ? 
+                    `• <strong>H2 (社交网络 -> 心理压力):</strong> 熟人网络断裂对心理压力的负向冲击最强 ($\\beta = 0.52, p < 0.001$)。缺失邻里互动是引发高龄老人归属感丧失的核心要素。` :
+                    `• <strong>H2 (Social Network -> Stress):</strong> Disconnection from familiar neighborhood network exerts highest impact on anxiety ($\\beta = 0.52, p < 0.001$).`;
+            } else if (type === 'service') {
+                document.getElementById('node-service').classList.add('border-amber-600');
+                panel.innerHTML = currentLang === 'zh' ? 
+                    `• <strong>H3 (公共服务 -> 定居满意度):</strong> 医疗设施与公共交通可达性对长期定居信心具有显著正向影响 ($\\beta = 0.42$)，有效缓解居民退租后的生活焦虑。` :
+                    `• <strong>H3 (Public Services -> Satisfaction):</strong> Healthcare and transport accessibility significantly boost long-term settlement confidence ($\\beta = 0.42$).`;
+            }
+        }
+
+        // Initialize Chart.js Graphs
+        window.addEventListener('DOMContentLoaded', () => {
+
+            // Sync language from portfolio-wide localStorage
+            applySavedLanguage();
+            // Sync theme from portfolio-wide localStorage
+            applySavedTheme();
+
+            // Chart 1: Demographics Breakdown (Donut Chart)
+            const ctxDemo = document.getElementById('demographicsChart').getContext('2d');
+            demoChartInstance = new Chart(ctxDemo, {
+                type: 'doughnut',
+                data: {
+                    labels: ['60岁以上老人 (Elderly)', '46-60岁中老年', '31-45岁中青年', '18-30岁青年'],
+                    datasets: [{
+                        data: [62.8, 22.3, 10.3, 4.6],
+                        backgroundColor: ['#B45309', '#0F766E', '#1E1B4B', '#9CA3AF'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 11 },
+                                boxWidth: 12
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Pre vs Post Relocation Radar Chart
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            radarChartInstance = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['居住物理条件', '周边设施便利', '邻里社交频次', '心理归属感', '情绪放松度', '身份认同感'],
+                    datasets: [
+                        {
+                            label: '搬迁前 (Pre-Relocation Core Area)',
+                            data: [45, 90, 88, 92, 85, 90],
+                            fill: true,
+                            backgroundColor: 'rgba(15, 118, 110, 0.2)',
+                            borderColor: '#0F766E',
+                            pointBackgroundColor: '#0F766E',
+                            pointBorderColor: '#fff',
+                        },
+                        {
+                            label: '搬迁后 (Post-Relocation Suburb)',
+                            data: [88, 48, 32, 38, 42, 45],
+                            fill: true,
+                            backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                            borderColor: '#D97706',
+                            pointBackgroundColor: '#D97706',
+                            pointBorderColor: '#fff',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#E7E4DC' },
+                            grid: { color: '#E7E4DC' },
+                            pointLabels: { font: { size: 11, weight: 'bold' } },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11 }, boxWidth: 12 }
+                        }
+                    }
+                }
+            });
+
+            // Interactive Barabási-Albert Complex Network Simulation (module removed; guard legacy code)
+            const canvas = document.getElementById('networkCanvas');
+            if (canvas) {
+            const ctx = canvas.getContext('2d');
+            const alphaSlider = document.getElementById('alphaSlider');
+            const alphaVal = document.getElementById('alphaVal');
+
+            // Responsive Canvas Sizing
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Generate Scale-Free Network Nodes
+            const numNodes = 75;
+            let nodes = [];
+            let edges = [];
+
+            function initNetwork() {
+                nodes = [];
+                edges = [];
+                for (let i = 0; i < numNodes; i++) {
+                    nodes.push({
+                        id: i,
+                        x: Math.random() * (canvas.width - 40) + 20,
+                        y: Math.random() * (canvas.height - 40) + 20,
+                        active: i < 5, // Hub nodes initially active
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4
+                    });
+                }
+
+                for (let i = 1; i < numNodes; i++) {
+                    let target = Math.floor(Math.random() * i);
+                    edges.push({ source: i, target: target });
+                    if (i > 3 && Math.random() < 0.4) {
+                        let secondTarget = Math.floor(Math.random() * i);
+                        if (secondTarget !== target) {
+                            edges.push({ source: i, target: secondTarget });
+                        }
+                    }
+                }
+            }
+
+            initNetwork();
+
+            let alphaThreshold = parseFloat(alphaSlider.value);
+
+            alphaSlider.addEventListener('input', (e) => {
+                alphaThreshold = parseFloat(e.target.value);
+                alphaVal.innerText = alphaThreshold;
+                
+                nodes.forEach((node, idx) => {
+                    if (idx >= 5) {
+                        let neighbors = edges.filter(e => e.source === idx || e.target === idx);
+                        let activeNeighbors = neighbors.filter(e => {
+                            let otherId = e.source === idx ? e.target : e.source;
+                            return nodes[otherId].active;
+                        }).length;
+
+                        node.active = (activeNeighbors * alphaThreshold) >= 0.5;
+                    }
+                });
+            });
+
+            function drawNetwork() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                nodes.forEach(node => {
+                    node.x += node.vx;
+                    node.y += node.vy;
+
+                    if (node.x < 15 || node.x > canvas.width - 15) node.vx *= -1;
+                    if (node.y < 15 || node.y > canvas.height - 15) node.vy *= -1;
+                });
+
+                ctx.strokeStyle = document.documentElement.classList.contains('dark') ? '#4B5563' : '#374151';
+                ctx.lineWidth = 0.8;
+                edges.forEach(edge => {
+                    let source = nodes[edge.source];
+                    let target = nodes[edge.target];
+                    ctx.beginPath();
+                    ctx.moveTo(source.x, source.y);
+                    ctx.lineTo(target.x, target.y);
+                    ctx.stroke();
+                });
+
+                nodes.forEach(node => {
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, node.active ? 5.5 : 3.5, 0, Math.PI * 2);
+                    if (node.active) {
+                        ctx.fillStyle = '#D97706';
+                        ctx.shadowColor = '#D97706';
+                        ctx.shadowBlur = 8;
+                    } else {
+                        ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#6B7280' : '#9CA3AF';
+                        ctx.shadowBlur = 0;
+                    }
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+
+                requestAnimationFrame(drawNetwork);
+            }
+
+            drawNetwork();
+            }
+        });
+    </script>
+
+    <!-- Figure lightbox controls -->
+    <script>
+        function openFigureLightbox(src) {
+            const box = document.getElementById('figureLightbox');
+            document.getElementById('figureLightboxImg').src = src;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeFigureLightbox() {
+            const box = document.getElementById('figureLightbox');
+            box.classList.add('hidden');
+            box.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeFigureLightbox();
+        });
+    </script>
+</body>
+</html>

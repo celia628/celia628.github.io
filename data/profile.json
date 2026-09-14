@@ -1,0 +1,20 @@
+{
+  "name": { "en": "Celia chen", "zh": "陈思含" },
+  "bio1": { "en": "i make things", "zh": "我创造产品" },
+  "bio2": { "en": "product manager / design engineer", "zh": "产品经理 / 交互设计师" },
+  "worksTitle": { "en": "works", "zh": "作品" },
+  "contactTitle": { "en": "contact", "zh": "联系" },
+  "githubLabel": { "en": "github", "zh": "github" },
+  "emailLabel": { "en": "email", "zh": "电子邮箱" },
+  "wechatLabel": { "en": "wechat", "zh": "微信" },
+  "contacts": {
+    "github": "https://github.com/celia628",
+    "email": "1637243262@qq.com",
+    "wechat": "fourxeshisan-_23"
+  },
+  "toasts": {
+    "copied": { "en": "Copied {label} to clipboard", "zh": "已复制 {label} 到剪贴板" },
+    "failed": { "en": "Failed to copy {label}", "zh": "复制 {label} 失败" },
+    "comingSoon": { "en": "[{project}] link coming soon", "zh": "[{project}] 页面制作中，敬请期待" }
+  }
+}

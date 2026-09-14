@@ -1,0 +1,30 @@
+/* =================================================================
+ * main.css — Base / typography / global element styles
+ * ================================================================= */
+
+body {
+    font-family: 'Inter', -apple-system, 'PingFang SC', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+.mono-font {
+    font-family: 'Geist Mono', 'JetBrains Mono', monospace;
+}
+
+/* Chinese headings get slightly wider tracking (toggled from JS) */
+.lang-zh .primary-heading {
+    letter-spacing: 0.12em;
+}
+
+/* Hidden helper textarea used by the clipboard fallback */
+.copy-helper-textarea {
+    position: fixed;
+    opacity: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+.dark ::-webkit-scrollbar-thumb { background: #475569; }

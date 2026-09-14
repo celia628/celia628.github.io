@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "id": "KINETIC-GUARD",
+      "page": "pages/prosthetic.html",
+      "imageDir": "assets/images/projects/prosthetic/",
+      "en": { "title": "KINETIC-GUARD", "desc": "[Prosthetic Hardware Product 2026]" },
+      "zh": { "title": "KINETIC-GUARD", "desc": "[假肢硬件产品 2026]" }
+    },
+    {
+      "id": "MEDIATION",
+      "page": "pages/meituan.html",
+      "imageDir": "assets/images/projects/meituan/",
+      "en": { "title": "MEDIATION", "desc": "[distribution system 2026]" },
+      "zh": { "title": "MEDIATION", "desc": "[配送系统 2026]" }
+    },
+    {
+      "id": "QIANJU",
+      "page": "pages/village.html",
+      "imageDir": "assets/images/projects/village/",
+      "en": { "title": "QIANJU", "desc": "[data analysis 2025]" },
+      "zh": { "title": "QIANJU", "desc": "[数据分析 2025]" }
+    },
+    {
+      "id": "JINGSHAN",
+      "page": "pages/cbd.html",
+      "imageDir": "assets/images/projects/cbd/",
+      "en": { "title": "JINGSHAN", "desc": "[Business Planning Proposal 2025]" },
+      "zh": { "title": "JINGSHAN", "desc": "[商业策划案 2025]" }
+    }
+  ]
+}
