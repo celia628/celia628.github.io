@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 33353">
+<g id="Ellipse 1527">
+<ellipse cx="5" cy="5" rx="5" ry="5" fill="#FF8500" fill-opacity="0.6"/>
+<mask id="stroke0_0_29" fill="white">
+<path d="M10 5C10 7.76142 7.76142 10 5 10C2.23858 10 0 7.76142 0 5C0 2.23858 2.23858 0 5 0C7.76142 0 10 2.23858 10 5Z"/>
+</mask>
+<ellipse cx="5" cy="5" rx="5" ry="5" stroke-width="2" stroke="black" mask="url(#stroke0_0_29)"/>
+</g>
+<mask id="stroke1_0_29" fill="white">
+<path d="M15.9998 10C15.9998 11.6569 14.6567 13 12.9998 13C11.343 13 9.99982 11.6569 9.99982 10C9.99982 8.34315 11.343 7 12.9998 7C14.6567 7 15.9998 8.34315 15.9998 10Z"/>
+</mask>
+<ellipse id="Ellipse 1528" cx="12.9998" cy="10" rx="3" ry="3" stroke-width="2" stroke="black" mask="url(#stroke1_0_29)"/>
+<g id="Vector 221" filter="url(#filter0_df_0_29)">
+<path d="M4.21296 2.29752C2.25798 2.80006 2.10885 4.92256 2.27866 5.92099" stroke-linecap="round" stroke="#FF9827"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_df_0_29" x="1.4266" y="1.4974" width="3.78648" height="5.42366" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.1" dy="0.1"/>
+<feGaussianBlur stdDeviation="0.2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.674679 0 0 0 0 0.351892 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_29"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_29" result="shape"/>
+<feGaussianBlur stdDeviation="0.05" result="effect2_foregroundBlur_0_29"/>
+</filter>
+</defs>
+</svg>

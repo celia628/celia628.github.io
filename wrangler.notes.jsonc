@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "celia-portfolio-notes",
+  "main": "server/cloudflare/worker.mjs",
+  "compatibility_date": "2026-11-26",
+  "workers_dev": true,
+  "vars": { "ALLOWED_ORIGIN": "https://celia628.github.io" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "celia-portfolio-notes",
+    "database_id": "3b86f27c-ded9-41da-918c-b635f2c76911"
+  }],
+  "ratelimits": [{
+    "name": "NOTE_RATE_LIMITER",
+    "namespace_id": "1001",
+    "simple": { "limit": 10, "period": 60 }
+  }]
+}

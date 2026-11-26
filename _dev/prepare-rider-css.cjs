@@ -1,0 +1,15 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..'),dest=path.join(root,'public/case-studies/prototype');
+fs.writeFileSync(path.join(dest,'icons.css'),fs.readFileSync(path.join(dest,'icons.css'),'utf8').replaceAll('../webfonts/','./'));
+let base=fs.readFileSync(path.join(__dirname,'check-v3-entry.cjs'),'utf8');
+base=base.slice(0,base.indexOf("await call('Page.navigate',{url:'http://127.0.0.1:5173/?r=direct-desk'});"));
+base=base.replaceAll('9248','9249').replaceAll('.v3-entry-browser','.prototype-build-browser');
+base+=`await call('Page.navigate',{url:'http://127.0.0.1:5173/case-studies/prototype/rider.html'});
+await until("[...document.querySelectorAll('style')].some(s=>s.textContent.includes('--tw-border-spacing-x'))");await wait(2000);
+const css=(await run("[...document.querySelectorAll('style')].filter(s=>s.textContent.includes('--tw-border-spacing-x')).map(s=>s.textContent)")).join('');
+const dest=path.join(root,'public/case-studies/prototype');fs.writeFileSync(path.join(dest,'rider.css'),css);
+let html=fs.readFileSync(path.join(dest,'rider.html'),'utf8');html=html.replace('<script src="./compile-css.js"></script>','<link rel="stylesheet" href="./rider.css">').replace(/<script>tailwind.config[\\s\\S]*?<\\/script>/,'');fs.writeFileSync(path.join(dest,'rider.html'),html);
+let js=fs.readFileSync(path.join(dest,'rider.js'),'utf8').replace('成功强抢并录入订单','成功接单并录入订单');fs.writeFileSync(path.join(dest,'rider.js'),js);
+console.log('Compiled prototype CSS locally:',css.length);
+}finally{ws?.close();browser.kill()}})().catch(e=>{console.error(e);process.exitCode=1});`;
+fs.writeFileSync(path.join(__dirname,'compile-rider-browser.cjs'),base);

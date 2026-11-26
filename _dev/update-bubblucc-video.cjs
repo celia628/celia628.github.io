@@ -1,0 +1,15 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const video = '<video class="hero-video" controls playsinline preload="metadata" aria-label="Bubblucc：网球意外短片"><source src="/case-studies/assets/bubblucc/tennis-nov05.mp4" type="video/mp4">你的浏览器暂不支持视频播放。</video>';
+const htmlFile = path.join(root, 'public/case-studies/pages/bubblucc.html');
+const html = fs.readFileSync(htmlFile, 'utf8');
+const old = '<img class="hero-cover" src="/celia/bubblucc.png" alt="Bubblucc">';
+if (!html.includes(old)) throw Error('Expected cover not found');
+fs.writeFileSync(htmlFile, html.replace(old, video));
+const builderFile = path.join(root, '_dev/build-case-documents.cjs');
+const builder = fs.readFileSync(builderFile, 'utf8');
+fs.writeFileSync(builderFile, builder.replace("${id==='mediation'?", "${id==='bubblucc'?" + JSON.stringify(video) + ":id==='mediation'?"));
+const asset = path.join(root, 'public/case-studies/assets/bubblucc/tennis-nov05.mp4');
+fs.mkdirSync(path.dirname(asset), { recursive: true });
+fs.copyFileSync(path.resolve(root, '../tt/08 飞速网球/11月5日.mp4'), asset);

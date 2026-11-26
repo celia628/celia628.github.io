@@ -1,0 +1,36 @@
+process.chdir(__dirname);
+const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..'),out=path.join(root,'design','web-review');fs.mkdirSync(out,{recursive:true});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const browser=spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--remote-debugging-port=9250','--user-data-dir='+path.join(__dirname,'.case-review-browser'),'about:blank'],{windowsHide:true,stdio:'ignore'});let ws;
+try{let targets;for(let i=0;i<30;i++){try{targets=await fetch('http://127.0.0.1:9250/json').then(r=>r.json());break}catch{await wait(300)}}if(!targets)throw Error('Browser unavailable');
+const target=await fetch('http://127.0.0.1:9250/json/new?about:blank',{method:'PUT'}).then(r=>r.json());ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const q=new Map(),errors=[];ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params);if(m.id){q.get(m.id)?.(m);q.delete(m.id)}};
+const call=(method,params={})=>new Promise((resolve,reject)=>{q.set(++id,m=>m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result));ws.send(JSON.stringify({id,method,params}))});
+const run=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+const nav=async file=>{await call('Page.navigate',{url:'file:///'+root.replaceAll('\\','/')+'/'+file});await wait(1000)};
+const shot=async name=>{await wait(350);const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(r.data,'base64'))};
+await call('Runtime.enable');await call('Page.bringToFront');
+const width=process.argv.includes('--mobile')?390:1440,height=width===390?844:900;
+await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
+await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+const until=async expr=>{for(let n=0;n<70;n++){if(await run(expr))return;await wait(500)}throw Error('Timeout: '+expr)};
+
+const ids=['mediation','recall','youdao','xpeng','relocation','events','vita','bubblucc'];
+for(const id of ids){await call('Page.navigate',{url:'http://127.0.0.1:5173/case-studies/pages/'+id+'.html'});await until("!!document.querySelector('.source-panel') && [...document.images].every(i=>i.complete)");
+assert.deepEqual(await run("[...document.images].filter(i=>!i.naturalWidth && !i.naturalHeight).map(i=>i.src)"),[],'Broken images '+id);
+assert(await run('document.documentElement.scrollWidth<=innerWidth'),'Overflow '+id);
+if(id==='recall')assert(await run("!document.body.innerText.includes('项目详情') && !!document.querySelector('a[target=_blank]')"));
+await shot('case-'+id+'-'+width);
+await run("document.querySelector('.chapter').scrollIntoView({behavior:'instant'})");await shot('panel-'+id+'-'+width);
+await run("document.querySelector('.enlarge').click()");assert(await run("document.querySelector('.panel-reader').open"));await run("document.querySelector('[data-close]').click()");
+}
+await call('Page.navigate',{url:'http://127.0.0.1:5173/case-studies/prototype/rider.html'});await until("!!document.querySelector('#nav-task')");await wait(800);
+assert(await run("getComputedStyle(document.querySelector('#tab-delivery')).display==='none'"));
+await run("document.querySelector('#nav-delivery').click()");assert(await run("getComputedStyle(document.querySelector('#tab-delivery')).display!=='none' && getComputedStyle(document.querySelector('#tab-task')).display==='none'"));
+await run("document.querySelector('#nav-route').click()");assert(await run("getComputedStyle(document.querySelector('#tab-route')).display!=='none'"));
+await run("document.querySelector('#nav-task').click();openOrderDetail('1')");assert(await run("!document.querySelector('#modal-order-detail').classList.contains('hidden')"));
+await run("closeModal('modal-order-detail');toggleVoiceAI(true);simulateVoiceInput('前方道路施工')");await wait(1100);assert(await run("document.querySelector('#toast-container').innerText.includes('前方道路施工')"));
+await run("grabOrder('测试店铺')");assert(await run("document.querySelector('#toast-container').innerText.includes('成功接单')"));
+assert(await run("!document.querySelector('script[src*=compile-css]')"));await wait(3000);await shot('rider-app-'+width);
+assert.equal(errors.length,0,JSON.stringify(errors));console.log('PASS: 8 full cases, local assets, vertical scroll, enlarging, no Recall details, prototype tabs/orders/voice feedback.',width);
+}finally{ws?.close();browser.kill()}})().catch(e=>{console.error(e);process.exitCode=1});

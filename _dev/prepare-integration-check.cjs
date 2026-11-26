@@ -1,0 +1,32 @@
+const fs=require('node:fs'),path=require('node:path');
+let base=fs.readFileSync(path.join(__dirname,'check-v3-entry.cjs'),'utf8');base=base.slice(0,base.indexOf("await call('Page.navigate',{url:'http://127.0.0.1:5173/?r=direct-desk'});"));base=base.replaceAll('9248','9251').replaceAll('.v3-entry-browser','.case-integration-browser');
+base+=String.raw`
+await call('Page.navigate',{url:'http://127.0.0.1:5173/projects/mediation?r=fullcases'});
+await until("!!document.querySelector('.stage--ready') && !!document.querySelector('.kinx-document')?.contentDocument?.querySelector('[data-prototype]')");
+await until("Number(getComputedStyle(document.querySelector('.trays')).opacity)>.99");await wait(20000);
+await shot('integrated-mediation-'+width);
+assert.equal(await run("document.querySelector('.kinx-document').contentDocument.querySelectorAll('.chapter').length"),7);
+await run("document.querySelector('.kinx-document').contentWindow.scrollTo(0,1000)");await wait(400);assert(await run("document.querySelector('.kinx-document').contentWindow.scrollY>0"));
+await shot('integrated-mediation-scroll-'+width);
+await run("document.querySelector('.kinx-document').contentWindow.scrollTo(0,0);document.querySelector('.kinx-document').contentDocument.querySelector('[data-prototype]').focus();document.querySelector('.kinx-document').contentDocument.querySelector('[data-prototype]').click()");
+await until("document.querySelector('.case-reader[open] iframe')?.contentDocument?.querySelector('#nav-task')");
+assert.equal(await run("document.querySelector('.case-reader').querySelectorAll('iframe').length"),1);
+assert(await run("!document.querySelector('.case-reader article')"));
+assert.equal(await run('location.pathname'),'/projects/mediation');await shot('integrated-app-'+width);
+await run("document.querySelector('.case-reader iframe').contentDocument.querySelector('#nav-route').click()");
+assert(await run("!document.querySelector('.case-reader iframe').contentDocument.querySelector('#tab-route').classList.contains('hidden')"));
+await run("document.querySelector('.case-reader iframe').contentDocument.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await until("!document.querySelector('.case-reader')");
+assert(await run("document.activeElement===document.querySelector('.kinx-document')"));
+await run("document.querySelector('[aria-label=\"上一个项目\"]').click()");
+await until("location.pathname==='/projects/recall' && document.querySelector('.kinx-document')?.contentDocument?.title.startsWith('RECALL')");
+assert(await run("!document.querySelector('.kinx-document').contentDocument.body.innerText.includes('项目详情')"));
+assert(await run("!!document.querySelector('.kinx-document').contentDocument.querySelector('a[href=\"https://recall-learning-agent.jaxxi628.workers.dev/\"]')"));
+await run("document.querySelector('[aria-label=\"下一个项目\"]').click()");await until("document.querySelector('.kinx-document')?.contentDocument?.title.startsWith('MEDIATION')");
+assert.equal(await run("document.querySelector('.kinx-document').contentWindow.scrollY"),0);
+await run("document.querySelector('.nav__links a[href=\"/experience\"]').click()");await until("document.querySelectorAll('.job h2 a').length===3");
+const names=await run("[...document.querySelectorAll('.job h2 a')].map(a=>a.textContent)");assert(names[0].includes('小鹏')&&names[1].includes('网易')&&names[2].includes('乐信'));
+for(const [i,id] of ['xpeng','youdao','vita'].entries()){await run("document.querySelectorAll('.job h2 a')["+i+"].click()");await until("document.querySelector('.case-reader iframe')?.getAttribute('src')==='/case-studies/pages/"+id+".html'");assert.equal(await run('location.pathname'),'/experience');await until("!!document.querySelector('.case-reader iframe').contentDocument?.querySelector('.chapter')");if(i===0)await shot('integrated-internship-'+width);await run("document.querySelector('.case-reader__bar button').click()");}
+assert(await run('document.documentElement.scrollWidth<=innerWidth'));assert.equal(errors.length,0,JSON.stringify(errors));console.log('PASS: 3D project reader, prototype-only modal, Escape, focus restoration, Recall, previous/next/reset, internship matching.',width);
+}finally{ws?.close();browser.kill()}})().catch(e=>{console.error(e);process.exitCode=1});
+`;
+fs.writeFileSync(path.join(__dirname,'check-case-integration.cjs'),base);

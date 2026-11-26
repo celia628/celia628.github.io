@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="174.519" height="36.4824" viewBox="0 0 174.519 36.4824" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Subtract" opacity="0.4" filter="url(#filter0_ddf_0_148)">
+<use xlink:href="#stroke0_0_148" fill="#FFAD15" fill-opacity="0.14" shape-rendering="crispEdges"/>
+<mask id="stroke1_0_148" fill="white">
+<use xlink:href="#stroke0_0_148"/>
+</mask>
+<path d="M15.126 5.41406C14.3167 4.63308 12.7647 4.23184 11.6592 4.51758C10.5538 4.80343 10.3131 5.66825 11.1221 6.44922C11.9314 7.23027 13.4843 7.63159 14.5898 7.3457C15.6951 7.05974 15.9352 6.19504 15.126 5.41406ZM155.067 2H8.00361C6.45018 2 5.48978 3.69367 6.28729 5.02677L19.7371 27.5092C20.0983 28.1129 20.75 28.4824 21.4534 28.4824H168.517C170.07 28.4824 171.031 26.7887 170.233 25.4557L156.783 2.97323C156.422 2.36956 155.771 2 155.067 2Z" stroke-width="1.2" stroke="#462603" shape-rendering="crispEdges" mask="url(#stroke1_0_148)"/>
+</g>
+<defs>
+<filter id="filter0_ddf_0_148" x="2.75322e-08" y="0" width="174.519" height="36.4824" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-2" dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_148"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_148" result="effect2_dropShadow_0_148"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_148" result="shape"/>
+<feGaussianBlur stdDeviation="0" result="effect3_foregroundBlur_0_148"/>
+</filter>
+<path id="stroke0_0_148" d="M170.233 25.4557C171.031 26.7887 170.07 28.4824 168.517 28.4824H21.4534C20.75 28.4824 20.0983 28.1129 19.7371 27.5092L6.28729 5.02677C5.48978 3.69367 6.45018 2 8.00361 2H155.067C155.771 2 156.422 2.36956 156.783 2.97323L170.233 25.4557ZM15.126 5.41406C14.3167 4.63308 12.7647 4.23184 11.6592 4.51758C10.5538 4.80343 10.3131 5.66825 11.1221 6.44922C11.9314 7.23027 13.4843 7.63159 14.5898 7.3457C15.6951 7.05974 15.9352 6.19504 15.126 5.41406Z"/>
+</defs>
+</svg>
