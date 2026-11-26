@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jingshan Historic District Renewal | Urban Cultural Strategy PRD</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="../vendor/tailwind.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="../../prototype/icons.css">
+    <!-- Google Fonts: Inter & Noto Serif SC for cultural sophistication -->
+    
+    
+    
+    <!-- Chart.js for data visualizations -->
+    <script src="../vendor/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#C23A2B',      // Imperial red accent
+                            gold: '#D4A359',     // Beijing bronze/gold
+                            slate: '#0F172A',    // Deep dark slate
+                            card: '#1E293B',     // Card background
+                            border: '#334155',   // Subtle borders
+                            accent: '#38BDF8'    // Product tech highlight
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(212, 163, 89, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Light Mode Custom Styling */
+        body.light-mode {
+            background-color: #f8fafc !important;
+            color: #1e293b !important;
+        }
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border-bottom-color: #e2e8f0 !important;
+        }
+        body.light-mode .glass-panel {
+            background: rgba(255, 255, 255, 0.85) !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+        }
+        body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong {
+            color: #0f172a !important;
+        }
+        body.light-mode p, body.light-mode span:not(.no-theme), body.light-mode li {
+            color: #334155 !important;
+        }
+        body.light-mode .bg-slate-900, 
+        body.light-mode .bg-slate-950, 
+        body.light-mode .bg-slate-900\/80, 
+        body.light-mode .bg-slate-900\/90, 
+        body.light-mode .bg-slate-900\/60 {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-mode .bg-slate-800 {
+            background-color: #f1f5f9 !important;
+            color: #334155 !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-mode footer {
+            background-color: #f1f5f9 !important;
+            border-top-color: #e2e8f0 !important;
+        }
+        body.light-mode .hdr-nav a {
+            color: #64748b !important;
+        }
+        body.light-mode .hdr-nav a:hover {
+            color: #0f172a !important;
+        }
+    </style>
+<link rel="stylesheet" href="../reader.css"></head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-brand-gold selection:text-slate-950 min-h-screen custom-scrollbar">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Left: Portfolio Back Button + Project Name -->
+            <div class="flex items-center space-x-3 min-w-0">
+                <button onclick="window.location.href='../index.html'" class="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-300 hover:text-white transition focus:outline-none shrink-0" title="Back to Home">
+                    <span class="text-sm">←</span>
+                    <span>Back</span>
+                </button>
+                <span class="text-slate-600 shrink-0">|</span>
+                <span data-i18n="header_name" class="text-xs font-mono font-bold tracking-wider truncate max-w-[180px] sm:max-w-none text-white uppercase">JINGSHAN RENEWAL STRATEGY</span>
+            </div>
+
+            <!-- Quick Navigation Jump Links -->
+            <nav class="hidden md:flex items-center space-x-5 text-xs font-mono text-slate-400 hdr-nav">
+                <a href="#overview" data-i18n="nav_1" class="hover:text-white transition">01 Overview</a>
+                <a href="#challenge" data-i18n="nav_2" class="hover:text-white transition">02 Challenge</a>
+                <a href="#research" data-i18n="nav_3" class="hover:text-white transition">03 Research</a>
+                <a href="#insight" data-i18n="nav_4" class="hover:text-white transition">04 Insight</a>
+                <a href="#strategy" data-i18n="nav_5" class="hover:text-white transition">05 Strategy</a>
+                <a href="#spatial" data-i18n="nav_6" class="hover:text-white transition">06 Activation</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <!-- Language Switcher Pill Button (Matches Image Style) -->
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-xs font-semibold text-slate-200 border border-slate-700/80 flex items-center gap-2 transition shadow-sm">
+                    <i class="fa-solid fa-globe text-orange-500 text-sm"></i>
+                    <span class="tracking-wide">
+                        <strong id="langEN" class="text-slate-100 font-bold">EN</strong>
+                        <span class="text-slate-400">/</span>
+                        <span id="langZH" class="text-slate-400">中</span>
+                    </span>
+                </button>
+
+                <!-- Light/Dark Mode Circle Toggle Button -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" title="Switch Light/Dark Theme" class="w-8 h-8 rounded-full bg-slate-500/60 hover:bg-slate-500/80 border border-slate-400/50 flex items-center justify-center text-white transition shadow-sm">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- 01 PROJECT OVERVIEW SECTION -->
+        <section id="overview" class="scroll-mt-24">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                <span data-i18n="sec1_tag">01 Project Overview</span>
+            </div>
+
+            <div class="mb-6 flex justify-end">
+                <div class="flex items-center gap-2">
+                    <button onclick="openModal('board1Modal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 hover:border-brand-gold/70 flex items-center gap-2 transition shadow-[0_0_10px_rgba(212,163,89,0.3)] hover:shadow-[0_0_18px_rgba(212,163,89,0.6)]">
+                        <i class="fa-solid fa-expand text-brand-gold"></i> <span data-i18n="btn_board_s1">Board 01 Strategy Framework</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <h2 data-i18n="overview_title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-serif">
+                            Jingshan Historic District Renewal
+                        </h2>
+                        <p data-i18n="overview_sub" class="text-lg sm:text-xl font-medium text-brand-gold mt-2">
+                            Using cultural programming and commercial activation strategies to revitalize historic urban neighborhoods.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl glass-panel border-l-4 border-l-brand-red space-y-3">
+                        <p data-i18n="overview_p1" class="text-slate-300 text-sm leading-relaxed">
+                            The project focused on revitalizing Beijing's Jingshan historic district through cultural tourism planning and community-centered commercial strategies.
+                        </p>
+                        <p data-i18n="overview_p2" class="text-slate-300 text-sm leading-relaxed">
+                            Through field research, resident interviews, and visitor analysis, the project explored how heritage preservation and economic sustainability could coexist within a historic urban environment.
+                        </p>
+                    </div>
+
+                    <!-- Strategic Positioning Badge for PM / Strategy Recruiter -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 text-center">
+                            <span data-i18n="badge1_lbl" class="block text-xs text-slate-400 font-medium">Project Type</span>
+                            <span data-i18n="badge1_val" class="text-xs font-bold text-white mt-1 block">Urban Cultural Strategy</span>
+                        </div>
+                        <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 text-center">
+                            <span data-i18n="badge2_lbl" class="block text-xs text-slate-400 font-medium">Core Focus</span>
+                            <span data-i18n="badge2_val" class="text-xs font-bold text-white mt-1 block">Commercial Activation</span>
+                        </div>
+                        <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 text-center">
+                            <span data-i18n="badge3_lbl" class="block text-xs text-slate-400 font-medium">Target Users</span>
+                            <span data-i18n="badge3_val" class="text-xs font-bold text-white mt-1 block">Tourists & Residents</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Summary / Hero Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+                        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-brand-red/10 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="flex justify-between items-center pb-4 border-b border-slate-800 mb-4">
+                            <span data-i18n="card_pos_title" class="text-xs font-mono text-slate-400"><i class="fa-solid fa-bullseye text-brand-red mr-1"></i> STRATEGIC POSITIONING</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 text-brand-gold">
+                                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                </div>
+                                <div>
+                                    <h4 data-i18n="pos_1_title" class="text-xs font-bold text-white">Problem Discovery</h4>
+                                    <p data-i18n="pos_1_desc" class="text-xs text-slate-400 mt-0.5">Identified deep misalignment between static tourist sightseeing and native community living needs.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 text-brand-gold">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                                <div>
+                                    <h4 data-i18n="pos_2_title" class="text-xs font-bold text-white">User Research</h4>
+                                    <p data-i18n="pos_2_desc" class="text-xs text-slate-400 mt-0.5">Evaluated 200+ survey responses, resident interviews, and student startup demands.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 text-brand-gold">
+                                    <i class="fa-solid fa-diagram-project"></i>
+                                </div>
+                                <div>
+                                    <h4 data-i18n="pos_3_title" class="text-xs font-bold text-white">Operations Strategy</h4>
+                                    <p data-i18n="pos_3_desc" class="text-xs text-slate-400 mt-0.5">Designed "City Book House" (城市书房) ecosystem with sustainable business loops.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 text-brand-gold">
+                                    <i class="fa-solid fa-rocket"></i>
+                                </div>
+                                <div>
+                                    <h4 data-i18n="pos_4_title" class="text-xs font-bold text-white">Implementation</h4>
+                                    <p data-i18n="pos_4_desc" class="text-xs text-slate-400 mt-0.5">Layered spatial framework along Shatan Houjie (沙滩后街) with clear business activation routes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                            <span data-i18n="pos_loc">Location: Beijing Central Axis</span>
+                            <span data-i18n="pos_area" class="text-white font-mono">Site Area: ~22.3 ha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 CHALLENGE SECTION -->
+        <section id="challenge" class="scroll-mt-24">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                <span data-i18n="sec2_tag">02 Challenge</span>
+            </div>
+
+            <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h3 data-i18n="challenge_title" class="text-2xl sm:text-3xl font-bold text-white">The Conflict Between Tourism and Everyday Life</h3>
+                    <p data-i18n="challenge_sub" class="text-slate-400 text-sm mt-1 max-w-3xl">
+                        Historic preservation in inner-city Beijing often encounters severe structural tension between commercial tourism conversion and resident daily living quality.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openModal('board2Modal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 hover:border-brand-gold/70 flex items-center gap-2 transition shadow-[0_0_10px_rgba(212,163,89,0.3)] hover:shadow-[0_0_18px_rgba(212,163,89,0.6)]">
+                        <i class="fa-solid fa-expand text-brand-gold"></i> <span data-i18n="btn_board_s2">Board 02 Existing Issue Analysis</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Conflict Card 1: Visitors -->
+                <div class="glass-panel p-6 rounded-2xl glass-panel-hover relative border-t-2 border-t-brand-red">
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="c1_badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-red/20 text-red-300 border border-brand-red/30">
+                            <i class="fa-solid fa-passport mr-1"></i> Tourist Perspective
+                        </span>
+                        <span class="text-xs font-mono text-slate-400">Issue #01</span>
+                    </div>
+                    <h4 data-i18n="challenge_v_title" class="text-lg font-bold text-white mb-2">Visitors Lacked Immersive Cultural Experiences</h4>
+                    <p data-i18n="challenge_v_desc" class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Tourists visiting the Jingshan historic district faced superficial sightseeing routes. Most interactions were limited to passive photo-taking without meaningful engagement with Beijing's red culture and historical heritage.
+                    </p>
+                    <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                        <span data-i18n="c1_foot_lbl">Current Experience Depth:</span>
+                        <span data-i18n="c1_foot_val" class="text-red-400 font-semibold"><i class="fa-solid fa-arrow-down mr-1"></i> Low Engagement (Passive)</span>
+                    </div>
+                </div>
+
+                <!-- Conflict Card 2: Residents -->
+                <div class="glass-panel p-6 rounded-2xl glass-panel-hover relative border-t-2 border-t-brand-gold">
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="c2_badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-gold/20 text-brand-gold border border-brand-gold/30">
+                            <i class="fa-solid fa-house-user mr-1"></i> Resident Perspective
+                        </span>
+                        <span class="text-xs font-mono text-slate-400">Issue #02</span>
+                    </div>
+                    <h4 data-i18n="challenge_r_title" class="text-lg font-bold text-white mb-2">Residents Felt Disconnected From Existing Commercial Activities</h4>
+                    <p data-i18n="challenge_r_desc" class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Existing commercial outlets catered strictly to high-turnover tourist consumption, pushing out basic community services, gathering places, and quiet public spaces for local residents and elderly demographics.
+                    </p>
+                    <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                        <span data-i18n="c2_foot_lbl">Community Inclusion Index:</span>
+                        <span data-i18n="c2_foot_val" class="text-amber-400 font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Severe Disconnect</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Insight Callout Box -->
+            <div class="mt-6 p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700/80">
+                <div class="space-y-1">
+                    <span data-i18n="c_callout_lbl" class="text-[11px] font-bold uppercase tracking-wider text-brand-gold"><i class="fa-solid fa-lightbulb mr-1"></i> Core Strategic Challenge</span>
+                    <p data-i18n="c_callout_body" class="text-sm font-medium text-white">
+                        Most interventions focused on physical renovation rather than creating sustainable cultural and economic value. The project aimed to identify a strategy that could benefit both residents and visitors simultaneously.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 RESEARCH SECTION -->
+        <section id="research" class="scroll-mt-24">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                <span data-i18n="sec3_tag">03 Research</span>
+            </div>
+
+            <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h3 data-i18n="res_title" class="text-2xl sm:text-3xl font-bold text-white">User Research & Site Investigation</h3>
+                    <p data-i18n="res_sub" class="text-slate-400 text-sm mt-1">
+                        Empirical field methodology integrating quantitative surveys, site mapping, and qualitative stakeholder interviews.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openModal('board3Modal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 hover:border-brand-gold/70 flex items-center gap-2 transition shadow-[0_0_10px_rgba(212,163,89,0.3)] hover:shadow-[0_0_18px_rgba(212,163,89,0.6)]">
+                        <i class="fa-solid fa-expand text-brand-gold"></i> <span data-i18n="btn_inspect_b1">Board 03 Cultural Resource Mapping</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Research Pillars Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-2xl font-extrabold text-brand-gold font-mono">200+</div>
+                    <div data-i18n="stat1_lbl" class="text-xs text-slate-300 font-medium mt-1">Questionnaires</div>
+                    <div data-i18n="stat1_sub" class="text-[10px] text-slate-400 mt-0.5">Tourists & Residents</div>
+                </div>
+
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-2xl font-extrabold text-brand-gold font-mono">30+</div>
+                    <div data-i18n="stat2_lbl" class="text-xs text-slate-300 font-medium mt-1">In-Depth Interviews</div>
+                    <div data-i18n="stat2_sub" class="text-[10px] text-slate-400 mt-0.5">Community Members</div>
+                </div>
+
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-2xl font-extrabold text-brand-gold font-mono">100%</div>
+                    <div data-i18n="stat3_lbl" class="text-xs text-slate-300 font-medium mt-1">Visitor Journey Map</div>
+                    <div data-i18n="stat3_sub" class="text-[10px] text-slate-400 mt-0.5">Circulation Analysis</div>
+                </div>
+
+                <div class="glass-panel p-4 rounded-xl text-center">
+                    <div class="text-2xl font-extrabold text-brand-gold font-mono">15+</div>
+                    <div data-i18n="stat4_lbl" class="text-xs text-slate-300 font-medium mt-1">Existing Businesses</div>
+                    <div data-i18n="stat4_sub" class="text-[10px] text-slate-400 mt-0.5">Shatan Houjie Audits</div>
+                </div>
+
+                <div class="glass-panel p-4 rounded-xl text-center col-span-2 sm:col-span-1">
+                    <div class="text-2xl font-extrabold text-brand-gold font-mono">4 Areas</div>
+                    <div data-i18n="stat5_lbl" class="text-xs text-slate-300 font-medium mt-1">Historic Resource</div>
+                    <div data-i18n="stat5_sub" class="text-[10px] text-slate-400 mt-0.5">Red Culture Nodes</div>
+                </div>
+            </div>
+
+            <!-- Detailed Interactive Tabs for Research Data -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800">
+                <div class="flex border-b border-slate-800 bg-slate-900/60 overflow-x-auto custom-scrollbar">
+                    <button onclick="switchTab('res-tab-1', this)" class="res-tab-btn px-5 py-3 text-xs font-bold text-brand-gold border-b-2 border-brand-gold whitespace-nowrap">
+                        <i class="fa-solid fa-chart-pie mr-1"></i> <span data-i18n="tab_1_title">Survey & Demographics</span>
+                    </button>
+                    <button onclick="switchTab('res-tab-3', this)" class="res-tab-btn px-5 py-3 text-xs font-bold text-slate-400 hover:text-white border-b-2 border-transparent whitespace-nowrap">
+                        <i class="fa-solid fa-users-viewfinder mr-1"></i> <span data-i18n="tab_3_title">User Needs Matrix</span>
+                    </button>
+                    <button onclick="switchTab('res-tab-2', this)" class="res-tab-btn px-5 py-3 text-xs font-bold text-slate-400 hover:text-white border-b-2 border-transparent whitespace-nowrap">
+                        <i class="fa-solid fa-map-location-dot mr-1"></i> <span data-i18n="tab_2_title">Local Spatial Characteristics</span>
+                    </button>
+                </div>
+
+                <div class="p-6">
+                    <!-- Tab Content 1: Survey & Demographics -->
+                    <div id="res-tab-1" class="res-tab-content space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div>
+                                <h4 data-i18n="t1_head" class="text-base font-bold text-white mb-2">Research Methodology & Sample Analysis</h4>
+                                <p data-i18n="t1_body" class="text-slate-300 text-xs leading-relaxed mb-4">
+                                    Research was conducted through over 200 questionnaires, resident interviews, visitor journey mapping, existing business analysis, and historic resource mapping. The study revealed that visitors sought authentic cultural experiences, while residents expected community-oriented public services and economic opportunities.
+                                </p>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between text-xs p-2 rounded bg-slate-900/60 border border-slate-800">
+                                        <span data-i18n="demo_lbl" class="text-slate-300">Demographic Breakdown:</span>
+                                        <span data-i18n="demo_val" class="text-brand-gold font-semibold">University Students (42%), Tourists (38%), Elderly Local Residents (20%)</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs p-2 rounded bg-slate-900/60 border border-slate-800">
+                                        <span data-i18n="peak_lbl" class="text-slate-300">Peak Density Hours:</span>
+                                        <span data-i18n="peak_val" class="text-brand-gold font-semibold">10:00 - 12:00 & 15:00 - 18:00 (Weekends)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <h5 data-i18n="chart_title" class="text-xs font-bold text-slate-300 mb-3 text-center">User Demand Comparison (%)</h5>
+                                <div class="h-48">
+                                    <canvas id="researchChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 2: Local Spatial Characteristics -->
+                    <div id="res-tab-2" class="res-tab-content hidden">
+                        <div class="space-y-4 text-xs text-slate-300">
+                                <h4 data-i18n="b1_sec_head" class="text-sm font-bold text-white uppercase tracking-wider text-brand-gold">Key Components</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-2 bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                        <i class="fa-solid fa-map text-brand-red mt-0.5"></i>
+                                        <div>
+                                            <strong data-i18n="b1_item1_t" class="text-white block">上位规划分析 (Master Planning)</strong>
+                                            <span data-i18n="b1_item1_d">Spatial relation with the Beijing Central Axis, Red Cultural Heritage Corridor, and surrounding landmark networks.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2 bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                        <i class="fa-solid fa-landmark text-brand-gold mt-0.5"></i>
+                                        <div>
+                                            <strong data-i18n="b1_item2_t" class="text-white block">在地文化分析 (Local Culture Mapping)</strong>
+                                            <span data-i18n="b1_item2_d">Peking University Red Building legacy, Sino-French University history, and traditional Hutong alley textures.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2 bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                                        <i class="fa-solid fa-arrows-spin text-brand-accent mt-0.5"></i>
+                                        <div>
+                                            <strong data-i18n="b1_item3_t" class="text-white block">现状分析及改善策略 (Current Status & Strategy)</strong>
+                                            <span data-i18n="b1_item3_d">Traffic bottleneck resolution, public space micro-renovation, and community service integration.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 3: User Needs Matrix -->
+                    <div id="res-tab-3" class="res-tab-content hidden">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                                <div data-i18n="matrix_t_title" class="text-xs font-bold text-brand-gold uppercase mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-person-walking-luggage"></i> Tourist Expectations
+                                </div>
+                                <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                                    <li data-i18n="matrix_t_1">Interactive & participatory red culture learning</li>
+                                    <li data-i18n="matrix_t_2">Unique cultural souvenir / creative retail offerings</li>
+                                    <li data-i18n="matrix_t_3">Rest stops with authentic local coffee & reading spaces</li>
+                                    <li data-i18n="matrix_t_4">Clear pedestrian guidance through Hutong alleys</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                                <div data-i18n="matrix_r_title" class="text-xs font-bold text-emerald-400 uppercase mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-house-chimney-window"></i> Resident Expectations
+                                </div>
+                                <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                                    <li data-i18n="matrix_r_1">Accessible community living room & public study spaces</li>
+                                    <li data-i18n="matrix_r_2">Student entrepreneurship and local job creation</li>
+                                    <li data-i18n="matrix_r_3">Enhanced public domain safety & reduced tourist noise</li>
+                                    <li data-i18n="matrix_r_4">Retention of daily convenience service shops</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 INSIGHT SECTION -->
+        <section id="insight" class="scroll-mt-24">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                <span data-i18n="sec4_tag">04 Insight</span>
+            </div>
+
+            <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h3 data-i18n="insight_title" class="text-2xl sm:text-3xl font-bold text-white">Key Findings</h3>
+                    <p data-i18n="insight_sub" class="text-slate-400 text-sm mt-1">
+                        Synthesizing quantitative data and user interviews into three core actionable insights.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openModal('board4Modal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 hover:border-brand-gold/70 flex items-center gap-2 transition shadow-[0_0_10px_rgba(212,163,89,0.3)] hover:shadow-[0_0_18px_rgba(212,163,89,0.6)]">
+                        <i class="fa-solid fa-expand text-brand-gold"></i> <span data-i18n="btn_board_s4">Board 04 Route Operation Strategy</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Insight Cards 1, 2, 3 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-panel p-6 rounded-2xl glass-panel-hover flex flex-col justify-between border-t-2 border-t-brand-red">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-brand-red/20 text-brand-red flex items-center justify-center font-bold text-lg mb-4">
+                            01
+                        </div>
+                        <h4 data-i18n="ins1_title" class="text-lg font-bold text-white mb-2">Tourists Need Experiences</h4>
+                        <p data-i18n="ins1_body" class="text-slate-300 text-xs leading-relaxed">
+                            Visitors preferred participatory cultural activities rather than passive sightseeing. They expressed strong interest in immersive workshops, red history storytelling, and interactive exhibition spaces.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] font-mono text-brand-gold flex items-center justify-between">
+                        <span data-i18n="ins_lbl">Strategy Implication:</span>
+                        <span data-i18n="ins1_val">Interactive Programming</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-6 rounded-2xl glass-panel-hover flex flex-col justify-between border-t-2 border-t-brand-gold">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center font-bold text-lg mb-4">
+                            02
+                        </div>
+                        <h4 data-i18n="ins2_title" class="text-lg font-bold text-white mb-2">Residents Need Community Spaces</h4>
+                        <p data-i18n="ins2_body" class="text-slate-300 text-xs leading-relaxed">
+                            Residents lacked accessible public spaces that supported learning, interaction, and cultural engagement. Youth and elderly populations required shared neighborhood living rooms.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] font-mono text-brand-gold flex items-center justify-between">
+                        <span data-i18n="ins_lbl">Strategy Implication:</span>
+                        <span data-i18n="ins2_val">Community Living Room</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-6 rounded-2xl glass-panel-hover flex flex-col justify-between border-t-2 border-t-brand-accent">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-brand-accent/20 text-brand-accent flex items-center justify-center font-bold text-lg mb-4">
+                            03
+                        </div>
+                        <h4 data-i18n="ins3_title" class="text-lg font-bold text-white mb-2">Local Businesses Need Identity</h4>
+                        <p data-i18n="ins3_body" class="text-slate-300 text-xs leading-relaxed">
+                            Commercial activities lacked a distinctive cultural narrative capable of attracting long-term visitors, resulting in generic souvenir shops and unsustainable low-margin businesses.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] font-mono text-brand-gold flex items-center justify-between">
+                        <span data-i18n="ins_lbl">Strategy Implication:</span>
+                        <span data-i18n="ins3_val">Cultural Retail & Incubator</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 STRATEGY SECTION (CORE HIGHLIGHT) -->
+        <section id="strategy" class="scroll-mt-24">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-brand-gold animate-ping"></span>
+                <span data-i18n="sec5_tag">05 Strategy (Core Highlight)</span>
+            </div>
+
+            <div class="glass-panel p-8 rounded-3xl border border-brand-gold/30 bg-gradient-to-b from-slate-900/90 via-slate-900/60 to-slate-950 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-3xl mb-8">
+                    <span data-i18n="strat_concept_badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-red text-white uppercase tracking-wider shadow-md">
+                        Core Product Concept
+                    </span>
+                    <h3 data-i18n="strategy_title" class="text-3xl sm:text-4xl font-extrabold text-white mt-3 font-serif">
+                        From Historic District to Urban Cultural Living Room
+                    </h3>
+                    <p class="text-xl font-bold text-brand-gold mt-2 flex items-center gap-2">
+                        <span data-i18n="strat_sub_1">City Book House</span> <span class="text-slate-400 font-normal">|</span> <span data-i18n="strat_sub_2">城市书房 Ecosystem</span>
+                    </p>
+                    <p data-i18n="strat_body" class="text-slate-300 text-sm mt-3 leading-relaxed">
+                        Based on research findings, the project proposed the concept of a "City Book House" ecosystem. This approach transformed cultural heritage into a sustainable operating system rather than a static exhibition.
+                    </p>
+                </div>
+
+                <!-- 5 Strategic Pillars Diagram Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 my-8">
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-brand-gold/50 transition">
+                        <div class="w-8 h-8 rounded-lg bg-brand-red/20 text-brand-red flex items-center justify-center mb-3 text-sm">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h4 data-i18n="pil1_t" class="text-xs font-bold text-white mb-1">Cultural Exhibition</h4>
+                        <p data-i18n="pil1_d" class="text-[11px] text-slate-400">Interactive red history & literary archive displays.</p>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-brand-gold/50 transition">
+                        <div class="w-8 h-8 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center mb-3 text-sm">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h4 data-i18n="pil2_t" class="text-xs font-bold text-white mb-1">Community Learning</h4>
+                        <p data-i18n="pil2_d" class="text-[11px] text-slate-400">Neighborhood reading hubs & public seminars.</p>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-brand-gold/50 transition">
+                        <div class="w-8 h-8 rounded-lg bg-brand-accent/20 text-brand-accent flex items-center justify-center mb-3 text-sm">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h4 data-i18n="pil3_t" class="text-xs font-bold text-white mb-1">Student Entrepreneurship</h4>
+                        <p data-i18n="pil3_d" class="text-[11px] text-slate-400">Incubator hubs for university creative projects.</p>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-brand-gold/50 transition">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-3 text-sm">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h4 data-i18n="pil4_t" class="text-xs font-bold text-white mb-1">Creative Retail</h4>
+                        <p data-i18n="pil4_d" class="text-[11px] text-slate-400">Co-branded merchandise & cultural coffee shops.</p>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-brand-gold/50 transition sm:col-span-2 lg:col-span-1">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center mb-3 text-sm">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                        <h4 data-i18n="pil5_t" class="text-xs font-bold text-white mb-1">Public Gathering Spaces</h4>
+                        <p data-i18n="pil5_d" class="text-[11px] text-slate-400">Courtyard squares & open micro-parklets.</p>
+                    </div>
+                </div>
+
+                <!-- Strategic Flywheel Operating Mechanism -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                    <h4 data-i18n="flywheel_head" class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 text-center">
+                        <i class="fa-solid fa-rotate text-brand-gold mr-1"></i> Sustainable Operating Flywheel Matrix
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <span data-i18n="fw1_t" class="text-brand-gold font-bold block mb-1">1. Traffic Acquisition</span>
+                            <p data-i18n="fw1_d" class="text-slate-400 text-[11px]">Cultural exhibition + social media check-ins bring steady tourist influx.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <span data-i18n="fw2_t" class="text-brand-gold font-bold block mb-1">2. Value Monetization</span>
+                            <p data-i18n="fw2_d" class="text-slate-400 text-[11px]">Creative retail, student startups, and coffee services generate steady revenue.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                            <span data-i18n="fw3_t" class="text-brand-gold font-bold block mb-1">3. Community Feedback</span>
+                            <p data-i18n="fw3_d" class="text-slate-400 text-[11px]">Profits reinvested into community public amenities and neighborhood events.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 SPATIAL & BUSINESS FRAMEWORK SECTION -->
+        <section id="spatial" class="scroll-mt-24">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">
+                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                <span data-i18n="sec6_tag">06 Spatial & Business Framework</span>
+            </div>
+
+            <div class="mb-6">
+                <h3 data-i18n="spat_title" class="text-2xl sm:text-3xl font-bold text-white">Business Activation Framework</h3>
+                <p data-i18n="spat_sub" class="text-slate-400 text-sm mt-1">
+                    A layered activation framework was developed to connect cultural resources, commercial functions, and community activities.
+                </p>
+            </div>
+
+            <!-- Board 02 Visual Showcase with Hotspot Details -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                <div id="board6Collapse" class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-900 group cursor-pointer h-40 sm:h-48 transition-[height] duration-500 ease-in-out" onclick="toggleBoard6()">
+                    <img src="../assets/images/projects/cbd/6.jpg" alt="商业运营策略" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-[1.02]">
+                    <div id="board6Fade" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none transition-opacity duration-300"></div>
+                    <div class="absolute inset-x-0 bottom-2 flex justify-center pointer-events-none">
+                        <i id="board6Arrow" class="fa-solid fa-angles-down text-brand-gold text-base"></i>
+                    </div>
+                    <div id="board6Hover" class="absolute inset-0 bg-slate-950/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span data-i18n="b2_zoom_text" class="px-4 py-2 rounded-lg bg-brand-gold text-slate-950 font-bold text-xs shadow-xl">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Expand Full Board 06 (Business Operation Strategy)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                        <div data-i18n="spat_card1_t" class="text-xs font-bold text-brand-gold uppercase mb-2">
+                            <i class="fa-solid fa-layer-group mr-1"></i> Functional Zoning
+                        </div>
+                        <p data-i18n="spat_card1_d" class="text-xs text-slate-300 leading-relaxed">
+                            Different programs were distributed according to visitor behavior patterns and local spatial characteristics. Shatan Houjie (沙滩后街) forms the primary commercial spine.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                        <div data-i18n="spat_card2_t" class="text-xs font-bold text-brand-accent uppercase mb-2">
+                            <i class="fa-solid fa-route mr-1"></i> Operation Circulation Routes
+                        </div>
+                        <p data-i18n="spat_card2_d" class="text-xs text-slate-300 leading-relaxed">
+                            Dual-layer circulation routes separate heavy tourist flows from quiet residential alleys, optimizing tourist exploration efficiency while maintaining resident privacy.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                        <div data-i18n="spat_card3_t" class="text-xs font-bold text-emerald-400 uppercase mb-2">
+                            <i class="fa-solid fa-graduation-cap mr-1"></i> Student Startup Incubation
+                        </div>
+                        <p data-i18n="spat_card3_d" class="text-xs text-slate-300 leading-relaxed">
+                            Special focus on student entrepreneurship hubs (学生业态选址及运营分析), translating neighboring university talents into local commercial innovation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="mt-20 border-t border-slate-800 bg-slate-950 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center space-x-3">
+                <span data-i18n="foot_title" class="font-bold text-white">Jingshan Historic District Renewal</span>
+                <span>•</span>
+                <span data-i18n="foot_sub">Urban Cultural Strategy PRD</span>
+            </div>
+            <p data-i18n="foot_copy">© 2025-2026 Portfolio Presentation. Prepared for Product Management & Strategy Review.</p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL FOR BOARD 01 -->
+    <div id="board1Modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if(event.target===this)closeModal('board1Modal')">
+        <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+                <h3 data-i18n="modal_b1" class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-image text-brand-gold"></i> Board 01 Strategy Framework
+                </h3>
+                <button onclick="closeModal('board1Modal')" class="text-slate-400 hover:text-white text-lg px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 overflow-auto flex-1 text-center custom-scrollbar">
+                <img src="../assets/images/projects/cbd/1.png" alt="Board 01 Strategy Framework" class="inline-block max-w-full h-auto rounded-lg shadow-2xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR BOARD 02 -->
+    <div id="board2Modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if(event.target===this)closeModal('board2Modal')">
+        <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+                <h3 data-i18n="modal_b2" class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-image text-brand-gold"></i> Board 02 Existing Issue Analysis
+                </h3>
+                <button onclick="closeModal('board2Modal')" class="text-slate-400 hover:text-white text-lg px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 overflow-auto flex-1 text-center custom-scrollbar">
+                <img src="../assets/images/projects/cbd/2.png" alt="Board 02 Existing Issue Analysis" class="inline-block max-w-full h-auto rounded-lg shadow-2xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR BOARD 03 -->
+    <div id="board3Modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if(event.target===this)closeModal('board3Modal')">
+        <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+                <h3 data-i18n="modal_b3" class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-image text-brand-gold"></i> Board 03 Cultural Resource Mapping
+                </h3>
+                <button onclick="closeModal('board3Modal')" class="text-slate-400 hover:text-white text-lg px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 overflow-auto flex-1 text-center custom-scrollbar">
+                <img src="../assets/images/projects/cbd/3.png" alt="Board 03 Cultural Resource Mapping" class="inline-block max-w-full h-auto rounded-lg shadow-2xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR BOARD 04 -->
+    <div id="board4Modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if(event.target===this)closeModal('board4Modal')">
+        <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+                <h3 data-i18n="modal_b4" class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-image text-brand-gold"></i> Board 04 Route Operation Strategy
+                </h3>
+                <button onclick="closeModal('board4Modal')" class="text-slate-400 hover:text-white text-lg px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 overflow-auto flex-1 text-center custom-scrollbar">
+                <img src="../assets/images/projects/cbd/4.jpg" alt="Board 04 Route Operation Strategy" class="inline-block max-w-full h-auto rounded-lg shadow-2xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR BOARD 06 -->
+    <div id="board6Modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if(event.target===this)closeModal('board6Modal')">
+        <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+                <h3 data-i18n="modal_b6" class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-image text-brand-gold"></i> Board 06 Business Operation Strategy
+                </h3>
+                <button onclick="closeModal('board6Modal')" class="text-slate-400 hover:text-white text-lg px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 overflow-auto flex-1 text-center custom-scrollbar">
+                <img src="../assets/images/projects/cbd/6.jpg" alt="商业运营策略" class="inline-block max-w-full h-auto rounded-lg shadow-2xl">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State variables for Language and Theme
+        let currentLang = 'en'; // 'en' or 'zh'
+        let currentTheme = 'dark'; // 'dark' or 'light'
+        let researchChartInstance = null;
+
+        // Comprehensive Translation Dictionary (ALL TEXT INCLUDED)
+        const i18nData = {
+            en: {
+                header_title: 'Jingshan Renewal Strategy <span class="bg-brand-gold/20 text-brand-gold text-[10px] px-2 py-0.5 rounded border border-brand-gold/30">PRD Portfolio</span>',
+                header_subtitle: 'Urban Cultural Tourism & Commercial Strategy',
+                nav_1: '01 Overview', nav_2: '02 Challenge', nav_3: '03 Research', nav_4: '04 Insight',
+                nav_5: '05 Strategy', nav_6: '06 Activation', nav_7: '07 Outcome',
+                
+                // Section 1
+                sec1_tag: '01 Project Overview',
+                btn_board_s1: 'Board 01 Strategy Framework',
+                overview_title: 'Jingshan Historic District Renewal',
+                overview_sub: 'Using cultural programming and commercial activation strategies to revitalize historic urban neighborhoods.',
+                overview_p1: 'The project focused on revitalizing Beijing\'s Jingshan historic district through cultural tourism planning and community-centered commercial strategies.',
+                overview_p2: 'Through field research, resident interviews, and visitor analysis, the project explored how heritage preservation and economic sustainability could coexist within a historic urban environment.',
+                badge1_lbl: 'Project Type', badge1_val: 'Urban Cultural Strategy',
+                badge2_lbl: 'Core Focus', badge2_val: 'Commercial Activation',
+                badge3_lbl: 'Target Users', badge3_val: 'Tourists & Residents',
+                badge4_lbl: 'Award', badge4_val: 'Yuanye Award 2025',
+                card_pos_title: '<i class="fa-solid fa-bullseye text-brand-red mr-1"></i> STRATEGIC POSITIONING',
+                card_pos_badge: 'Non-Traditional PRD',
+                pos_1_title: 'Problem Discovery', pos_1_desc: 'Identified deep misalignment between static tourist sightseeing and native community living needs.',
+                pos_2_title: 'User Research', pos_2_desc: 'Evaluated 200+ survey responses, resident interviews, and student startup demands.',
+                pos_3_title: 'Operations Strategy', pos_3_desc: 'Designed "City Book House" (城市书房) ecosystem with sustainable business loops.',
+                pos_4_title: 'Implementation', pos_4_desc: 'Layered spatial framework along Shatan Houjie (沙滩后街) with clear business activation routes.',
+                pos_loc: 'Location: Beijing Central Axis', pos_area: 'Site Area: ~22.3 ha',
+
+                // Section 2
+                sec2_tag: '02 Challenge',
+                challenge_title: 'The Conflict Between Tourism and Everyday Life',
+                challenge_sub: 'Historic preservation in inner-city Beijing often encounters severe structural tension between commercial tourism conversion and resident daily living quality.',
+                btn_board_s2: 'Board 02 Existing Issue Analysis',
+                c1_badge: '<i class="fa-solid fa-passport mr-1"></i> Tourist Perspective',
+                challenge_v_title: 'Visitors Lacked Immersive Cultural Experiences',
+                challenge_v_desc: 'Tourists visiting the Jingshan historic district faced superficial sightseeing routes. Most interactions were limited to passive photo-taking without meaningful engagement with Beijing\'s red culture and historical heritage.',
+                c1_foot_lbl: 'Current Experience Depth:', c1_foot_val: '<i class="fa-solid fa-arrow-down mr-1"></i> Low Engagement (Passive)',
+                c2_badge: '<i class="fa-solid fa-house-user mr-1"></i> Resident Perspective',
+                challenge_r_title: 'Residents Felt Disconnected From Existing Commercial Activities',
+                challenge_r_desc: 'Existing commercial outlets catered strictly to high-turnover tourist consumption, pushing out basic community services, gathering places, and quiet public spaces for local residents and elderly demographics.',
+                c2_foot_lbl: 'Community Inclusion Index:', c2_foot_val: '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Severe Disconnect',
+                c_callout_lbl: '<i class="fa-solid fa-lightbulb mr-1"></i> Core Strategic Challenge',
+                c_callout_body: 'Most interventions focused on physical renovation rather than creating sustainable cultural and economic value. The project aimed to identify a strategy that could benefit both residents and visitors simultaneously.',
+                c_callout_btn: 'View Solution Framework <i class="fa-solid fa-arrow-right"></i>',
+
+                // Section 3
+                sec3_tag: '03 Research',
+                res_title: 'User Research & Site Investigation',
+                res_sub: 'Empirical field methodology integrating quantitative surveys, site mapping, and qualitative stakeholder interviews.',
+                btn_inspect_b1: 'Board 03 Cultural Resource Mapping',
+                stat1_lbl: 'Questionnaires', stat1_sub: 'Tourists & Residents',
+                stat2_lbl: 'In-Depth Interviews', stat2_sub: 'Community Members',
+                stat3_lbl: 'Visitor Journey Map', stat3_sub: 'Circulation Analysis',
+                stat4_lbl: 'Existing Businesses', stat4_sub: 'Shatan Houjie Audits',
+                stat5_lbl: 'Historic Resource', stat5_sub: 'Red Culture Nodes',
+                tab_1_title: 'Survey & Demographics',
+                tab_2_title: 'Local Spatial Characteristics',
+                tab_3_title: 'User Needs Matrix',
+                t1_head: 'Research Methodology & Sample Analysis',
+                t1_body: 'Research was conducted through over 200 questionnaires, resident interviews, visitor journey mapping, existing business analysis, and historic resource mapping. The study revealed that visitors sought authentic cultural experiences, while residents expected community-oriented public services and economic opportunities.',
+                demo_lbl: 'Demographic Breakdown:', demo_val: 'University Students (42%), Tourists (38%), Elderly Local Residents (20%)',
+                peak_lbl: 'Peak Density Hours:', peak_val: '10:00 - 12:00 & 15:00 - 18:00 (Weekends)',
+                chart_title: 'User Demand Comparison (%)',
+                b1_zoom_text: '<i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Click to Zoom Full Board',
+                b1_sec_head: 'Key Components',
+                b1_item1_t: '上位规划分析 (Master Planning)', b1_item1_d: 'Spatial relation with the Beijing Central Axis, Red Cultural Heritage Corridor, and surrounding landmark networks.',
+                b1_item2_t: '在地文化分析 (Local Culture Mapping)', b1_item2_d: 'Peking University Red Building legacy, Sino-French University history, and traditional Hutong alley textures.',
+                b1_item3_t: '现状分析及改善策略 (Current Status & Strategy)', b1_item3_d: 'Traffic bottleneck resolution, public space micro-renovation, and community service integration.',
+                matrix_t_title: '<i class="fa-solid fa-person-walking-luggage mr-1"></i> Tourist Expectations',
+                matrix_t_1: 'Interactive & participatory red culture learning',
+                matrix_t_2: 'Unique cultural souvenir / creative retail offerings',
+                matrix_t_3: 'Rest stops with authentic local coffee & reading spaces',
+                matrix_t_4: 'Clear pedestrian guidance through Hutong alleys',
+                matrix_r_title: '<i class="fa-solid fa-house-chimney-window mr-1"></i> Resident Expectations',
+                matrix_r_1: 'Accessible community living room & public study spaces',
+                matrix_r_2: 'Student entrepreneurship and local job creation',
+                matrix_r_3: 'Enhanced public domain safety & reduced tourist noise',
+                matrix_r_4: 'Retention of daily convenience service shops',
+
+                // Section 4
+                sec4_tag: '04 Insight',
+                insight_title: 'Key Findings',
+                insight_sub: 'Synthesizing quantitative data and user interviews into three core actionable insights.',
+                btn_board_s4: 'Board 04 Route Operation Strategy',
+                ins1_title: 'Tourists Need Experiences', ins1_body: 'Visitors preferred participatory cultural activities rather than passive sightseeing. They expressed strong interest in immersive workshops, red history storytelling, and interactive exhibition spaces.',
+                ins2_title: 'Residents Need Community Spaces', ins2_body: 'Residents lacked accessible public spaces that supported learning, interaction, and cultural engagement. Youth and elderly populations required shared neighborhood living rooms.',
+                ins3_title: 'Local Businesses Need Identity', ins3_body: 'Commercial activities lacked a distinctive cultural narrative capable of attracting long-term visitors, resulting in generic souvenir shops and unsustainable low-margin businesses.',
+                ins_lbl: 'Strategy Implication:', ins1_val: 'Interactive Programming', ins2_val: 'Community Living Room', ins3_val: 'Cultural Retail & Incubator',
+
+                // Section 5
+                sec5_tag: '05 Strategy (Core Highlight)',
+                strat_concept_badge: 'Core Product Concept',
+                strategy_title: 'From Historic District to Urban Cultural Living Room',
+                strat_sub_1: 'City Book House', strat_sub_2: '城市书房 Ecosystem',
+                strat_body: 'Based on research findings, the project proposed the concept of a "City Book House" ecosystem. This approach transformed cultural heritage into a sustainable operating system rather than a static exhibition.',
+                pil1_t: 'Cultural Exhibition', pil1_d: 'Interactive red history & literary archive displays.',
+                pil2_t: 'Community Learning', pil2_d: 'Neighborhood reading hubs & public seminars.',
+                pil3_t: 'Student Entrepreneurship', pil3_d: 'Incubator hubs for university creative projects.',
+                pil4_t: 'Creative Retail', pil4_d: 'Co-branded merchandise & cultural coffee shops.',
+                pil5_t: 'Public Gathering Spaces', pil5_d: 'Courtyard squares & open micro-parklets.',
+                flywheel_head: '<i class="fa-solid fa-rotate text-brand-gold mr-1"></i> Sustainable Operating Flywheel Matrix',
+                fw1_t: '1. Traffic Acquisition', fw1_d: 'Cultural exhibition + social media check-ins bring steady tourist influx.',
+                fw2_t: '2. Value Monetization', fw2_d: 'Creative retail, student startups, and coffee services generate steady revenue.',
+                fw3_t: '3. Community Feedback', fw3_d: 'Profits reinvested into community public amenities and neighborhood events.',
+
+                // Section 6
+                sec6_tag: '06 Spatial & Business Framework',
+                spat_title: 'Business Activation Framework',
+                spat_sub: 'A layered activation framework was developed to connect cultural resources, commercial functions, and community activities.',
+                btn_inspect_b2: 'Inspect Board 02 Axonometric Map',
+                b2_zoom_text: '<i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Expand Full Board 06 (Business Operation Strategy)',
+                spat_card1_t: '<i class="fa-solid fa-layer-group mr-1"></i> Functional Zoning', spat_card1_d: 'Different programs were distributed according to visitor behavior patterns and local spatial characteristics. Shatan Houjie (沙滩后街) forms the primary commercial spine.',
+                spat_card2_t: '<i class="fa-solid fa-route mr-1"></i> Operation Circulation Routes', spat_card2_d: 'Dual-layer circulation routes separate heavy tourist flows from quiet residential alleys, optimizing tourist exploration efficiency while maintaining resident privacy.',
+                spat_card3_t: '<i class="fa-solid fa-graduation-cap mr-1"></i> Student Startup Incubation', spat_card3_d: 'Special focus on student entrepreneurship hubs (学生业态选址及运营分析), translating neighboring university talents into local commercial innovation.',
+
+                // Section 7
+                sec7_tag: '07 Outcome',
+                outcome_title: 'Project Impact',
+                outcome_sub: 'The proposal was recognized as a highly adoptable solution during the workshop review process and international competition panel.',
+                out1_t: 'Enhanced Cultural Participation', out1_d: 'Interactive workshops increase visitor stay duration and cultural immersion depth.',
+                out2_t: 'Stronger Community Engagement', out2_d: 'Shared neighborhood living room provides essential public services for residents.',
+                out3_t: 'Improved Commercial Sustainability', out3_d: 'Diversified revenue streams from student creative retail and cultural catering.',
+                out4_t: 'Scalable Activation Model', out4_d: 'Replicable framework for historic neighborhood updates across Chinese cities.',
+                award_title: '2025 Yuanye Awards International Competition',
+                award_sub: '2025 园冶杯大学生国际竞赛 - 景山历史文化街区城市功能更新改造提升',
+                award_reg: 'Registration ID: URPKB202500021835',
+
+                // Footer & Modals
+                foot_title: 'Jingshan Historic District Renewal',
+                foot_sub: 'Urban Cultural Strategy PRD',
+                foot_copy: '© 2025-2026 Portfolio Presentation. Prepared for Product Management & Strategy Review.',
+                modal_b1: '<i class="fa-solid fa-image text-brand-gold"></i> Board 01: Strategy Framework',
+                modal_b2: '<i class="fa-solid fa-image text-brand-gold"></i> Board 02: Existing Issue Analysis',
+                modal_b3: '<i class="fa-solid fa-image text-brand-gold"></i> Board 03: Cultural Resource Mapping',
+                modal_b4: '<i class="fa-solid fa-image text-brand-gold"></i> Board 04: Route Operation Strategy',
+                modal_b6: '<i class="fa-solid fa-image text-brand-gold"></i> Board 06: Business Operation Strategy'
+            },
+            zh: {
+                header_title: '景山街区更新策略 <span class="bg-brand-gold/20 text-brand-gold text-[10px] px-2 py-0.5 rounded border border-brand-gold/30">PRD 作品集</span>',
+                header_subtitle: '城市文化旅游与商业激活策略',
+                header_name: '景山街区更新策略',
+                nav_1: '01 概述', nav_2: '02 核心挑战', nav_3: '03 用户调研', nav_4: '04 核心洞察',
+                nav_5: '05 运营策略', nav_6: '06 空间激活',
+                
+                // Section 1
+                sec1_tag: '01 项目概述',
+                btn_board_s1: '图纸01 策略框架',
+                overview_title: '历史文化街区商业运营策划',
+                overview_sub: '运用文化策展与商业激活策略，复兴历史城市街区与社区活力。',
+                overview_p1: '本项目聚焦于北京景山历史文化街区，通过文化文旅规划与以社区为中心的商业策略实现老旧街区焕新。',
+                overview_p2: '通过实地调研、居民访谈与游客行为分析，探索历史文化遗产保护与商业可持续运营在城市更新中的平衡点。',
+                badge1_lbl: '项目类型', badge1_val: '城市文化策略',
+                badge2_lbl: '核心聚焦', badge2_val: '商业激活与策展',
+                badge3_lbl: '目标群体', badge3_val: '外来游客与原住居民',
+                card_pos_title: '<i class="fa-solid fa-bullseye text-brand-red mr-1"></i> 战略定位框架',
+                pos_1_title: '问题发现 (Discovery)', pos_1_desc: '识别出静态观光旅游与本土社区日常生活需求之间的深层错位。',
+                pos_2_title: '用户调研 (Research)', pos_2_desc: '深入评估了200+问卷、居民深度访谈及高校学生创业需求。',
+                pos_3_title: '运营策略 (Operations)', pos_3_desc: '构建了具有可持续商业闭环的“城市书房”生态系统。',
+                pos_4_title: '方案落地 (Delivery)', pos_4_desc: '沿沙滩后街打造多层级空间框架与明确的商业激活路径。',
+                pos_loc: '项目位置：北京中轴线核心区', pos_area: '规划面积：约22.3公顷',
+
+                // Section 2
+                sec2_tag: '02 核心挑战',
+                challenge_title: '文旅商业与日常生活的结构性冲突',
+                challenge_sub: '北京老城区历史保护常常面临旅游商业化转化与原住居民日常生活品质之间的深刻矛盾。',
+                btn_board_s2: '图纸02 现有问题分析',
+                c1_badge: '<i class="fa-solid fa-passport mr-1"></i> 外来游客视角',
+                challenge_v_title: '游客缺乏深度文化参与体验',
+                challenge_v_desc: '游览景山历史街区的游客面临同质化与浅层化的观光路线，大多数互动仅停留在被动打卡拍照，缺乏与北京红色文化及历史遗产的深度连接。',
+                c1_foot_lbl: '当前体验深度:', c1_foot_val: '<i class="fa-solid fa-arrow-down mr-1"></i> 参与度低（被动体验）',
+                c2_badge: '<i class="fa-solid fa-house-user mr-1"></i> 本土居民视角',
+                challenge_r_title: '本地居民与现有商业业态严重脱节',
+                challenge_r_desc: '现有商业极度依赖高翻台率的游客消费，挤压了老城区居民与老年群体所需的便民服务、公共社交空间与休憩场所。',
+                c2_foot_lbl: '社区包容度指数:', c2_foot_val: '<i class="fa-solid fa-triangle-exclamation mr-1"></i> 严重脱节',
+                c_callout_lbl: '<i class="fa-solid fa-lightbulb mr-1"></i> 核心战略难题',
+                c_callout_body: '多数街区更新过度关注物理空间改造，而非创造可持续的文化与经济价值。本项目的目标是找到能同时惠及原住居民与外来游客的双赢策略。',
+
+                // Section 3
+                sec3_tag: '03 用户调研',
+                res_title: '用户调研与现场勘测',
+                res_sub: '结合定量问卷、现场空间测绘与定性利益相关者访谈的实证调研方法。',
+                btn_inspect_b1: '图纸03 文化资源mapping',
+                stat1_lbl: '问卷回收', stat1_sub: '覆盖游客与居民',
+                stat2_lbl: '深度访谈', stat2_sub: '社区居民与商户',
+                stat3_lbl: '游线全景绘制', stat3_sub: '动线与行为分析',
+                stat4_lbl: '现状商业调研', stat4_sub: '沙滩后街业态摸排',
+                stat5_lbl: '历史资源分区', stat5_sub: '红色文化节点分布',
+                tab_1_title: '问卷与人口统计',
+                tab_2_title: '在地空间特性',
+                tab_3_title: '用户需求矩阵',
+                t1_head: '调研方法论与样本分析',
+                t1_body: '调研通过200余份问卷、居民访谈、游客行为动线分析、现状商业摸排及历史资源梳理展开。研究表明：游客渴望深度的真实文化体验，而居民则期待面向社区的公共服务与经济发展机会。',
+                demo_lbl: '样本构成:', demo_val: '高校学生 (42%)、游客 (38%)、老城区居民 (20%)',
+                peak_lbl: '人流高峰时段:', peak_val: '10:00 - 12:00 & 15:00 - 18:00（周末）',
+                chart_title: '用户需求对比分析 (%)',
+                b1_zoom_text: '<i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 点击放大查看完整图纸',
+                b1_sec_head: '核心模块解析',
+                b1_item1_t: '上位规划分析 (Master Planning)', b1_item1_d: '与北京中轴线、红色文化遗产廊道及周边地标网络的空间关联。',
+                b1_item2_t: '在地文化分析 (Local Culture Mapping)', b1_item2_d: '北京大学红楼遗产、中法大学历史沿革与传统胡同肌理。',
+                b1_item3_t: '现状分析及改善策略 (Current Status & Strategy)', b1_item3_d: '交通瓶颈化解、公共空间微更新与社区服务功能整合。',
+                matrix_t_title: '<i class="fa-solid fa-person-walking-luggage mr-1"></i> 游客期望需求',
+                matrix_t_1: '参与式、互动式的红色文化体验',
+                matrix_t_2: '具有特色与故事感的新文创与文特零售',
+                matrix_t_3: '融合老北京风情与咖啡阅读的休憩节点',
+                matrix_t_4: '清晰直观的胡同步行动线导览与指示',
+                matrix_r_title: '<i class="fa-solid fa-house-chimney-window mr-1"></i> 原住居民期望需求',
+                matrix_r_1: '可达性高的社区客厅与公共书房空间',
+                matrix_r_2: '依托周边高校资源的大学生创业与就业机会',
+                matrix_r_3: '改善公共环境安全、减少游客噪音干扰',
+                matrix_r_4: '保留并升级日常便民生活服务业态',
+
+                // Section 4
+                sec4_tag: '04 核心洞察',
+                insight_title: '核心研究洞察',
+                insight_sub: '将定量数据与用户访谈归纳转化为三大核心可落地洞察。',
+                btn_board_s4: '图纸04 路线运营策略',
+                ins1_title: '游客需要参与式体验', ins1_body: '游客更倾向于参与式文化活动而非被动观光。他们对沉浸式工坊、红色历史讲解与互动展陈空间表现出强烈兴趣。',
+                ins2_title: '居民需要社区公共空间', ins2_body: '居民缺乏可达的公共空间来支持学习、社交与文化活动。青年与老年群体急需共享社区客厅。',
+                ins3_title: '本地商业需要文化身份', ins3_body: '商业活动缺乏能持续吸引长线客流的独特文化叙事，导致同质化纪念品店泛滥且利润率低、不可持续。',
+                ins_lbl: '策略导向:', ins1_val: '互动式策展与活动', ins2_val: '社区公共客厅构建', ins3_val: '文化新零售与创业孵化',
+
+                // Section 5
+                sec5_tag: '05 核心运营策略',
+                strat_concept_badge: '核心产品概念',
+                strategy_title: '从历史街区到城市文化客厅',
+                strat_sub_1: '城市书房', strat_sub_2: '城市书房 Ecosystem 运营生态',
+                strat_body: '基于调研结果，项目提出了“城市书房”生态系统概念。该策略整合了：文化展陈、社区学习、学生创业、新文创零售以及公共聚会空间。这种方法将文化遗产转化为可持续的运营系统，而非静态展示。',
+                pil1_t: '文化展陈', pil1_d: '互动式红色历史与文献档案展陈。',
+                pil2_t: '社区学习', pil2_d: '社区阅读角与公共学术沙龙。',
+                pil3_t: '大学生创业', pil3_d: '面向周边高校文创项目的创业孵化基地。',
+                pil4_t: '新文创零售', pil4_d: '跨界联名文创周边与文化咖啡馆。',
+                pil5_t: '公共聚会空间', pil5_d: '院落广场与开放式口袋公园。',
+                flywheel_head: '<i class="fa-solid fa-rotate text-brand-gold mr-1"></i> 可持续运营飞轮矩阵',
+                fw1_t: '1. 流量吸引 (Traffic)', fw1_d: '文化展陈与社交媒体打卡带来持续稳健的游客流量。',
+                fw2_t: '2. 商业变现 (Monetization)', fw2_d: '文创零售、学生创业项目与咖啡文娱带来多元化营收。',
+                fw3_t: '3. 社区反哺 (Community Loop)', fw3_d: '运营收益反哺社区公共设施建设与邻里文化活动。',
+
+                // Section 6
+                sec6_tag: '06 空间与商业激活框架',
+                spat_title: '商业激活与空间运营框架',
+                spat_sub: '构建了多层级的激活框架，连接文化资源、商业功能与社区活动。',
+                b2_zoom_text: '<i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 展开查看图纸06 商业运营策略',
+                spat_card1_t: '<i class="fa-solid fa-layer-group mr-1"></i> 功能分区策划', spat_card1_d: '根据游客行为模式和老城区空间特点布局不同功能。沙滩后街构成核心商业激活轴线。',
+                spat_card2_t: '<i class="fa-solid fa-route mr-1"></i> 运营动线设计', spat_card2_d: '双层动线设计将高密度游客流与安静的居民巷道有效分流，既保障游览效率又维护居民私密性。',
+                spat_card3_t: '<i class="fa-solid fa-graduation-cap mr-1"></i> 高校创业孵化落位', spat_card3_d: '重点针对学生业态选址及运营分析，将周边高校人才智力资源转化为在地商业创新力。',
+
+                // Footer & Modals
+                foot_title: '景山历史文化街区更新策略',
+                foot_sub: '城市文化策略 PRD 作品集',
+                foot_copy: '© 2025-2026 作品集展示。专为产品经理与战略岗位评估准备。',
+                modal_b1: '<i class="fa-solid fa-image text-brand-gold"></i> 图纸01：策略框架',
+                modal_b2: '<i class="fa-solid fa-image text-brand-gold"></i> 图纸02：现有问题分析',
+                modal_b3: '<i class="fa-solid fa-image text-brand-gold"></i> 图纸03：文化资源mapping',
+                modal_b4: '<i class="fa-solid fa-image text-brand-gold"></i> 图纸04：路线运营策略',
+                modal_b6: '<i class="fa-solid fa-image text-brand-gold"></i> 图纸06：商业运营策略'
+            }
+        };
+
+        // Toggle Language Function (Dynamic Translation for all DOM Elements)
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            
+            // Update Toggle Button UI
+            const langEN = document.getElementById('langEN');
+            const langZH = document.getElementById('langZH');
+            if (currentLang === 'en') {
+                langEN.className = "text-slate-100 font-bold";
+                langZH.className = "text-slate-400 font-normal";
+            } else {
+                langEN.className = "text-slate-400 font-normal";
+                langZH.className = "text-slate-100 font-bold";
+            }
+
+            // Apply translations to all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18nData[currentLang] && i18nData[currentLang][key]) {
+                    el.innerHTML = i18nData[currentLang][key];
+                }
+            });
+
+            // Update Chart labels if initialized
+            if (researchChartInstance) {
+                const isZh = currentLang === 'zh';
+                researchChartInstance.data.labels = isZh ? 
+                    ['参与式文化体验', '公共阅读空间', '学生创业孵化', '本地便民服务', '胡同休憩节点'] : 
+                    ['Participatory Culture', 'Public Reading Space', 'Student Incubation', 'Local Convenience', 'Hutong Rest Stop'];
+                
+                researchChartInstance.data.datasets[0].label = isZh ? '游客需求 (%)' : 'Tourists (%)';
+                researchChartInstance.data.datasets[1].label = isZh ? '居民需求 (%)' : 'Residents (%)';
+                researchChartInstance.update();
+            }
+
+            // Persist to portfolio-wide localStorage
+            try { localStorage.setItem('portfolio_lang', currentLang); } catch(e) {}
+        }
+
+        // Apply saved language from portfolio-wide localStorage on page load
+        function applySavedLanguage() {
+            try {
+                const saved = localStorage.getItem('portfolio_lang');
+                if (saved && saved !== currentLang) {
+                    currentLang = saved;
+                    const langEN = document.getElementById('langEN');
+                    const langZH = document.getElementById('langZH');
+                    if (currentLang === 'en') {
+                        if (langEN) langEN.className = "text-slate-100 font-bold";
+                        if (langZH) langZH.className = "text-slate-400 font-normal";
+                    } else {
+                        if (langEN) langEN.className = "text-slate-400 font-normal";
+                        if (langZH) langZH.className = "text-slate-100 font-bold";
+                    }
+                    document.querySelectorAll('[data-i18n]').forEach(el => {
+                        const key = el.getAttribute('data-i18n');
+                        if (i18nData[currentLang] && i18nData[currentLang][key]) {
+                            el.innerHTML = i18nData[currentLang][key];
+                        }
+                    });
+                    if (researchChartInstance) {
+                        const isZh = currentLang === 'zh';
+                        researchChartInstance.data.labels = isZh ?
+                            ['参与式文化体验', '公共阅读空间', '学生创业孵化', '本地便民服务', '胡同休憩节点'] :
+                            ['Participatory Culture', 'Public Reading Space', 'Student Incubation', 'Local Convenience', 'Hutong Rest Stop'];
+                        researchChartInstance.data.datasets[0].label = isZh ? '游客需求 (%)' : 'Tourists (%)';
+                        researchChartInstance.data.datasets[1].label = isZh ? '居民需求 (%)' : 'Residents (%)';
+                        researchChartInstance.update();
+                    }
+                }
+            } catch(e) {}
+        }
+
+        // Toggle Light / Dark Theme Function
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            const themeBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+
+            if (currentTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeIcon.className = "fa-solid fa-sun text-amber-300 text-xs";
+                themeBtn.className = "w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 border border-slate-300 flex items-center justify-center text-slate-800 transition shadow-sm";
+            } else {
+                document.body.classList.remove('light-mode');
+                themeIcon.className = "fa-solid fa-moon text-xs";
+                themeBtn.className = "w-8 h-8 rounded-full bg-slate-500/60 hover:bg-slate-500/80 border border-slate-400/50 flex items-center justify-center text-white transition shadow-sm";
+            }
+
+            // Persist to portfolio-wide localStorage
+            try { localStorage.setItem('theme', currentTheme); } catch(e) {}
+
+            // Re-render Chart with appropriate theme colors
+            if (researchChartInstance) {
+                const isLight = currentTheme === 'light';
+                researchChartInstance.options.scales.r.angleLines.color = isLight ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.1)';
+                researchChartInstance.options.scales.r.grid.color = isLight ? 'rgba(0, 0, 0, 0.15)' : 'rgba(255, 255, 255, 0.1)';
+                researchChartInstance.options.scales.r.pointLabels.color = isLight ? '#334155' : '#94a3b8';
+                researchChartInstance.options.plugins.legend.labels.color = isLight ? '#0f172a' : '#e2e8f0';
+                researchChartInstance.update();
+            }
+        }
+
+        // Apply saved theme from portfolio-wide localStorage on page load
+        function applySavedTheme() {
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved === 'light') {
+                    currentTheme = 'light';
+                    document.body.classList.add('light-mode');
+                    const themeIcon = document.getElementById('themeIcon');
+                    const themeBtn = document.getElementById('themeToggleBtn');
+                    if (themeIcon) themeIcon.className = "fa-solid fa-sun text-amber-300 text-xs";
+                    if (themeBtn) themeBtn.className = "w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 border border-slate-300 flex items-center justify-center text-slate-800 transition shadow-sm";
+                } else if (saved === 'dark') {
+                    currentTheme = 'dark';
+                    document.body.classList.remove('light-mode');
+                    const themeIcon = document.getElementById('themeIcon');
+                    const themeBtn = document.getElementById('themeToggleBtn');
+                    if (themeIcon) themeIcon.className = "fa-solid fa-moon text-xs";
+                    if (themeBtn) themeBtn.className = "w-8 h-8 rounded-full bg-slate-500/60 hover:bg-slate-500/80 border border-slate-400/50 flex items-center justify-center text-white transition shadow-sm";
+                }
+            } catch(e) {}
+        }
+
+        // Tab Switcher Functionality
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.res-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.res-tab-btn').forEach(btn => {
+                btn.classList.remove('text-brand-gold', 'border-brand-gold');
+                btn.classList.add('text-slate-400', 'border-transparent');
+            });
+
+            btnElement.classList.remove('text-slate-400', 'border-transparent');
+            btnElement.classList.add('text-brand-gold', 'border-brand-gold');
+        }
+
+        // Modal Lightbox Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Section 06 Board 06 inline expand / collapse
+        function toggleBoard6() {
+            const box = document.getElementById('board6Collapse');
+            const img = box.querySelector('img');
+            const fade = document.getElementById('board6Fade');
+            const arrow = document.getElementById('board6Arrow');
+            const hover = document.getElementById('board6Hover');
+            const expanded = box.classList.toggle('board6-expanded');
+
+            if (expanded) {
+                // Switch image to natural full height, measure, then animate
+                img.classList.remove('h-full', 'object-cover');
+                img.classList.add('h-auto');
+                const fullH = box.scrollHeight;
+                box.style.height = box.offsetHeight + 'px';
+                void box.offsetWidth;
+                box.style.height = fullH + 'px';
+                fade.classList.add('opacity-0');
+                hover.style.display = 'none';
+                arrow.classList.remove('fa-angles-down');
+                arrow.classList.add('fa-angles-up');
+                box.addEventListener('transitionend', function handler() {
+                    if (box.classList.contains('board6-expanded')) box.style.height = 'auto';
+                    box.removeEventListener('transitionend', handler);
+                });
+            } else {
+                const fullH = box.scrollHeight;
+                box.style.height = fullH + 'px';
+                void box.offsetWidth;
+                img.classList.add('h-full', 'object-cover');
+                img.classList.remove('h-auto');
+                box.style.height = '';
+                fade.classList.remove('opacity-0');
+                hover.style.display = '';
+                arrow.classList.remove('fa-angles-up');
+                arrow.classList.add('fa-angles-down');
+            }
+        }
+
+        // Initialize Chart.js for Research Data Visualization
+        window.addEventListener('DOMContentLoaded', () => {
+            // Sync language from portfolio-wide localStorage
+            applySavedLanguage();
+            // Sync theme from portfolio-wide localStorage
+            applySavedTheme();
+            const ctx = document.getElementById('researchChart').getContext('2d');
+            researchChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Participatory Culture',
+                        'Public Reading Space',
+                        'Student Incubation',
+                        'Local Convenience',
+                        'Hutong Rest Stop'
+                    ],
+                    datasets: [
+                        {
+                            label: 'Tourists (%)',
+                            data: [88, 45, 30, 25, 92],
+                            borderColor: '#C23A2B',
+                            backgroundColor: 'rgba(194, 58, 43, 0.2)',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Residents (%)',
+                            data: [35, 90, 75, 95, 60],
+                            borderColor: '#D4A359',
+                            backgroundColor: 'rgba(212, 163, 89, 0.2)',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: {
+                                color: '#94a3b8',
+                                font: { size: 9 }
+                            },
+                            ticks: {
+                                display: false,
+                                max: 100
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e2e8f0',
+                                font: { size: 10 }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+<script src="../reader.js"></script></body>
+</html>

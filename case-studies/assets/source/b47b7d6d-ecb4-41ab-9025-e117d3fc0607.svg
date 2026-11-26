@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="467" height="600" viewBox="0 0 467 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Subtract" filter="url(#filter0_g_0_135)">
+<path d="M463 103H419.282C412.768 98.5909 404.827 96 396.255 96C374.138 96.0001 356.208 113.237 356.208 134.5C356.208 155.763 374.138 173 396.255 173C407.166 173 417.056 168.803 424.278 162H463V596H4V4H463V103Z" fill="#FFAD15" fill-opacity="0.06"/>
+</g>
+<defs>
+<filter id="filter0_g_0_135" x="0" y="0" width="467" height="600" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="2605" />
+<feDisplacementMap in="shape" scale="8" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_135">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="KINX 可穿戴义肢设计：从用户研究到传感器、辅助机构、Arduino 原型与实物模型。"><title>KINX · 可穿戴义肢 — Celia Chen</title><link rel="stylesheet" href="../css/kinx.css"><script src="../js/kinx.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳到正文</a><header class="case-header"><a class="back-link" href="/projects/kinx">← <span>Back</span></a><a class="case-wordmark" href="#top">KINX</a><span class="case-category">智能硬件</span><div class="reading-progress" aria-hidden="true"></div></header>
+<main id="main"><section class="case-hero" id="top"><div class="hero-copy"><p class="eyebrow">WEARABLE HARDWARE · INTERACTION DESIGN</p><h1>KINX<span>让每一次出发，<br>多一点信心。</span></h1><p class="hero-intro">探索下肢义肢的失衡感知与关节辅助，<br>从行走能力，走向独立出行的信心。</p><div class="hero-tags"><span>用户研究</span><span>传感交互</span><span>硬件原型</span></div><a class="start-link" href="#background">探索设计过程 <span>↓</span></a></div><div class="hero-art"><img src="../assets/kinx/physical-prototyping.png" alt="KINX 实物原型：制作过程、膝关节锁定、屈伸与角度感知" fetchpriority="high"><span class="hero-caption">SENSE / ANALYSE / ACT</span></div></section>
+<nav class="chapter-nav" aria-label="项目章节"><a href="#background"><span>01</span> 背景</a><a href="#research"><span>02</span> 调研</a><a href="#technology"><span>03</span> 技术</a><a href="#system"><span>04</span> 系统</a><a href="#testing"><span>05</span> 测试</a><a href="#form"><span>06</span> 实物</a><a href="#outcomes"><span>07</span> 成果</a></nav><div class="case-content"><section class="chapter" id="background" aria-labelledby="heading-background"><header class="chapter-heading"><span class="chapter-number">01 / Background</span><h2 id="heading-background">从能走路，到敢出门</h2><p>出行障碍不仅来自身体失衡，也来自对跌倒后处境的担忧。设计从这段被打断的出行体验开始。</p></header><div class="figure-grid"><figure class="source-figure" data-width="482" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:482px;height:594px"><p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:26px;font-size:21px;color:black;top:26px;white-space:nowrap" data-node-id="2279:1383">
+        BACKGROUND
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:33px;line-height:normal;left:26px;font-size:12px;color:black;top:57px;width:432px" data-node-id="2620:1608">
+        With millions of amputees relying on prosthetic devices worldwide, but the gap between being able to walk and being able to move safely remains unresolved.
+      </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:26px;font-size:16px;color:black;top:98px;white-space:nowrap" data-node-id="2279:1480">
+          Population
+        </p>
+<div style=";;position:absolute;height:222px;left:184px;top:103px;width:297px" data-node-id="2692:1371" data-name="image 126"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p1-Image126.png" ></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:119px;color:#7c7c7c;font-size:10px;top:169px;width:149px" data-node-id="2620:1611">
+          people globally require prosthetic and orthotic services.
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:87px;color:#7c7c7c;font-size:10px;top:229px;width:145px" data-node-id="2620:1613">
+          of surveyed community-living lower-limb amputees had fallen within the previous year.
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:87px;color:#7c7c7c;font-size:10px;top:282px;width:210px" data-node-id="2620:1615">
+          reported fear of falling.
+        </p>
+<div style=";;position:absolute;left:26px;width:74px;height:74px;top:132px" data-node-id="2620:1605"><div style="position:absolute;inset:0 -8.11% -10.81% -2.7%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p1-Ellipse24.svg" ></div></div>
+<div style=";;position:absolute;display:flex;height:20.633px;align-items:center;justify-content:center;left:74px;top:153px;width:51.633px" data-node-id="2620:1609"><div style="flex:none;rotate:-97.74deg"><div style="height:50.205px;position:relative;width:13.997px"><div style="position:absolute;bottom:25%;left:6.7%;right:6.7%;top:0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p1-Polygon8.svg" ></div></div></div></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:41px;color:#3f5cdd;font-size:18px;top:158px;letter-spacing:2.34px;white-space:nowrap" data-node-id="2620:1607">
+          35M
+        </p>
+<div style=";;position:absolute;background:white;height:14px;left:35px;box-shadow:2px 2px 4px 0px rgba(0,0,0,0.25);top:236px;width:44px" data-node-id="2620:1618"></div>
+<div style=";;position:absolute;background:white;height:14px;left:35px;box-shadow:2px 2px 4px 0px rgba(0,0,0,0.25);top:281px;width:44px" data-node-id="2620:1619"></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:26px;color:#0d34e9;font-size:16px;top:236px;white-space:nowrap" data-node-id="2620:1612">
+          52.4%
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:26px;color:#0d34e9;font-size:16px;top:282px;white-space:nowrap" data-node-id="2620:1616">
+          49.2%
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:118px;color:#3f5cdd;font-size:16px;top:147px;white-space:nowrap" data-node-id="2620:1610">
+          8200,000,000
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;height:23.112px;line-height:normal;left:26px;font-size:16px;color:black;top:329px;width:176px" data-node-id="2284:1370">
+          Outdoor Challenge
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:28px;line-height:0;left:26px;font-size:0px;color:black;top:357px;width:444px" data-node-id="2305:44"><span style="line-height:normal;font-size:12px">After amputees of the lower limbs regain the ability to walk, it does </span><span style="font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;font-size:12px">
+            not mean
+          </span><span style="line-height:normal;font-size:12px"> that they have </span><span style="font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;font-size:12px">
+            fully regained the ability to move normally
+          </span><span style="line-height:normal;font-size:12px">.</span></p>
+<div style=";;position:absolute;background:#e3e3e3;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:30px;top:422px;width:191px" data-node-id="2620:1627"></div>
+<div style=";;position:absolute;background:#e3e3e3;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:279px;top:422px;width:191px" data-node-id="2620:1628"></div>
+<div style=";;position:absolute;background:#e3e3e3;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:279px;top:509px;width:191px" data-node-id="2620:1630"></div>
+<div style=";;position:absolute;background:#e3e3e3;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:30px;top:509px;width:191px" data-node-id="2620:1632"></div>
+<div style=";;position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:26px;top:417px;width:191px" data-node-id="2620:1625"></div>
+<div style=";;position:absolute;background:#123498;height:15px;left:275px;top:489px;width:79px" data-node-id="2620:1636"></div>
+<div style=";;position:absolute;background:#123498;height:15px;left:26px;top:489px;width:74px" data-node-id="2620:1638"></div>
+<div style=";;position:absolute;background:#123498;height:15px;left:26px;top:402px;width:121px" data-node-id="2620:1639"></div>
+<div style=";;position:absolute;background:#123498;height:15px;left:275px;top:402px;width:152px" data-node-id="2620:1640"></div>
+<div style=";;position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:275px;top:417px;width:191px" data-node-id="2620:1629"></div>
+<div style=";;position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:275px;top:504px;width:191px" data-node-id="2620:1631"></div>
+<div style=";;position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:59px;left:26px;top:504px;width:191px" data-node-id="2620:1633"></div>
+<p style=";;overflow-wrap:break-word;position:absolute;text-transform:capitalize;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:30px;font-size:10px;color:white;top:404px;white-space:nowrap" data-node-id="2305:47">
+          balance control reduced
+        </p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:45px;line-height:0;left:83.5px;font-size:9px;color:black;text-align:center;top:427px;width:99px" data-node-id="2698:1399"><span style="line-height:normal">H</span><span style="line-height:normal">ard to maintain balance</span><span style="line-height:normal"> when terrain or body posture changes unexpectedly</span></p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:45px;line-height:0;left:80px;font-size:9px;color:black;text-align:center;top:515px;width:92px" data-node-id="2698:1402"><span style="line-height:normal">F</span><span style="line-height:normal">ear of unfamiliar terrain</span><span style="line-height:normal"> and independent outdoor activity</span></p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:45px;line-height:0;left:328.5px;font-size:9px;color:black;text-align:center;top:433px;width:91px" data-node-id="2698:1401"><span style="line-height:normal">D</span><span style="line-height:normal">ifficult to reposition</span><span style="line-height:normal"> the body and stand up independently</span></p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:45px;line-height:0;left:332.5px;font-size:9px;color:black;text-align:center;top:515px;width:89px" data-node-id="2698:1403"><span style="line-height:normal">Increase the likelihood that a small loss of stability </span><span style="line-height:normal">develops into a fall</span></p>
+<div style=";;position:absolute;height:75px;left:128px;top:407px;width:97px" data-node-id="2698:1390" data-name="image 131"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:163.56%;left:0;max-width:none;top:-0.44%;width:379.38%" src="../assets/kinx/p1-Image131.png" ></div></div>
+<div style=";;position:absolute;height:77px;left:363px;top:410px;width:107px" data-node-id="2698:1395" data-name="image 132"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:163.56%;left:-86.54%;max-width:none;top:-0.44%;width:353.85%" src="../assets/kinx/p1-Image131.png" ></div></div>
+<div style=";;position:absolute;height:78px;left:122px;top:490px;width:96px" data-node-id="2698:1397" data-name="image 133"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:174.04%;left:-222.99%;max-width:none;top:-0.47%;width:422.99%" src="../assets/kinx/p1-Image131.png" ></div></div>
+<div style=";;position:absolute;height:74px;left:385px;top:499px;width:83px" data-node-id="2698:1398" data-name="image 134"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:163.56%;left:-339.29%;max-width:none;top:-0.44%;width:438.1%" src="../assets/kinx/p1-Image131.png" ></div></div>
+<p style=";;overflow-wrap:break-word;position:absolute;text-transform:capitalize;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:279px;font-size:10px;color:white;top:491px;white-space:nowrap" data-node-id="2305:48">
+          higher fall risk
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;text-transform:capitalize;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:279px;font-size:10px;color:white;top:404px;white-space:nowrap" data-node-id="2305:51">
+          difficulty recovering after a fall
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;text-transform:capitalize;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:30px;font-size:10px;color:white;top:492px;white-space:nowrap" data-node-id="2305:50">
+          fear of falling
+        </p></div></div><figcaption><span>Population & outdoor challenge</span><button class="expand-figure" aria-label="放大：Population & outdoor challenge" type="button">放大图文 ↗</button></figcaption></figure>
+<figure class="source-figure" data-width="478" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:478px;height:594px"><div style="position:absolute;background:#123498;border-width:1px;border-color:#123498;border-style:solid;height:115px;left:7px;top:453px;width:445px" data-node-id="2639:1839"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:14px;font-size:16px;color:white;top:461px;white-space:nowrap" data-node-id="2285:1520">
+        Define the problem
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:24px;font-size:10px;color:white;top:544px;width:413px" data-node-id="2285:1521"><span style="line-height:normal">This highlights a key design priority: </span><span style="line-height:normal;color:#ffe500">Have a pleasant travel experience and eliminate the shadows of travel.</span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:24px;color:#cfd6ea;font-size:12px;top:525px;white-space:nowrap" data-node-id="2639:1841">
+        Project Focus:
+      </p>
+<div style="position:absolute;background:white;height:20px;left:14px;top:522px;width:4px" data-node-id="2639:1842"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:14px;color:#a1a1a1;font-size:10px;top:485px;width:445px" data-node-id="2285:1522">
+        What is the critical mobility barrier that prevents prosthetic users from moving independently and confidently?
+      </p>
+<div style="position:absolute;background:#0d34e9;height:20px;left:7px;top:57px;width:4px" data-node-id="2626:1668"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-style:italic;line-height:normal;left:16.980000000000018px;color:#1a21a0;font-size:14px;top:59px;width:97.78px" data-node-id="2704:1411">
+        After Falling
+      </p>
+<div style="position:absolute;height:61px;left:145px;top:77px;width:307px" data-node-id="2855:181" data-name="image 184"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:290.75%;left:-1.22%;max-width:none;top:-145.03%;width:101.79%" src="../assets/kinx/p1-Image184.png" ></div></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-style:italic;line-height:normal;left:16.980000000000018px;color:#1a21a0;font-size:14px;top:185px;width:97.78px" data-node-id="2295:20">
+          Mental Block
+        </p>
+<div style=";;position:absolute;height:122px;left:7px;top:232px;width:98px" data-node-id="2720:44" data-name="image 135"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p1-Image135.png" ></div>
+<div style=";;position:absolute;height:122px;left:130px;top:231px;width:98px" data-node-id="2720:51" data-name="image 136"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p1-Image136.png" ></div>
+<div style=";;position:absolute;height:127px;left:350px;top:229px;width:102px" data-node-id="2720:52" data-name="image 137"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p1-Image137.png" ></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:7px;color:#7c7c7c;font-size:10px;top:360px;width:108px" data-node-id="2626:1657">
+          He wants to go outside just like anyone else.
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:130px;color:#7c7c7c;font-size:10px;top:360px;width:94px" data-node-id="2626:1658">
+          The fear of losing balance makes him hesitate
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:240px;color:#7c7c7c;font-size:10px;top:360px;width:102px" data-node-id="2798:60">
+          He was worried about what would happen after falling down.
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:356px;color:#7c7c7c;font-size:10px;top:360px;width:100px" data-node-id="2626:1659">
+          He eventually chooses to stay home.
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:27.950000000000045px;font-size:10px;color:black;top:216px;white-space:nowrap" data-node-id="2620:1648">
+          Want to go out
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:147.96000000000004px;font-size:10px;color:black;top:216px;width:63.857px" data-node-id="2626:1654">
+          Fear of falling
+        </p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:291px;font-size:10px;color:black;text-align:center;top:216px;width:92px" data-node-id="2798:57">
+          Fear of the situation after falling
+        </p>
+<div style=";;position:absolute;height:120px;left:245px;top:240px;width:84px" data-node-id="2798:55" data-name="image 164"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:131.48%;left:-20.21%;max-width:none;top:-13.5%;width:150%" src="../assets/kinx/p1-Image164.png" ></div></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:373px;font-size:10px;color:black;top:216px;width:79px" data-node-id="2626:1660">
+          Choose to stay in
+        </p>
+<div style=";;position:absolute;background:#e3e3e3;border-width:1px;border-color:#140bf0;border-style:solid;height:37px;left:13px;top:405px;width:439px" data-node-id="2626:1664"></div>
+<div style=";;position:absolute;background:#123498;border-width:1px;border-color:#123498;border-style:solid;height:37px;left:7px;top:401px;width:438px" data-node-id="2626:1665"></div>
+<div style=";;position:absolute;background:#0d34e9;height:20px;left:7px;top:182px;width:3.991px" data-node-id="2620:1647"></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:24px;line-height:0;left:28px;font-size:10px;color:white;top:408px;width:403px" data-node-id="2626:1666"><span style="line-height:normal;color:#ffe500">Fear of falling and fear of being unable to recover</span><span style="line-height:normal"> after a fall gradually turn mobility concerns into a psychological barrier, reducing users’ willingness to go out independently.</span></p>
+<div style=";;position:absolute;height:12px;left:9.990000000000009px;top:216px;width:11.973px" data-node-id="2620:1649"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p1-Ellipse25.svg" ></div>
+<div style=";;position:absolute;height:12px;left:130px;top:216px;width:11.973px" data-node-id="2626:1655"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p1-Ellipse25.svg" ></div>
+<div style=";;position:absolute;height:12px;left:227px;top:216px;width:11.973px" data-node-id="2798:58"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p1-Ellipse25.svg" ></div>
+<div style=";;position:absolute;height:12px;left:356px;top:216px;width:11.973px" data-node-id="2626:1661"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p1-Ellipse25.svg" ></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;line-height:normal;left:13.980000000000018px;font-style:normal;font-size:12px;color:white;top:215px;width:3.991px" data-node-id="2620:1650">
+          1
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;line-height:normal;left:132.99px;font-style:normal;font-size:12px;color:white;top:215px;width:6.984px" data-node-id="2626:1656">
+          2
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;line-height:normal;left:229.99px;font-style:normal;font-size:12px;color:white;top:215px;width:6.984px" data-node-id="2798:59">
+          3
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;line-height:normal;left:358.99px;font-style:normal;font-size:12px;color:white;top:215px;width:6.984px" data-node-id="2626:1662">
+          4
+        </p>
+<div style=";;position:absolute;height:6px;left:211px;top:194px;width:8px" data-node-id="2720:46"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p1-Rectangle9654.svg" ></div>
+<div style="position:absolute;height:76px;left:14px;top:80px;width:112px" data-node-id="2855:187" data-name="image 186"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:337.27%;left:-148.65%;max-width:none;top:-10.07%;width:405.41%" src="../assets/kinx/p1-Image184.png" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:36px;line-height:0;left:149px;font-size:10px;color:black;top:141px;width:304px" data-node-id="2855:190"><span style="line-height:normal">After a fall, users often </span><span style="line-height:normal;color:#0d34e9">lack sufficient knee extension torque</span><span style="line-height:normal"> from a high-flexion position, making it difficult to re-establish a stable, upright posture.</span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;height:15px;line-height:normal;left:7px;font-size:10px;color:black;top:162px;width:133px" data-node-id="2855:193">
+        Insufficient Extension Torque
+      </p></div></div><figcaption><span>After falling & mental block</span><button class="expand-figure" aria-label="放大：After falling & mental block" type="button">放大图文 ↗</button></figcaption></figure></div></section>
+<section class="chapter" id="research" aria-labelledby="heading-research"><header class="chapter-heading"><span class="chapter-number">02 / Research</span><h2 id="heading-research">理解恐惧背后的真实原因</h2><p>一手访谈、二手调研与现有义肢案例，共同把问题聚焦到失衡感知和跌倒恢复。</p></header><div class="figure-grid"><figure class="source-figure" data-width="520" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:520px;height:594px"><div style="position:absolute;background:#1a21a0;height:594px;left:0;top:0;width:519px" data-node-id="2322:1583"></div>
+<div style="position:absolute;border-width:1px;border-style:solid;border-color:white;height:43px;left:33px;top:525px;width:475px" data-node-id="2642:1865"></div>
+<div style="position:absolute;background:white;height:46px;left:26px;top:515px;width:474px" data-node-id="2642:1866"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:26px;font-size:21px;color:white;top:26px;white-space:nowrap" data-node-id="2279:1674">
+        PRIMARY RESEARCH
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-style:italic;line-height:normal;left:38px;font-size:14px;color:white;top:80px;white-space:nowrap" data-node-id="2309:1500">Why don't you go out?</p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-style:italic;line-height:normal;left:38px;font-size:14px;color:white;top:246px;white-space:nowrap" data-node-id="2633:1742">
+        Which reason is the most serious?
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:38px;font-size:16px;color:white;top:57px;white-space:nowrap" data-node-id="2309:1499">
+        Q1
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:38px;font-size:16px;color:white;top:223px;white-space:nowrap" data-node-id="2633:1743">
+        Q2
+      </p>
+<div style="position:absolute;background:#0a7ce6;border-width:1px;border-color:#0a7ce6;border-style:solid;height:3px;left:26px;top:196px;width:65px" data-node-id="2639:1851"></div>
+<div style="position:absolute;background:white;height:34px;left:26px;top:60px;width:4px" data-node-id="2631:1730"></div>
+<div style="position:absolute;background:white;height:34px;left:26px;top:226px;width:4px" data-node-id="2633:1744"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:33px;color:#1a21a0;font-size:36px;text-shadow:2px 4px 4px rgba(0,0,0,0.4);top:515px;white-space:nowrap" data-node-id="2322:1591">
+        A:
+      </p>
+<p style=";font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;color:#a3a6d9;font-size:10px;text-align:center;translate:-50% 0;position:absolute;left:435.5px;top:430px;white-space:nowrap" data-node-id="2720:54">
+          👤 Participants
+          <br aria-hidden >3 lower-limb prosthetic users
+        </p>
+<p style=";font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;color:#a3a6d9;font-size:10px;text-align:center;translate:-50% 0;position:absolute;left:435.5px;top:461px;width:129px" data-node-id="2720:57">
+          💬 Method
+          <br aria-hidden >
+          1-on-1 interviews
+        </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:81px;font-size:10px;color:white;top:443px;width:252px" data-node-id="2295:23"><span style="line-height:normal">Loss of balance does not only create physical risk; repeated falls gradually develop into fear, hesitation, and </span><span style="line-height:normal;color:#ffe500">avoidance of independent mobility.</span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:81px;font-size:10px;color:white;top:399px;width:391px" data-node-id="2720:53"><span style="line-height:normal;color:#ffe500">Post-fall recovery and fear of falling</span><span style="line-height:normal"> emerged as the two strongest mobility concerns.</span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:83px;font-size:12px;color:black;top:525px;width:423px" data-node-id="2295:25">
+        From this, I hope to reduce the frustrating experience of falling and help prosthetic users rebuild confidence in going out independently.
+      </p>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:21px;left:38px;border-radius:20px;box-shadow:2px 4px 4px 0px rgba(0,0,0,0.6);top:395px;width:462px" data-node-id="2639:1803"></div>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:50px;left:38px;border-radius:40px;box-shadow:2px 4px 4px 0px rgba(0,0,0,0.6);top:435px;width:319px" data-node-id="2639:1806"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;line-height:normal;left:54px;font-style:normal;font-size:30px;color:white;top:381px;width:9px" data-node-id="2639:1805">
+        1
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;line-height:normal;left:49px;font-style:normal;font-size:30px;color:white;top:427px;width:19px" data-node-id="2639:1808">
+        2
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:75px;line-height:0;left:247px;font-size:12px;color:white;top:119px;width:238px" data-node-id="2285:1530"><span style="line-height:normal">“I’m afraid of falling because </span><span style="line-height:normal;color:#ffe500">I can easily lose my balance.</span><span style="line-height:normal"> What worries me even more is that once I fall, </span><span style="line-height:normal;color:#ffe500">I need my friends to help me get back up</span><span style="line-height:normal">. It makes me feel less independent and too reliant on others.”</span></p>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:63px;line-height:0;left:113px;font-size:10px;color:white;top:122px;width:89px" data-node-id="2647:1917"><p style="line-height:normal;margin-bottom:0">Sasha</p><p style="line-height:normal;margin-bottom:0">30 year-old</p><p style="line-height:normal">​</p></div>
+<div style="position:absolute;height:90px;left:204.5px;top:109.5px;width:284.5px" data-node-id="2645:1901"><div style="position:absolute;inset:-0.56% -0.18% -0.56% -0.54%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Vector416.svg" ></div></div>
+<div style="position:absolute;left:26px;width:60px;height:60px;top:122px" data-node-id="2639:1848"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" height="60" src="../assets/kinx/p2-Ellipse29.png" width="60" ></div>
+<div style="position:absolute;left:73px;width:8px;height:8px;top:170px" data-node-id="2639:1849"><div style="position:absolute;inset:-2.5%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Ellipse30.svg" ></div></div>
+<div style=";;position:absolute;background:#ffe500;height:14px;left:163px;top:278px;width:175px" data-node-id="2633:1793"></div>
+<div style=";;position:absolute;background:#ffe500;height:14px;left:163px;top:327px;width:104px" data-node-id="2633:1798"></div>
+<div style=";;position:absolute;background:#f0f0f0;height:14px;left:163px;top:302px;width:268px" data-node-id="2633:1795"></div>
+<div style=";;position:absolute;background:#f0f0f0;height:14px;left:163px;top:351px;width:65px" data-node-id="2633:1797"></div>
+<div style=";;position:absolute;height:91px;left:135px;top:276px;width:350px" data-node-id="2633:1786"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Group33405.svg" ></div>
+<p style=";;translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:128px;font-size:12px;text-align:right;color:white;top:278px;width:90px" data-node-id="2319:1532">
+          Fear of falling
+        </p>
+<p style=";;translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:128px;font-size:12px;text-align:right;color:white;top:302px;white-space:nowrap" data-node-id="2319:1533">
+          Post-fall recovery
+        </p>
+<p style=";;translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:128px;font-size:12px;text-align:right;color:white;top:327px;width:90px" data-node-id="2319:1534">
+          Complex terrain
+        </p>
+<p style=";;translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:128px;font-size:12px;text-align:right;color:white;top:351px;white-space:nowrap" data-node-id="2319:1535">
+          Balance instability
+        </p>
+<div style=";;position:absolute;left:435px;width:8px;height:8px;top:305px" data-node-id="2642:1871"><div style="position:absolute;inset:-2.5%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Ellipse31.svg" ></div></div>
+<div style=";;position:absolute;left:342px;width:8px;height:8px;top:282px" data-node-id="2642:1872"><div style="position:absolute;inset:-2.5%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Ellipse30.svg" ></div></div>
+<div style="position:absolute;height:0;left:113px;top:198px;width:89px" data-node-id="2639:1852"><div style="position:absolute;inset:-0.5px 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Vector415.svg" ></div></div></div></div><figcaption><span>Primary research</span><button class="expand-figure" aria-label="放大：Primary research" type="button">放大图文 ↗</button></figcaption></figure>
+<figure class="source-figure wide" data-width="800" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:800px;height:594px"><p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-style:italic;line-height:normal;left:31px;color:#1a21a0;font-size:14px;top:83px;white-space:nowrap" data-node-id="2645:1874">
+        Why do falls happen?
+      </p>
+<div style="position:absolute;height:52.282px;left:580px;top:422.65px;width:213px" data-node-id="2662:1951" data-name="image 118"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:485.71%;left:-53.82%;max-width:none;top:-296.83%;width:158.82%" src="../assets/kinx/p2-Image118.png" ></div></div>
+<div style="position:absolute;height:38.727px;left:629.3800000000001px;top:484.62px;width:117.15px" data-node-id="2666:1954" data-name="image 119"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:655.71%;left:-179.68%;max-width:none;top:-535.71%;width:288.77%" src="../assets/kinx/p2-Image118.png" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:21px;font-size:0px;color:black;top:118px;width:149px" data-node-id="2645:1884"><span style="line-height:normal;font-size:10px">The human ability to make balanced judgments relies on </span><span style="line-height:normal;color:#140bf0;font-size:10px">
+          multiple inputs
+        </span><span style="line-height:normal;font-size:10px">
+          :
+        </span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:591px;font-size:10px;color:black;top:343px;width:198px" data-node-id="2670:1966"><span style="line-height:normal">The</span><span style="line-height:normal;color:#0d34e9"> angles of various joints</span><span style="line-height:normal"> in the lower limbs directly affect the human posture and, in turn, determine whether one will fall or not.</span></p>
+<div style="position:absolute;height:157px;left:580px;top:125px;width:209px" data-node-id="2723:62" data-name="image 138"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p2-Image138.png" ></div>
+<div style="position:absolute;background:#dfe2e9;height:29px;left:18px;border-radius:40px;top:160px;width:139px" data-node-id="2645:1886"></div>
+<div style="position:absolute;background:#dfe2e9;height:29px;left:18px;border-radius:40px;top:295px;width:139px" data-node-id="2662:1947"></div>
+<div style="position:absolute;background:#dfe2e9;height:29px;left:18px;border-radius:40px;top:250px;width:139px" data-node-id="2662:1948"></div>
+<div style="position:absolute;background:#dfe2e9;height:29px;left:18px;border-radius:40px;top:205px;width:139px" data-node-id="2662:1949"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:78px;font-size:10px;color:black;top:169px;white-space:nowrap" data-node-id="2645:1890">
+        Posture tilt
+      </p>
+<div style="position:absolute;height:32px;left:30px;top:159px;width:25px" data-node-id="2666:1957" data-name="image 120"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p2-Image120.png" ></div>
+<div style="position:absolute;height:32px;left:31px;top:204px;width:24px" data-node-id="2666:1959" data-name="image 121"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p2-Image121.png" ></div>
+<div style="position:absolute;height:32px;left:31px;top:249px;width:24px" data-node-id="2666:1960" data-name="image 122"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p2-Image122.png" ></div>
+<div style="position:absolute;height:32px;left:29px;top:295px;width:26px" data-node-id="2666:1961" data-name="image 123"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p2-Image123.png" ></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:66px;font-size:10px;color:black;top:214px;white-space:nowrap" data-node-id="2645:1891">
+        Knee joint angle
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:66px;font-size:10px;color:black;top:259px;white-space:nowrap" data-node-id="2645:1892">
+        Ankle joint angle
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:67px;font-size:10px;color:black;top:305px;white-space:nowrap" data-node-id="2645:1893">
+        Angular velocity
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:42px;line-height:0;left:18px;font-size:0px;color:black;top:350px;width:157px" data-node-id="2647:1910"><span style="line-height:normal;font-size:10px">However, people with disabilities </span><span style="line-height:normal;color:#0d34e9;font-size:10px">
+          lack this information feedback
+        </span><span style="line-height:normal;font-size:10px">
+          , so they are prone to falling.
+        </span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:32px;line-height:0;left:591px;font-size:10px;color:black;top:535px;width:202px" data-node-id="2666:1955"><span style="line-height:normal">The inability of amputees to promptly </span><span style="line-height:normal;color:#140bf0">control the changes in joint angles</span><span style="line-height:normal"> is the direct cause of falls.</span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:31px;color:#1a21a0;font-size:16px;top:60px;white-space:nowrap" data-node-id="2645:1875">
+        Q3
+      </p>
+<div style="position:absolute;background:#1a21a0;height:34px;left:18px;top:63px;width:4px" data-node-id="2645:1876"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:18px;font-size:21px;color:black;top:26px;white-space:nowrap" data-node-id="2284:1381">
+        SECONDARY RESEARCH
+      </p>
+<div style=";;position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:265px;left:187px;border-radius:6px;top:118px;width:169px" data-node-id="2647:1902"></div>
+<div style=";;position:absolute;border-width:1px;border-color:#0d34e9;border-style:dashed;height:21.322px;left:200px;border-radius:20px;top:346.45px;width:144px" data-node-id="2654:1944"></div>
+<div style=";;position:absolute;border-width:1px;border-color:#0d34e9;border-style:dashed;height:21.322px;left:413px;border-radius:20px;top:346.45px;width:142px" data-node-id="2654:1946"></div>
+<div style=";;position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:265px;left:399px;border-radius:6px;top:118px;width:169px" data-node-id="2647:1903"></div>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;height:16.245px;line-height:normal;left:272px;color:#1a21a0;font-size:14px;text-align:center;top:132.21px;width:98px" data-node-id="2647:1904">
+          NORMAL PEOPLE
+        </p>
+<div style=";;position:absolute;height:170.134px;left:189.48000000000002px;top:158.25px;width:136.156px" data-node-id="2654:1930" data-name="image 116"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p2-Image116.png" ></div>
+<div style=";;position:absolute;height:170.134px;left:412.48px;top:158.25px;width:136.156px" data-node-id="2654:1932" data-name="image 117"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p2-Image117.png" ></div>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;height:16.245px;line-height:normal;left:484px;color:#1a21a0;font-size:14px;text-align:center;top:132.21px;width:114px" data-node-id="2647:1905">
+          Prosthetic users
+        </p>
+<div style=";;position:absolute;height:0;left:283px;top:242.89px;width:207px" data-node-id="2647:1927"><div style="position:absolute;inset:-2.67px -1.29%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Vector417.svg" ></div></div>
+<div style=";;position:absolute;height:0;left:265px;top:185.01px;width:209px" data-node-id="2654:1942"><div style="position:absolute;inset:-2.67px -1.28%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Vector419.svg" ></div></div>
+<div style=";;position:absolute;height:12.184px;left:293px;top:229.69px;width:12px" data-node-id="2654:1933"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Ellipse27.svg" ></div>
+<div style=";;position:absolute;height:12.184px;left:282px;top:174.86px;width:12px" data-node-id="2654:1938"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Ellipse27.svg" ></div>
+<div style=";;position:absolute;height:12.184px;left:277px;top:317px;width:12px" data-node-id="2654:1936"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Ellipse27.svg" ></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;height:14.215px;line-height:normal;left:296px;font-style:normal;color:#ffe500;font-size:12px;top:228.67px;width:7px" data-node-id="2654:1934">
+          2
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;height:14.215px;line-height:normal;left:285px;font-style:normal;color:#ffe500;font-size:12px;top:173.84px;width:7px" data-node-id="2654:1939">
+          3
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;height:14.215px;line-height:normal;left:281px;font-style:normal;color:#ffe500;font-size:12px;top:315.99px;width:4px" data-node-id="2654:1937">
+          1
+        </p>
+<div style=";;position:absolute;height:0;left:289px;top:314.97px;width:201px" data-node-id="2647:1928"><div style="position:absolute;inset:-2.67px -1.33%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Vector418.svg" ></div></div>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:12.184px;line-height:normal;left:377.5px;font-size:10px;color:black;text-align:center;top:303.8px;width:31px" data-node-id="2654:1940">
+          broken
+        </p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:12.184px;line-height:normal;left:272px;font-size:10px;color:black;text-align:center;top:351.52px;width:132px" data-node-id="2726:85">
+          Continuous sensory feedback
+        </p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:12.184px;line-height:normal;left:484px;font-size:10px;color:black;text-align:center;top:351.52px;width:130px" data-node-id="2726:86">
+          Interrupted sensory feedback
+        </p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:12.184px;line-height:normal;left:377.5px;font-size:10px;color:black;text-align:center;top:228.67px;width:31px" data-node-id="2654:1941">
+          broken
+        </p>
+<p style=";;translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:12.184px;line-height:normal;left:377.5px;font-size:10px;color:black;text-align:center;top:172.83px;width:31px" data-node-id="2654:1943">
+          broken
+        </p>
+<div style="position:absolute;height:146.667px;left:18px;top:420.33px;width:550px" data-node-id="2647:1907" data-name="image 111"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:125%;left:0;max-width:none;top:-8.06%;width:100%" src="../assets/kinx/p2-Image111.png" ></div></div>
+<div style="position:absolute;background:#140bf0;height:16px;left:581px;top:302px;width:73px" data-node-id="2670:1972"></div>
+<div style="position:absolute;display:flex;height:36px;align-items:center;justify-content:center;left:640px;top:292px;width:28px" data-node-id="2670:1973"><div style="flex:none;rotate:90deg"><div style="height:28px;position:relative;width:36px"><div style="position:absolute;bottom:25%;left:6.7%;right:6.7%;top:0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p2-Polygon9.svg" ></div></div></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:500;line-height:normal;left:591px;font-size:10px;color:white;top:304px;white-space:nowrap" data-node-id="2670:1974">
+        CONCLUSION
+      </p></div></div><figcaption><span>Secondary research</span><button class="expand-figure" aria-label="放大：Secondary research" type="button">放大图文 ↗</button></figcaption></figure>
+<section class="case-studies" id="case-studies" aria-labelledby="case-studies-title"><header class="studies-heading"><div><span class="chapter-number">LEARNING FROM EXISTING SOLUTIONS</span><h3 id="case-studies-title">CASE STUDY</h3></div><p>从膝关节保护，到多关节协调与主动助力。</p></header><div class="study-grid"><article class="study-card" style="--card-index:0" lang="en"><header><span class="study-number">01</span><h4>Ottobock C-Leg 4</h4><p class="study-tags">Microprocessor Knee · Stumble Recovery</p></header><button class="study-image" type="button" data-image-title="Ottobock C-Leg 4" aria-label="放大 Ottobock C-Leg 4 案例图片"><img src="../assets/kinx/p2-Image141.png" alt="Ottobock C-Leg 4 使用场景" loading="lazy" decoding="async"><span aria-hidden="true">查看图片 ↗</span></button><div class="study-body"><p class="study-mechanism">Uses sensors and hydraulic resistance to adjust knee stability in real time.</p><div class="study-learning"><h5>What I can learn</h5><p>Fast protective intervention at the knee.</p></div><div class="study-limitation"><h5>Limitation</h5><p>Focuses mainly on the knee rather than whole-body balance.</p></div></div></article><article class="study-card" style="--card-index:1" lang="en"><header><span class="study-number">02</span><h4>Blatchford Linx</h4><p class="study-tags">Integrated Knee–Ankle Control · Sensor Fusion</p></header><button class="study-image" type="button" data-image-title="Blatchford Linx" aria-label="放大 Blatchford Linx 案例图片"><img src="../assets/kinx/p2-Image143.png" alt="Blatchford Linx 使用场景" loading="lazy" decoding="async"><span aria-hidden="true">查看图片 ↗</span></button><div class="study-body"><p class="study-mechanism">Coordinates knee and ankle responses using sensor fusion and terrain detection.</p><div class="study-learning"><h5>What I can learn</h5><p>Multi-joint coordination improves adaptive balance control.</p></div><div class="study-limitation"><h5>Limitation</h5><p>Mainly gait- and terrain-driven, not fall-state driven.</p></div></div></article><article class="study-card" style="--card-index:2" lang="en"><header><span class="study-number">03</span><h4>Össur POWER KNEE</h4><p class="study-tags">Active Power · Powered Assistance</p></header><button class="study-image" type="button" data-image-title="Össur POWER KNEE" aria-label="放大 Össur POWER KNEE 案例图片"><img src="../assets/kinx/p2-Image142.png" alt="Össur POWER KNEE 使用场景" loading="lazy" decoding="async"><span aria-hidden="true">查看图片 ↗</span></button><div class="study-body"><p class="study-mechanism">Uses powered assistance for walking, slopes, stairs, and sit-to-stand.</p><div class="study-learning"><h5>What I can learn</h5><p>From resisting movement to generating movement.</p></div><div class="study-limitation"><h5>Limitation</h5><p>Powered assistance is task-based rather than designed for unexpected fall recovery.</p></div></div></article></div></section></div></section>
+<section class="chapter" id="technology" aria-labelledby="heading-technology"><header class="chapter-heading"><span class="chapter-number">03 / Ideation & technology</span><h2 id="heading-technology">感知、分析，再做出辅助动作</h2><p>从设计机会推导技术选择：用传感器感知身体状态，以个体基线识别异常，再探索关节辅助的输出方式。</p></header><div class="figure-grid"><figure class="source-figure" data-width="395" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:395px;height:594px"><p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:26px;font-size:16px;color:black;top:55px;white-space:nowrap" data-node-id="2295:29">
+        Design opportunity
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:26px;font-size:21px;color:black;top:26px;white-space:nowrap" data-node-id="2762:1674">
+        IDEATION
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:26px;font-size:16px;color:black;top:510px;white-space:nowrap" data-node-id="2295:31">
+        Design Goal
+      </p>
+<div style="position:absolute;background:#1a21a0;height:11px;left:73px;top:142px;width:223px" data-node-id="2326:1641"></div>
+<div style="position:absolute;background:#1a21a0;height:11px;left:112px;top:106px;width:246px" data-node-id="2762:1672"></div>
+<div style="position:absolute;background:#1a21a0;height:11px;left:26px;top:118px;width:73px" data-node-id="2762:1673"></div>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:27px;font-size:10px;color:black;top:82px;width:356px;white-space:pre-wrap" data-node-id="2295:37"><p style="margin-bottom:0"><span style="line-height:normal">During the research, it was found that falls vary from person to person and from scene to scene. Healthy individuals can quickly adjust themselves through embodiment, while </span><span style="line-height:normal;color:white">amputees cannot react quickly enough to control their prosthetic limbs</span><span style="line-height:normal">, resulting in falls. Machines also cannot respond and have errors. </span></p><p><span style="line-height:normal">Therefore, </span><span style="line-height:normal;color:white">it cannot be simply solved by mechanical balance</span><span style="line-height:normal"> (such as locking or adding stabilizers, etc.).</span></p></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:31px;line-height:normal;left:27px;font-size:12px;color:black;top:534px;width:355px" data-node-id="2295:35">
+        A lower-limb prosthetic system that senses instability, provides adaptive joint support, and assists recovery after falling.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:43px;font-size:12px;color:black;top:389px;width:315px" data-node-id="2295:33">
+        Static mechanical stability cannot fully respond to dynamic and context-dependent balance loss.
+      </p>
+<div style="position:absolute;background:white;height:11px;left:32px;top:374px;width:22px" data-node-id="2762:1670"></div>
+<div style="position:absolute;background:white;height:11px;left:32px;top:431px;width:22px" data-node-id="2326:1642"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:34px;color:#0d34e9;font-size:16px;top:366px;white-space:nowrap" data-node-id="2326:1635">
+        BUT
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:38px;color:#0d34e9;font-size:16px;top:423px;white-space:nowrap" data-node-id="2326:1636">
+        SO
+      </p>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:112px;font-size:0px;color:black;top:188px;width:150px;white-space:pre-wrap" data-node-id="2326:1631"><p style="font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;margin-bottom:0;color:#0d34e9;font-size:12px">Crowd: </p><p style="line-height:normal;font-size:12px">Prosthetic limb wearer</p></div>
+<div style="position:absolute;border-color:0.6px;border-color:black;border-style:solid;height:56px;left:26px;top:172px;width:63px" data-node-id="2762:1696" data-name="image 157"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:196.55%;left:-43.83%;max-width:none;top:-96.55%;width:173.99%" src="../assets/kinx/p3-Image157.png" ></div></div>
+<div style="position:absolute;border-color:0.6px;border-color:black;border-style:solid;height:54px;left:26px;top:237px;width:63px" data-node-id="2762:1697" data-name="image 158"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:159.19%;left:-7.94%;max-width:none;top:-59.19%;width:135.88%" src="../assets/kinx/p3-Image158.png" ></div></div>
+<div style="position:absolute;border-color:0.6px;border-color:black;border-style:solid;height:53px;left:26px;top:300px;width:63px" data-node-id="2762:1698" data-name="image 159"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:161.42%;left:-26.98%;max-width:none;top:-61.42%;width:135.89%" src="../assets/kinx/p3-Image159.png" ></div></div>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:112px;font-size:0px;color:black;top:234px;width:270px;white-space:pre-wrap" data-node-id="2326:1632"><p style="font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;margin-bottom:0;color:#0d34e9;font-size:12px">Problem: </p><p style="font-size:12px"><span style="line-height:normal">People wearing prosthetic limbs are prone to </span><span style="overflow-wrap:break-word;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal">
+            falling
+          </span><span style="line-height:normal">, which reduces their ability to go out.</span></p></div>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:112px;font-size:0px;color:black;top:294px;width:270px" data-node-id="2326:1634"><p style="font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;margin-bottom:0;color:#0d34e9;font-size:12px">
+          Initial solution:
+        </p><p style="line-height:normal;font-size:12px">Set the joint threshold. If the value exceeds the normal range, increase the resistance to prevent falling.</p></div>
+<div style="position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:44px;left:37px;top:453px;width:339px" data-node-id="2767:1753"></div>
+<div style="position:absolute;background:#123498;border-width:1px;border-color:#140bf0;border-style:solid;height:50px;left:32px;top:442px;width:339px" data-node-id="2767:1754"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:42px;line-height:0;left:43px;font-size:0px;color:white;top:446px;width:322px" data-node-id="2326:1639"><span style="line-height:normal;font-size:12px">Design prosthetic limbs that can </span><span style="font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;color:#ffe500;font-size:12px">
+          automatically adjust
+        </span><span style="line-height:normal;font-size:12px"> according to body posture, reducing the chances of falling and injuries.</span></p></div></div><figcaption><span>Design opportunity</span><button class="expand-figure" aria-label="放大：Design opportunity" type="button">放大图文 ↗</button></figcaption></figure>
+<figure class="source-figure" data-width="455" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:455px;height:594px"><p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:12px;font-size:21px;color:black;top:26px;white-space:nowrap" data-node-id="2285:1536">
+        TECHNOLOGY EXPLORATION
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:224px;font-size:12px;color:black;top:272px;width:231px" data-node-id="2326:1646"><span style="line-height:normal">The AI acts as an &quot;artificial external spinal cord&quot;. It </span><span style="line-height:normal;color:#140bf0">builds a bridge between the amputated limb and the prosthesis</span><span style="line-height:normal">. After the brain detects the impending fall, the AI captures this extremely weak signal and directly bypasses the necrotic muscles, sending a signal like that of the prosthesis joint to initiate the anti-fall action.</span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:224px;font-size:12px;color:black;top:179px;width:229px" data-node-id="2326:1671"><span style="line-height:normal">AI </span><span style="line-height:normal;color:#140bf0">detects the neural signal</span><span style="line-height:normal"> indicating an impending fall - directly stimulates the related amputated limb - the prosthesis.</span></p>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:102px;left:12px;top:136px;width:107px" data-node-id="2801:110" data-name="image 165"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:100%;left:0;max-width:none;top:0;width:127.1%" src="../assets/kinx/p3-Image165.png" ></div></div>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:102px;left:122px;top:136px;width:94px" data-node-id="2801:112" data-name="image 166"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:100%;left:-44.68%;max-width:none;top:0;width:144.68%" src="../assets/kinx/p3-Image166.png" ></div></div>
+<div style="position:absolute;background:#c4c4c4;height:29px;left:216px;top:135px;width:239px" data-node-id="2758:312" data-name="image 152"></div>
+<div style="position:absolute;background:#c4c4c4;height:26px;left:216px;top:241px;width:239px" data-node-id="2798:106" data-name="image 164"></div>
+<div style="position:absolute;background:#c4c4c4;height:30px;left:216px;top:400px;width:239px" data-node-id="2758:313" data-name="image 153"></div>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:148px;left:13px;top:241px;width:203px" data-node-id="2758:280" data-name="image 146"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:102%;left:-2.33%;max-width:none;top:-2.03%;width:111.53%" src="../assets/kinx/p3-Image146.png" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:224px;font-size:12px;color:black;top:435px;width:228px" data-node-id="2751:205"><span style="line-height:normal">Electrofluidic fiber muscles convert electrical input into fluid pressure, causing the fibers to contract and relax like biological muscles. Arranged around a joint as antagonistic muscle pairs, they generate pulling forces that adjust joint angles and </span><span style="line-height:normal;color:#140bf0">redirect the limb’s motion trajectory</span><span style="line-height:normal">, helping the prosthetic limb produce more adaptive movements.</span></p>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:165px;left:12px;top:400px;width:204px" data-node-id="2775:1769" data-name="image 163"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:100%;left:-1.1%;max-width:none;top:0;width:101.23%" src="../assets/kinx/p3-Image163.png" ></div></div>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:254px;left:12px;top:135px;width:443px" data-node-id="2751:202"></div>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:165px;left:12px;top:400px;width:443px" data-node-id="2751:208"></div>
+<ol style="overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:0;left:224px;list-style-type:decimal;color:#1a21a0;font-size:12px;top:143px;white-space:nowrap" data-node-id="2751:198" start="1"><li style="margin-inline-start:18px"><span style="line-height:normal">EMS (Electrical Muscle Stimulation) </span></li></ol>
+<ol style="overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:0;left:224px;list-style-type:decimal;color:#1a21a0;font-size:12px;top:247px;width:231px" data-node-id="2798:107" start="2"><li style="margin-inline-start:18px"><span style="line-height:normal">The intervention of the &quot;possessed&quot; AI</span></li></ol>
+<ol style="overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:0;left:224px;list-style-type:decimal;color:#1a21a0;font-size:12px;top:408px;white-space:nowrap" data-node-id="2751:206" start="3"><li style="margin-inline-start:18px"><span style="line-height:normal">Electrofluidic Fiber Muscles</span></li></ol>
+<div style="position:absolute;height:0;left:216px;top:164px;width:239px" data-node-id="2751:200"><div style="position:absolute;inset:-0.5px -0.21%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p3-Vector422.svg" ></div></div>
+<div style="position:absolute;height:0;left:216px;top:267px;width:239px" data-node-id="2798:108"><div style="position:absolute;inset:-0.5px -0.21%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p3-Vector422.svg" ></div></div>
+<div style="position:absolute;height:0;left:216px;top:430px;width:239px" data-node-id="2751:209"><div style="position:absolute;inset:-0.5px -0.21%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p3-Vector423.svg" ></div></div>
+<div style="position:absolute;height:64px;left:16px;top:62px;width:439px" data-node-id="2758:294"><div style="position:absolute;inset:-0.78% -0.11% -1.19% -0.11%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p3-Vector429.svg" ></div></div>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:24px;font-size:10px;color:black;top:71px;width:420px" data-node-id="2326:1647"><p style="font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:14px;margin-bottom:0">
+          The proprioceptive loss in amputees:
+        </p><p style="line-height:14px">can only feel the remaining limb, but cannot feel the prosthesis or the environment it touches. </p></div></div></div><figcaption><span>Technology exploration</span><button class="expand-figure" aria-label="放大：Technology exploration" type="button">放大图文 ↗</button></figcaption></figure>
+
+</div><section class="technology-transfer wide-layout" aria-labelledby="transfer-title" lang="en">
+<header class="transfer-heading"><span class="chapter-number">SENSE → ANALYSIS → ACT</span><h3 id="transfer-title">Technology transfer</h3></header>
+<div class="transfer-grid">
+<article class="transfer-card"><header><span class="transfer-number">01</span><div><h4>SENSE</h4><p>Sensor selection</p></div></header>
+<p class="transfer-intro">Detect muscle and joint signals to collect dynamic movement data.</p>
+<div class="sensor-options">
+<div class="sensor-option selected"><div class="sensor-visual"><img class="" src="../assets/kinx/p3-Image149.png" alt="IMU sensor" loading="lazy" decoding="async"></div><div><h5>IMU <span>Angular velocity</span></h5><p>Body tilt angle and gait.<br>Mature technology, easy to wear.<br><strong>Informed: body posture.</strong></p></div></div>
+<div class="sensor-option"><div class="sensor-visual"><span class="sensor-sprite emg"><img class="" src="../assets/kinx/p3-Image150.png" alt="EMG sensor" loading="lazy" decoding="async"></span></div><div><h5>EMG <span>Electromyography</span></h5><p>Muscle movement signals.<br>Potential to predict in advance.<br><strong>Informed: muscle signal.</strong></p></div></div>
+<div class="sensor-option"><div class="sensor-visual"><span class="sensor-sprite eeg"><img class="" src="../assets/kinx/p3-Image150.png" alt="EEG sensor" loading="lazy" decoding="async"></span></div><div><h5>EEG <span>Electroencephalogram</span></h5><p>Motor signals of the brain.<br>Earliest prediction.<br><strong>Informed: brain signals.</strong></p></div></div>
+<div class="sensor-option selected"><div class="sensor-visual"><img class="" src="../assets/kinx/p3-Image148.png" alt="FSR pressure sensor" loading="lazy" decoding="async"></div><div><h5>FSR <span>Pressure</span></h5><p>Distribution of force on the sole.<br><strong>Informed: center of gravity state.</strong></p></div></div>
+</div><p class="transfer-note">IMU alone cannot distinguish the center of gravity state. EMG and EEG require careful signal interpretation to avoid misjudgment.</p><p class="transfer-takeaway"><strong>IMU + FSR</strong> combine body posture and pressure information to reduce response time.</p></article>
+<article class="transfer-card"><header><span class="transfer-number">02</span><div><h4>ANALYSIS</h4><p>AI analysis</p></div></header><p class="transfer-intro">Build an individual movement profile rather than relying on a universal threshold.</p>
+<div class="analysis-chart"><img class="" src="../assets/kinx/p3-Image168.png" alt="Real-time motion compared with the personal normal range; a peak marks an abnormal movement." loading="lazy" decoding="async"></div>
+<table class="analysis-table"><thead><tr><th scope="col">Stage</th><th scope="col">Process / output</th></tr></thead><tbody>
+<tr><th scope="row">Personal baseline</th><td>Initial calibration captures posture, gait, plantar pressure and joint ROM.<strong>Personal movement profile</strong></td></tr>
+<tr><th scope="row">Anomaly detection</th><td>Compare real-time signals with the personal baseline.<strong>Instability risk score</strong></td></tr>
+<tr><th scope="row">Instability classification</th><td>Estimate instability direction and gait phase from abnormal movement patterns.<strong>Direction &amp; gait phase</strong></td></tr>
+<tr><th scope="row">Response decision</th><td>Select the response mode and generate control parameters.<strong>Response mode · knee action · assistance level · duration &amp; release</strong></td></tr>
+</tbody></table></article>
+<article class="transfer-card"><header><span class="transfer-number">03</span><div><h4>ACT</h4><p>Output selection</p></div></header><p class="transfer-intro">Translate motion requirements into controlled knee flexion and extension.</p>
+<div class="act-illustration"><img class="" src="../assets/kinx/p4-Image181.png" alt="Flexor and extensor actuation around the knee joint." loading="lazy" decoding="async"></div>
+<div class="act-mode"><span>MODE 01 / SUPPORT</span><h5>Resist unintended knee flexion</h5><p>Adjust extension torque under load, then reduce support torque to allow normal walking.</p></div>
+<div class="act-mode"><span>MODE 02 / RECOVERY</span><h5>Respond after a stumble</h5><p>Time flexion–extension assistance with the gait phase through elevating and lowering strategies.</p></div>
+<p class="transfer-takeaway"><strong>1 DOF · knee joint</strong> Flexion + extension. Compare actuator architectures against the motion requirements below.</p><a class="transfer-next" href="#system">Explore the workflow &amp; actuator comparison ↓</a></article>
+</div></section></section>
+<section class="chapter" id="system" aria-labelledby="heading-system"><header class="chapter-heading"><span class="chapter-number">04 / System & prototype</span><h2 id="heading-system">把技术串成一个完整系统</h2><p>比较执行机构与动作需求，建立 Sense → Analyse → Act 的反馈流程，将感知、判断和关节辅助连接起来。</p></header><div class="figure-grid system-grid wide-layout"><figure class="source-figure" data-width="330" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:330px;height:594px"><div style="position:absolute;background:#1a21a0;height:594px;left:1px;top:0;width:330px" data-node-id="2335:85"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:15.61999999999989px;font-size:21px;color:white;top:26px;white-space:nowrap" data-node-id="2284:1453">
+        WORKFLOW
+      </p>
+<div style="position:absolute;border-color:#ffe500;border-color:2.4px;border-style:solid;height:60px;left:64.61999999999989px;border-radius:10px;top:342px;width:193px" data-node-id="2346:37"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:15.61999999999989px;font-size:12px;color:white;top:66px;white-space:nowrap" data-node-id="2285:1542">
+        01 Sense
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:100px;font-size:12px;color:white;top:98px;white-space:nowrap" data-node-id="2346:24">
+        IMU ×2
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:179px;font-size:12px;color:white;top:98px;white-space:nowrap" data-node-id="2346:25">
+        FSR ×3
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:90px;font-size:12px;color:white;top:178px;white-space:nowrap" data-node-id="2346:28">
+        Abnormal Motion Detected
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:127px;font-size:12px;color:white;top:266px;white-space:nowrap" data-node-id="2346:33">
+        Foot Loaded
+      </p>
+<div style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:159.1199999999999px;color:#ffe500;font-size:12px;text-align:center;top:352px;width:165px;white-space:pre-wrap" data-node-id="2346:36"><p style="line-height:normal;margin-bottom:0">Instability Assessment</p><p style="line-height:normal;margin-bottom:0"> &amp; </p><p style="line-height:normal">Risk Score</p></div>
+<p style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:159.1199999999999px;font-size:12px;text-align:center;color:white;top:439px;width:165px" data-node-id="2346:43">
+        High Risk
+      </p>
+<p style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:16px;line-height:normal;left:165.5px;font-size:12px;text-align:center;color:white;top:511px;width:165px" data-node-id="2346:47">
+        Servo-Driven Knee Locking
+      </p>
+<p style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:16px;line-height:normal;left:245.1199999999999px;color:#cfd6ea;font-size:10px;text-align:center;top:545px;width:165px" data-node-id="2346:49">
+        Continuous Sensor Feedback
+      </p>
+<p style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:242.5px;color:#cfd6ea;font-size:10px;text-align:center;top:467px;white-space:nowrap" data-node-id="2879:102">
+        No
+      </p>
+<p style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:147.5px;color:#cfd6ea;font-size:10px;text-align:center;top:487px;white-space:nowrap" data-node-id="2879:103">
+        Yes
+      </p>
+<p style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:201.1199999999999px;color:#cfd6ea;font-size:10px;text-align:center;top:324px;white-space:nowrap" data-node-id="2346:39">IMU&amp;FSR DATA</p>
+<p style="translate:-50% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:50px;font-size:10px;text-align:center;color:white;top:366px;white-space:nowrap" data-node-id="2346:40">
+        AI
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:15.61999999999989px;font-size:12px;color:white;top:150px;white-space:nowrap" data-node-id="2346:20">
+        02 Analysis
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:15.61999999999989px;font-size:12px;color:white;top:473px;white-space:nowrap" data-node-id="2346:21">
+        03 Act
+      </p>
+<div style="position:absolute;border-width:1px;border-style:solid;border-color:white;height:36px;left:64.61999999999989px;top:87px;width:193px" data-node-id="2346:22"></div>
+<div style="position:absolute;height:55px;left:62px;top:157px;width:201px" data-node-id="2346:27"><div style="position:absolute;inset:-0.94%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector384.svg" ></div></div>
+<div style="position:absolute;height:43px;left:71px;top:251px;width:183px" data-node-id="2346:34"><div style="position:absolute;inset:-1.19% 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector388.svg" ></div></div>
+<div style="position:absolute;height:49px;left:61.61999999999989px;top:421px;width:202px" data-node-id="2346:42"><div style="position:absolute;inset:-1.05% 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector391.svg" ></div></div>
+<div style="position:absolute;height:121px;left:166.6199999999999px;top:107px;width:146px" data-node-id="2346:29"><div style="position:absolute;inset:-2.39% -0.34% -0.41% -0.34%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector385.svg" ></div></div>
+<div style="position:absolute;height:89.5px;left:166.6199999999999px;top:228.5px;width:146px" data-node-id="2346:44"><div style="position:absolute;inset:0 -0.34% -0.56% -0.34%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector392.svg" ></div></div>
+<div style="position:absolute;height:162.5px;left:166.6199999999999px;top:318px;width:146px" data-node-id="2346:46"><div style="position:absolute;inset:0 -0.34% -0.31% -0.34%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector394.svg" ></div></div>
+<div style="position:absolute;height:182px;left:163.6199999999999px;top:360px;width:149px" data-node-id="2346:48"><div style="position:absolute;inset:0 -0.34% -0.27% -0.34%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector395.svg" ></div></div>
+<div style="position:absolute;height:32px;left:163px;top:216px;width:0" data-node-id="2346:30"><div style="position:absolute;inset:0 -2.89px"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector386.svg" ></div></div>
+<div style="position:absolute;height:45px;left:163px;top:297px;width:0" data-node-id="2346:38"><div style="position:absolute;inset:0 -2.89px"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector389.svg" ></div></div>
+<div style="position:absolute;height:21px;left:162.6199999999999px;top:401px;width:0" data-node-id="2346:41"><div style="position:absolute;inset:0 -2.89px"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector390.svg" ></div></div>
+<div style="position:absolute;height:41px;left:162.6199999999999px;top:470px;width:0" data-node-id="2346:45"><div style="position:absolute;inset:0 -2.89px"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector393.svg" ></div></div>
+<div style="position:absolute;height:30px;left:163px;top:123px;width:0" data-node-id="2346:31"><div style="position:absolute;inset:0 -2.89px"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector387.svg" ></div></div></div></div><figcaption><span>System workflow</span><button class="expand-figure" aria-label="放大：System workflow" type="button">放大图文 ↗</button></figcaption></figure>
+<figure class="source-figure" data-width="565" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:565px;height:594px"><div style="position:absolute;background:white;border-width:1px;border-color:black;border-style:solid;height:422px;left:26px;border-radius:20px;top:146px;width:263px" data-node-id="2845:37"></div>
+<div style="position:absolute;background:white;border-width:1px;border-color:black;border-style:solid;height:422px;left:302px;border-radius:20px;top:146px;width:263px" data-node-id="2846:68"></div>
+<div style="position:absolute;background:#1a21a0;height:19px;left:45px;border-radius:10px;top:160px;width:65px" data-node-id="2846:41"></div>
+<div style="position:absolute;background:#1a21a0;height:19px;left:323px;border-radius:10px;top:160px;width:65px" data-node-id="2846:58"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:54px;font-size:12px;color:white;top:163px;white-space:nowrap" data-node-id="2821:169">
+        MODE 01
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:332px;font-size:12px;color:white;top:163px;white-space:nowrap" data-node-id="2846:59">
+        MODE 02
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:43px;font-size:12px;color:black;top:383px;width:230px" data-node-id="2844:13">If the knee joint suddenly bends, the leg may lose its support, leading to a fall. Therefore, the extension torque of the knee joint is required. </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:323px;font-size:12px;color:black;top:408px;width:230px" data-node-id="2849:72">
+        Elevating: The artificial muscle on the bent knee contracts, assisting in lifting the foot.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:323px;font-size:12px;color:black;top:445px;width:230px" data-node-id="2849:73">
+        Lowering: According to the gait stage, adjust the timing of the knee extension and foot landing.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:324px;font-size:12px;color:black;top:188px;width:229px" data-node-id="2846:67"><span style="line-height:normal">This Mode deals with situations </span><span style="line-height:normal;color:#0d34e9">where a stumble has occurred</span><span style="line-height:normal"> while walking but the person has not fallen yet.</span></p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:79px;font-size:12px;color:black;top:356px;white-space:nowrap" data-node-id="2846:63">
+        Flexion
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:330px;font-size:12px;color:black;top:383px;white-space:nowrap" data-node-id="2846:69">
+        Elevating Strategy
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:171px;font-size:12px;color:black;top:356px;white-space:nowrap" data-node-id="2846:64">
+        Extension
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:440px;font-size:12px;color:black;top:383px;white-space:nowrap" data-node-id="2846:70">
+        Lowering Strategy
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:43px;font-size:12px;color:black;top:450px;width:230px" data-node-id="2846:61">
+        During normal walking, the system also needs to reduce the support torque to allow the joint to move.
+      </p>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:0;left:43px;font-size:12px;color:black;top:509px;width:230px;white-space:pre-wrap" data-node-id="2846:60"><p style="line-height:14px;margin-bottom:0;color:#0d34e9">Requirement: </p><p style="line-height:14px">Adjustable extension torque to resist unintended knee flexion under load.</p></div>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:0;left:323px;color:#0d34e9;font-size:12px;top:509px;width:230px;white-space:pre-wrap" data-node-id="2846:71"><p style="line-height:14px;margin-bottom:0">Requirement: </p><p style="line-height:14px;color:black">Timed flexion–extension assistance to restore balance after a stumble.</p></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:26px;font-size:12px;color:black;top:92px;white-space:nowrap" data-node-id="2844:9">
+        Selecting Actuators Based on Motion Requirements
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:26px;color:#0d34e9;font-size:14px;top:115px;white-space:nowrap" data-node-id="2844:10">
+        Step 1 — Define Motion Requirements
+      </p>
+<div style="position:absolute;height:144px;left:341px;top:232px;width:186px" data-node-id="2846:56" data-name="image 173"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:131.84%;left:-1.96%;max-width:none;top:-7.79%;width:101.96%" src="../assets/kinx/p4-Image173.png" ></div></div>
+<div style="position:absolute;height:166px;left:62px;top:189px;width:192px" data-node-id="2821:160" data-name="image 168"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:107.23%;left:-0.08%;max-width:none;top:0;width:100.17%" src="../assets/kinx/p4-Image168.png" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:26px;font-size:16px;color:black;top:61px;white-space:nowrap" data-node-id="2849:174">
+        03 ACT - Output Selection
+      </p></div></div><figcaption><span>Motion requirements</span><button class="expand-figure" aria-label="放大：Motion requirements" type="button">放大图文 ↗</button></figcaption></figure>
+<figure class="source-figure" data-width="470" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:470px;height:594px"><div style=";;position:absolute;height:224px;left:12px;opacity:.2;top:344px;width:447px" data-node-id="2849:140" data-name="image 179"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:113.55%;left:-3.92%;max-width:none;top:-13.55%;width:120.07%" src="../assets/kinx/p4-Image179.png" ></div></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:12px;color:#0d34e9;font-size:14px;top:115px;white-space:nowrap" data-node-id="2845:16">
+          Step 2 — Identify Joint Requirements
+        </p>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:12px;color:#0d34e9;font-size:14px;top:192px;white-space:nowrap" data-node-id="2845:18">
+          Step 3 — Select Actuator Architecture
+        </p>
+<div style=";;position:absolute;border-width:1px;border-color:#a4a4a4;border-style:solid;height:130px;left:12px;border-radius:9px;top:219px;width:447px" data-node-id="2849:144" data-name="image 180"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:9px"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:124.35%;left:-0.86%;max-width:none;top:-6.96%;width:101.97%" src="../assets/kinx/p4-Image180.png" ></div></div>
+<div style=";;position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:50px;left:19px;top:518px;width:440px" data-node-id="2849:75"></div>
+<div style=";;position:absolute;background:#123498;border-width:1px;border-color:#140bf0;border-style:solid;height:57px;left:12px;top:505px;width:440px" data-node-id="2849:76"></div>
+<div style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:25px;font-size:0px;color:white;top:513px;width:421px" data-node-id="2849:74"><p style="font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;margin-bottom:0;font-size:12px">
+            Electrofluidic Fiber Muscles
+          </p><p style="font-size:12px"><span style="line-height:normal;color:#ffe500">Selected for</span><span style="line-height:normal"> their compliant structure, compact integration potential, and electrically controlled contraction.</span></p></div>
+<div style=";;position:absolute;height:157px;left:7px;top:348px;width:189px" data-node-id="2849:148" data-name="image 181"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:126.12%;left:0;max-width:none;top:-13.06%;width:230.15%" src="../assets/kinx/p4-Image181.png" ></div></div>
+<div style=";;position:absolute;height:114px;left:234px;top:396px;width:96px" data-node-id="2849:155" data-name="image 182"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:133.19%;left:-136.33%;max-width:none;top:-19.4%;width:346.92%" src="../assets/kinx/p4-Image181.png" ></div></div>
+<div style=";;position:absolute;height:103px;left:346px;top:394px;width:104px" data-node-id="2849:166" data-name="image 183"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:133.19%;left:-199.89%;max-width:none;top:-19.4%;width:289.6%" src="../assets/kinx/p4-Image181.png" ></div></div>
+<div style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:19px;font-size:0px;color:black;top:422px;white-space:nowrap" data-node-id="2849:160"><p style="font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;margin-bottom:0;font-size:12px">
+            Flexor
+          </p><p style="line-height:normal;font-size:12px">knee flexion</p></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:243px;font-size:12px;color:black;top:379px;white-space:nowrap" data-node-id="2849:164">
+          Flexor contracts
+        </p>
+<div style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:167px;font-size:0px;color:black;top:400px;white-space:nowrap" data-node-id="2849:161"><p style="font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;margin-bottom:0;font-size:12px">
+            Extensor
+          </p><p style="line-height:normal;font-size:12px">knee extension</p></div>
+<p style=";;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:344px;font-size:12px;color:black;top:379px;white-space:nowrap" data-node-id="2849:163">
+          Extensor contracts
+        </p>
+<ul style=";;overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:7px;list-style-type:disc;font-size:12px;color:black;top:140px;white-space:nowrap" data-node-id="2845:17"><li style="margin-bottom:0;margin-inline-start:18px"><span style="line-height:normal">Main joint: Knee Joint</span></li><li style="margin-bottom:0;margin-inline-start:18px"><span style="line-height:normal">Controlled DOF: 1 (Knee Flexion / Extension)</span></li><li style="margin-inline-start:18px"><span style="line-height:normal">Control direction: Flexion + Extension</span></li></ul>
+<div style=";;position:absolute;border-width:1px;border-color:#ffe500;border-style:solid;height:127px;left:332px;border-radius:8px;top:220px;width:126px" data-node-id="2849:146"></div>
+<div style=";;position:absolute;height:0;left:59px;top:428px;width:18px" data-node-id="2849:158"><div style="position:absolute;inset:-0.5px 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector442.svg" ></div></div>
+<div style=";;position:absolute;height:0;left:139px;top:414px;width:20.5px" data-node-id="2849:159"><div style="position:absolute;inset:-0.5px 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p4-Vector443.svg" ></div></div></div></div><figcaption><span>Actuator architecture</span><button class="expand-figure" aria-label="放大：Actuator architecture" type="button">放大图文 ↗</button></figcaption></figure></div></section>
+<section class="chapter" id="testing" aria-labelledby="heading-testing"><header class="chapter-heading"><span class="chapter-number">05 / Arduino & experiments</span><h2 id="heading-testing">让方案进入实验与测试</h2><p>保留代码、搭建过程和数据图。校准、站立实测与步态示意、受控偏移模拟分开展示，便于理解原型验证的范围。</p></header><div class="figure-grid"><figure class="source-figure" data-width="465" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:465px;height:594px"><p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:26px;font-size:21px;color:black;top:26px;white-space:nowrap" data-node-id="2285:1549">ARDUINO &amp; CODING</p>
+<div style="position:absolute;background:#123498;height:511px;left:26px;top:57px;width:242px" data-node-id="2346:65"></div>
+<div style="position:absolute;background:#123498;height:122px;left:274px;top:57px;width:185px" data-node-id="2370:161"></div>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:35px;font-size:10px;color:white;top:74px;white-space:nowrap" data-node-id="2346:66"><p style="line-height:normal;margin-bottom:0;white-space:pre">float calculatePitch(float ax, float ay, float az) { </p><p style="line-height:normal;margin-bottom:0;white-space:pre">  return atan2( </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    ax, </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    sqrt(ay * ay + az * az) </p><p style="line-height:normal;margin-bottom:0;white-space:pre">  ) * 180.0 / PI; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">} </p><p style="line-height:normal;margin-bottom:0;white-space:pre"></p><p style="line-height:normal;margin-bottom:0;white-space:pre">float calculateRoll(float ax, float ay, float az) { </p><p style="line-height:normal;margin-bottom:0;white-space:pre">  return atan2( </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    ay, </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    sqrt(ax * ax + az * az) </p><p style="line-height:normal;margin-bottom:0;white-space:pre">  ) * 180.0 / PI; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">}</p><p style="line-height:normal;margin-bottom:0;white-space:pre">​</p><p style="line-height:normal;margin-bottom:0;white-space:pre">...</p><p style="line-height:normal;margin-bottom:0;white-space:pre">if (upperPitch &gt; forwardThreshold) { </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    return &quot;FORWARD_FALL_RISK&quot;; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">} </p><p style="line-height:normal;margin-bottom:0;white-space:pre"></p><p style="line-height:normal;margin-bottom:0;white-space:pre">if (upperPitch &lt; backwardThreshold) { </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    return &quot;BACKWARD_FALL_RISK&quot;; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">} </p><p style="line-height:normal;margin-bottom:0;white-space:pre"></p><p style="line-height:normal;margin-bottom:0;white-space:pre">if (abs(upperRoll) &gt; sideThreshold) { </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    return &quot;SIDE_FALL_RISK&quot;; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">} </p><p style="line-height:normal;margin-bottom:0;white-space:pre"></p><p style="line-height:normal;margin-bottom:0;white-space:pre">if (abs(kneeAngle) &gt; kneeRiskThreshold) { </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    return &quot;KNEE_INSTABILITY&quot;; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">}</p><p style="line-height:normal;margin-bottom:0;white-space:pre">​</p><p style="line-height:normal;margin-bottom:0;white-space:pre">...</p><p style="line-height:normal;margin-bottom:0;white-space:pre">bool shouldLock = false; </p><p style="line-height:normal;margin-bottom:0;white-space:pre"></p><p style="line-height:normal;margin-bottom:0;white-space:pre">if ( </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    footLoaded &amp;&amp; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    fallState != &quot;NORMAL&quot; </p><p style="line-height:normal;margin-bottom:0;white-space:pre">) { </p><p style="line-height:normal;margin-bottom:0;white-space:pre">    shouldLock = true; </p><p style="line-height:normal;white-space:pre">} </p></div>
+<div style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:72px;line-height:0;left:286px;font-size:10px;color:white;top:74px;width:151px;white-space:pre-wrap" data-node-id="2370:158"><p style="line-height:normal;margin-bottom:0">if (shouldLock) { </p><p style="line-height:normal;margin-bottom:0">    kneeServo.write(lockAngle); </p><p style="line-height:normal;margin-bottom:0">} </p><p style="line-height:normal;margin-bottom:0">else { </p><p style="line-height:normal;margin-bottom:0">    kneeServo.write(releaseAngle); </p><p style="line-height:normal">}</p></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:284px;color:#0d34e9;font-size:14px;top:191px;white-space:nowrap" data-node-id="2945:58">Testing &amp; Installation</p>
+<div style="position:absolute;border-color:1.6px;border-style:solid;border-color:white;height:146px;left:274px;top:422px;width:185px" data-node-id="2945:47" data-name="image 198"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:100.25%;left:0;max-width:none;top:-0.12%;width:105.9%" src="../assets/kinx/p5-Image198.png" ></div></div>
+<div style="position:absolute;border-color:1.6px;border-style:solid;border-color:white;height:100px;left:274px;top:214px;width:134px" data-node-id="2945:54" data-name="image 199"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-Image199.png" ></div>
+<div style="position:absolute;border-color:1.6px;border-style:solid;border-color:white;height:108px;left:314px;top:305px;width:145px" data-node-id="2945:45" data-name="image 197"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-Image197.png" ></div>
+<div style="position:absolute;background:#0d34e9;height:21px;left:274px;top:188px;width:4px" data-node-id="2945:59"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:122px;color:#ffe500;font-size:12px;top:430px;white-space:nowrap" data-node-id="2370:157">
+        Fall risk assessment logic
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:302px;color:#ffe500;font-size:12px;top:154px;white-space:nowrap" data-node-id="2370:164">
+        Main decision-making logic
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:154px;color:#ffe500;font-size:12px;top:211px;white-space:nowrap" data-node-id="2370:163">
+        Posture calculation
+      </p>
+<div style="position:absolute;border-width:1px;border-color:#ffe500;border-style:solid;height:22px;left:150px;top:207px;width:112px" data-node-id="2370:165"></div>
+<div style="position:absolute;border-width:1px;border-color:#ffe500;border-style:solid;height:22px;left:117px;top:426px;width:145px" data-node-id="2370:166"></div>
+<div style="position:absolute;border-width:1px;border-color:#ffe500;border-style:solid;height:22px;left:297px;top:150px;width:157px" data-node-id="2370:167"></div></div></div><figcaption><span>Arduino & installation</span><button class="expand-figure" aria-label="放大：Arduino & installation" type="button">放大图文 ↗</button></figcaption></figure>
+<figure class="source-figure" data-width="405" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:405px;height:594px"><p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:13px;font-size:16px;color:black;top:57px;white-space:nowrap" data-node-id="2286:1554">
+        Setup
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:13px;font-size:21px;color:black;top:26px;white-space:nowrap" data-node-id="2361:133">
+        Experimental
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:42px;line-height:normal;left:13px;font-size:12px;color:black;top:80px;width:407px" data-node-id="2361:132">
+        The experiment collected data on the normal walking and the critical threshold for falling, which was used to provide the AI with the basis for body posture classification.
+      </p>
+<div style="position:absolute;height:126px;left:13px;top:442px;width:232px" data-node-id="2346:62" data-name="image 47"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:114.94%;left:0;max-width:none;top:-6.79%;width:100.06%" src="../assets/kinx/p5-Image47.png" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:23px;color:#0d34e9;font-size:14px;top:420px;white-space:nowrap" data-node-id="2359:110">
+        Integral process
+      </p>
+<div style="position:absolute;border-color:#140bf0;border-color:0.4px;border-style:solid;height:116px;left:250px;top:433px;width:139px" data-node-id="2944:38" data-name="image 196"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-Image196.png" ></div>
+<div style="position:absolute;background:#0d34e9;height:21px;left:13px;top:417px;width:4px" data-node-id="2944:35"></div>
+<div style="position:absolute;border-color:1.6px;border-style:solid;border-color:white;height:126px;left:236px;top:127px;width:159px" data-node-id="2364:140"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:146.46%;left:0;max-width:none;top:-39.9%;width:100%" src="../assets/kinx/p5-Rectangle9588.png" ></div></div>
+<div style="position:absolute;border-color:1.6px;border-style:solid;border-color:white;height:149px;left:236px;top:261px;width:159px" data-node-id="2364:141"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-Rectangle9589.png" ></div>
+<div style="position:absolute;background:white;height:281px;left:18px;top:132px;width:215px" data-node-id="2921:35"></div>
+<div style="position:absolute;border-color:1.6px;border-style:solid;border-color:white;height:283px;left:13px;top:127px;width:218px" data-node-id="2902:23"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-Rectangle9694.png" ></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:250px;font-size:12px;color:black;top:554px;white-space:nowrap" data-node-id="2944:41">
+        CSV data entry
+      </p>
+<div style="position:absolute;background:white;height:12px;left:192px;top:395px;width:36px" data-node-id="2922:37"></div>
+<div style="position:absolute;background:white;height:12px;left:346px;top:238px;width:46px" data-node-id="2923:40"></div>
+<div style="position:absolute;background:white;height:12px;left:356px;top:395px;width:36px" data-node-id="2923:42"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:195px;color:#0d34e9;font-size:8px;top:397px;white-space:nowrap" data-node-id="2922:38">
+        Walking
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:350px;color:#0d34e9;font-size:8px;top:239px;white-space:nowrap" data-node-id="2923:41">
+        Unbalance
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:361px;color:#0d34e9;font-size:8px;top:396px;white-space:nowrap" data-node-id="2923:43">
+        Crouch
+      </p>
+<div style="position:absolute;border-width:1px;border-color:#0d34e9;border-style:solid;height:37px;left:15px;top:528px;width:115px" data-node-id="2944:42"></div>
+<div style="position:absolute;height:38px;left:130px;top:508px;width:126px" data-node-id="2944:43"><div style="position:absolute;inset:0 0 -1.32% 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p5-Vector444.svg" ></div></div></div></div><figcaption><span>Experimental setup</span><button class="expand-figure" aria-label="放大：Experimental setup" type="button">放大图文 ↗</button></figcaption></figure>
+<figure class="source-figure wide" data-width="814" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:814px;height:594px"><p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;height:23.112px;line-height:normal;left:9px;font-size:16px;color:black;top:57px;width:176px" data-node-id="2285:1505">
+        Data
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:623px;font-size:12px;color:black;top:379px;white-space:nowrap" data-node-id="2372:220">
+        Threshold
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:9px;font-size:12px;color:black;top:80px;white-space:nowrap" data-node-id="2372:217">
+        Raw data
+      </p>
+<div style="position:absolute;background:white;border-width:1px;border-color:black;border-style:solid;height:39px;left:446px;border-radius:10px;top:77px;width:141px" data-node-id="2888:125"></div>
+<div style="position:absolute;background:white;border-width:1px;border-color:black;border-style:solid;height:39px;left:606px;border-radius:10px;top:77px;width:155px" data-node-id="2888:126"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:9px;font-size:12px;color:black;top:102px;width:424px" data-node-id="2384:334">
+        The data provided by the sensor will generate two types of data: pitch and roll.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:500;line-height:normal;left:496px;color:#123498;font-size:12px;top:81px;white-space:nowrap" data-node-id="2888:121">
+        IMU × 2
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:500;line-height:normal;left:660px;color:#123498;font-size:12px;top:81px;white-space:nowrap" data-node-id="2888:123">
+        FSR × 3
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:452px;color:#7c7c7c;font-size:12px;top:98px;white-space:nowrap" data-node-id="2888:122">
+        Pitch · Roll · Knee Angle
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:616px;color:#7c7c7c;font-size:12px;top:98px;white-space:nowrap" data-node-id="2888:124">
+        Foot Contact · Gait Phase
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:19px;color:#0d34e9;font-size:14px;top:130px;white-space:nowrap" data-node-id="2891:138">
+        Personal Baseline Calibration
+      </p>
+<div style="position:absolute;background:#0d34e9;height:23px;left:9px;top:126px;width:4px" data-node-id="2891:139"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:9px;color:#7c7c7c;font-size:12px;top:154px;width:779px" data-node-id="2888:119">
+        Each user completes calibration across the following test states to establish a personalized baseline, which is then used to calculate an individualized Risk Score.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:358px;font-size:12px;color:black;top:187px;white-space:nowrap" data-node-id="2891:132">
+        Standing
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:100px;font-size:12px;color:black;top:187px;white-space:nowrap" data-node-id="2891:134">
+        Calibration
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:615px;font-size:12px;color:black;top:183px;white-space:nowrap" data-node-id="2891:133">
+        Walking
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:9px;font-size:12px;color:black;top:379px;white-space:nowrap" data-node-id="2891:137">
+        Controlled Deviation
+      </p>
+<div style="position:absolute;height:13px;left:700px;top:432px;width:15px" data-node-id="2941:90" data-name="image 194"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:1684.62%;left:-500.83%;max-width:none;top:-523.08%;width:1095%" src="../assets/kinx/p5-Image194.png" ></div></div>
+<div style="position:absolute;height:13px;left:700px;top:480px;width:15px" data-node-id="2941:114" data-name="image 195"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:1684.62%;left:-500.83%;max-width:none;top:-523.08%;width:1095%" src="../assets/kinx/p5-Image194.png" ></div></div>
+<div style="position:absolute;background:#140bf0;height:122px;left:12px;top:209px;width:252px" data-node-id="2937:74"></div>
+<div style="position:absolute;background:#140bf0;height:122px;left:12px;top:209px;width:252px" data-node-id="2937:75"></div>
+<div style="position:absolute;background:#140bf0;height:122px;left:12px;top:209px;width:252px" data-node-id="2937:80"></div>
+<div style="position:absolute;background:#140bf0;height:122px;left:12px;top:209px;width:252px" data-node-id="2937:81"></div>
+<div style="position:absolute;background:#140bf0;height:151px;left:13px;top:409px;width:309px" data-node-id="2937:83"></div>
+<div style="position:absolute;background:#140bf0;height:122px;left:272px;top:209px;width:227px" data-node-id="2937:76"></div>
+<div style="position:absolute;background:#140bf0;height:122px;left:506px;top:209px;width:285px" data-node-id="2937:77"></div>
+<div style="position:absolute;background:#d9deec;height:150px;left:9px;top:405px;width:309px" data-node-id="2937:84"></div>
+<div style=";;position:absolute;background:#d9deec;height:122px;left:9px;top:205px;width:252px" data-node-id="2930:67"></div>
+<div style=";;position:absolute;background:#d9deec;height:122px;left:268px;top:205px;width:228px" data-node-id="2930:70"></div>
+<div style=";;position:absolute;background:#d9deec;height:122px;left:503px;top:205px;width:285px" data-node-id="2930:72"></div>
+<div style="position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:123px;left:9px;top:204px;width:252px" data-node-id="2930:44" data-name="01_Calibration_measured 1"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-01CalibrationMeasured1.png" ></div>
+<div style="position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:123px;left:268px;top:204px;width:228px" data-node-id="2930:47" data-name="02_Standing_measured 1"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-02StandingMeasured1.png" ></div>
+<div style="position:absolute;border-width:1px;border-color:#140bf0;border-style:solid;height:123px;left:503px;top:204px;width:285px" data-node-id="2930:49" data-name="03_Walking_literature_schematic 1"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-03WalkingLiteratureSchematic1.png" ></div>
+<div style="position:absolute;border-width:1px;border-color:black;border-style:solid;height:151px;left:9px;top:404px;width:309px" data-node-id="2930:50" data-name="04_Controlled_Deviation_simulated 1"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p5-04ControlledDeviationSimulated1.png" ></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:334px;font-size:12px;color:black;top:379px;white-space:nowrap" data-node-id="2930:51">
+        Processing
+      </p>
+<div style="position:absolute;height:158px;left:334px;top:403px;width:281px" data-node-id="2941:87" data-name="image 193"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:126.04%;left:-3.33%;max-width:none;top:-22.24%;width:106.53%" src="../assets/kinx/p5-Image193.png" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:19px;color:#0d34e9;font-size:14px;top:353px;white-space:nowrap" data-node-id="2930:53">
+        Personalized Instability Risk Score
+      </p>
+<div style="position:absolute;background:#0d34e9;height:23px;left:9px;top:349px;width:4px" data-node-id="2930:54"></div>
+<div style="position:absolute;background:white;border-width:1px;border-color:black;border-style:solid;height:34px;left:623px;border-radius:5px;top:398px;width:165px" data-node-id="2941:92"></div>
+<div style="position:absolute;background:white;border-width:1px;border-color:black;border-style:solid;height:34px;left:623px;border-radius:5px;top:446px;width:165px" data-node-id="2941:104"></div>
+<div style="position:absolute;background:white;border-width:1px;border-color:black;border-style:solid;height:49px;left:623px;border-radius:5px;top:493px;width:165px" data-node-id="2941:109"></div>
+<div style="position:absolute;background:#1a21a0;height:13px;left:633px;top:408px;width:49px" data-node-id="2941:93"></div>
+<div style="position:absolute;background:#1a21a0;height:13px;left:633px;top:456px;width:49px" data-node-id="2941:105"></div>
+<div style="position:absolute;background:#1a21a0;height:13px;left:633px;top:511px;width:49px" data-node-id="2941:110"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:641px;font-size:8px;color:white;top:411px;white-space:nowrap" data-node-id="2941:95">
+        NORMAL
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:639px;font-size:8px;color:white;top:459px;white-space:nowrap" data-node-id="2941:106">
+        WARNING
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:638px;color:#ffe500;font-size:8px;top:514px;white-space:nowrap" data-node-id="2941:111">
+        HIGH_RISK
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:691px;font-size:8px;color:black;top:409px;white-space:nowrap" data-node-id="2941:96">RiskScore &lt; k1</p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:691px;font-size:8px;color:black;top:450px;white-space:nowrap" data-node-id="2941:107">k1 ≤ RiskScore &lt; k2</p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:691px;font-size:8px;color:black;top:497px;white-space:nowrap" data-node-id="2941:112">
+        RiskScore ≥ k2
+      </p>
+<ul style="overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:688px;list-style-type:disc;font-size:6px;color:black;top:412px;white-space:nowrap" data-node-id="2941:97"><li style="margin-bottom:0;margin-inline-start:9px"><span style="line-height:normal">Within personal baseline range</span></li><li style="margin-inline-start:9px"><span style="line-height:normal">Continuous monitoring only</span></li></ul>
+<ul style="overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:688px;list-style-type:disc;font-size:6px;color:black;top:460px;white-space:nowrap" data-node-id="2941:108"><li style="margin-bottom:0;margin-inline-start:9px"><span style="line-height:normal">Mild instability detected</span></li><li style="margin-inline-start:9px"><span style="line-height:normal">Prepare supportive response</span></li></ul>
+<ul style="overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:688px;list-style-type:disc;font-size:6px;color:black;top:507px;white-space:nowrap" data-node-id="2941:113"><li style="margin-bottom:0;margin-inline-start:9px"><span style="line-height:normal">Severe instability detected</span></li><li style="margin-inline-start:9px"><span style="line-height:normal">Trigger servo-driven knee locking</span></li></ul>
+<ul style="overflow-wrap:break-word;position:absolute;display:block;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:0;left:697px;list-style-type:disc;color:#717171;font-size:6px;top:523px;white-space:nowrap" data-node-id="2941:115"><li style="margin-bottom:0;margin-inline-start:9px"><span style="line-height:normal">Servo lock position: 120°</span></li><li style="margin-inline-start:9px"><span style="line-height:normal">Maintain stabilization: 400ms</span></li></ul>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:300;font-style:italic;line-height:normal;left:625px;color:#717171;font-size:8px;top:547px;width:165px" data-node-id="2941:134">k1 and k2 are personalized thresholds derived from each user's baseline data.</p></div></div><figcaption><span>Calibration & risk score</span><button class="expand-figure" aria-label="放大：Calibration & risk score" type="button">放大图文 ↗</button></figcaption></figure></div></section>
+<section class="chapter" id="form" aria-labelledby="heading-form"><header class="chapter-heading"><span class="chapter-number">06 / Physical prototyping</span><h2 id="heading-form">通过实物模型验证构造</h2><p>通过早期模型、膝关节活动和锁止结构，逐步验证构造。</p></header><div class="figure-grid">
+
+<figure class="source-figure" data-width="644" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:644px;height:594px"><div style="position:absolute;height:594px;left:2px;top:0;width:496px" data-node-id="2959:39" data-name="25b7a217f8870b2aad59c34a95067427 8"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:111.52%;left:0;max-width:none;top:-0.03%;width:100%" src="../assets/kinx/p6-25B7A217F8870B2Aad59C34A950674278.png" ></div></div>
+<div style="position:absolute;height:594px;left:483px;top:0;width:161px" data-node-id="2959:40" data-name="25b7a217f8870b2aad59c34a95067427 9"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:111.52%;left:-122.36%;max-width:none;top:-0.03%;width:308.07%" src="../assets/kinx/p6-25B7A217F8870B2Aad59C34A950674278.png" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;height:23.112px;line-height:normal;left:28px;color:#ffe500;font-size:16px;top:57px;width:176px" data-node-id="2285:1547">
+        Physical Prototyping
+      </p>
+<div style="position:absolute;background:#0d34e9;height:139px;left:32px;top:431px;width:108px" data-node-id="2962:87"></div>
+<div style="position:absolute;background:#0d34e9;left:32px;width:108px;height:108px;top:311px" data-node-id="2962:92"></div>
+<div style="position:absolute;background:#0d34e9;left:32px;width:108px;height:108px;top:96px" data-node-id="2962:95"></div>
+<div style="position:absolute;background:#0d34e9;height:150px;left:506px;top:94px;width:115px" data-node-id="2962:90"></div>
+<div style="position:absolute;background:#0d34e9;height:149px;left:506px;top:421px;width:115px" data-node-id="2962:91"></div>
+<div style="position:absolute;background:#0d34e9;height:152px;left:506px;top:255px;width:115px" data-node-id="2962:94"></div>
+<div style="position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:140px;left:28px;top:427px;width:109px" data-node-id="2959:29" data-name="25b7a217f8870b2aad59c34a95067427 2"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:104.29%;left:-0.23%;max-width:none;top:-4.29%;width:100.46%" src="../assets/kinx/p6-25B7A217F8870B2Aad59C34A950674272.png" ></div></div>
+<div style="position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:149px;left:502px;top:92px;width:116px" data-node-id="2959:31" data-name="25b7a217f8870b2aad59c34a95067427 4"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p6-25B7A217F8870B2Aad59C34A950674274.png" ></div>
+<div style="position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:152px;left:502px;top:252px;width:116px" data-node-id="2959:32" data-name="25b7a217f8870b2aad59c34a95067427 5"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:101.97%;left:-0.11%;max-width:none;top:0;width:100.22%" src="../assets/kinx/p6-25B7A217F8870B2Aad59C34A950674275.png" ></div></div>
+<div style="position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:150px;left:502px;top:417px;width:116px" data-node-id="2959:33" data-name="25b7a217f8870b2aad59c34a95067427 6"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p6-25B7A217F8870B2Aad59C34A950674276.png" ></div>
+<div style="position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:108px;left:28px;top:92px;width:109px" data-node-id="2959:20" data-name="f30cd9e8f3cbcab645f6b9774277c07b 1"><div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img loading="lazy" decoding="async" alt="" style="position:absolute;height:218.92%;left:-65.24%;max-width:none;top:-90.81%;width:288.77%" src="../assets/kinx/p6-F30Cd9E8F3Cbcab645F6B9774277C07B1.png" ></div></div>
+<div style="position:absolute;border-color:#0d34e9;border-color:1.6px;border-style:solid;height:108px;left:28px;top:308px;width:109px" data-node-id="2959:23" data-name="f30cd9e8f3cbcab645f6b9774277c07b 4"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p6-F30Cd9E8F3Cbcab645F6B9774277C07B4.png" ></div>
+<div style="position:absolute;height:402px;left:141px;top:116px;width:302px" data-node-id="2959:34" data-name="25b7a217f8870b2aad59c34a95067427 7"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p6-25B7A217F8870B2Aad59C34A950674277.png" ></div>
+<div style="position:absolute;height:94.5px;left:28px;top:208px;width:0" data-node-id="2959:41"><div style="position:absolute;inset:0 -4.62px"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p6-Vector445.svg" ></div></div>
+<div style="position:absolute;display:flex;height:0;align-items:center;justify-content:center;left:156px;top:559px;width:334px" data-node-id="2959:44"><div style="rotate:-90deg;flex:none"><div style="height:334px;position:relative;width:0"><div style="position:absolute;inset:0 -4.62px"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p6-Vector446.svg" ></div></div></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:50px;line-height:normal;left:40px;font-size:10px;color:white;top:245px;width:125px" data-node-id="2959:42">
+        Built an internal frame using PVC sheets, integrated sensors, and refined the outer form with clay.
+      </p>
+<p style="translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:66px;line-height:normal;left:490px;font-size:10px;text-align:right;color:white;top:112px;width:94px" data-node-id="2959:46">
+        A shank-mounted locking mechanism is designed to restrict knee rotation when engaged.
+      </p>
+<p style="translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:50px;line-height:normal;left:490px;font-size:10px;text-align:right;color:white;top:274px;width:94px" data-node-id="2959:48">
+        A movable knee joint allows manual flexion–extension and range-of-motion testing.
+      </p>
+<p style="translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:72px;line-height:normal;left:490px;font-size:10px;text-align:right;color:white;top:439px;width:122px" data-node-id="2959:50">
+        Two IMUs positioned above and below the knee provide motion data to estimate knee flexion angle and inform the proposed locking response.
+      </p>
+<p style="translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:490px;color:#447fff;font-size:12px;text-align:right;top:92px;width:131px" data-node-id="2959:47">
+        Knee Locking
+      </p>
+<p style="translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:490px;color:#447fff;font-size:12px;text-align:right;top:252px;width:131px" data-node-id="2959:49">
+        Knee Articulation
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:40px;color:#447fff;font-size:12px;top:212px;width:131px" data-node-id="2959:52">
+        Early Mock-up Development
+      </p>
+<p style="translate:-100% 0;overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:normal;left:490px;color:#ffe500;font-size:12px;text-align:right;top:417px;width:131px" data-node-id="2959:51">
+        Angle Sensing
+      </p>
+<div style="position:absolute;height:31.5px;left:564px;top:467.5px;width:10.946px" data-node-id="2959:53"><div style="position:absolute;inset:0 -4.57% -1.25% 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p6-Vector447.svg" ></div></div>
+<div style="position:absolute;height:15px;left:547px;top:308px;width:23.156px" data-node-id="2962:54"><div style="position:absolute;inset:-3.33% -17.72% -3.33% -2.16%"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p6-Vector448.svg" ></div></div>
+<div style="position:absolute;height:11px;left:582px;top:137px;width:7px" data-node-id="2962:55"><div style="position:absolute;inset:-1.95% -4.82% 0 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p6-Vector449.svg" ></div></div></div></div><figcaption><span>Physical prototyping</span><button class="expand-figure" aria-label="放大：Physical prototyping" type="button">放大图文 ↗</button></figcaption></figure></div></section>
+<section class="chapter" id="outcomes" aria-labelledby="heading-outcomes"><header class="chapter-heading"><span class="chapter-number">07 / Outcomes</span><h2 id="heading-outcomes">KINX：模块化的辅助义肢</h2><p>双 IMU、足底压力检测与伺服驱动的膝关节锁止，构成这套原型的核心。爆炸图呈现各模块的关系。</p></header><div class="figure-grid"><figure class="source-figure" data-width="706" data-height="594"><div class="figure-window"><div class="figma-board" lang="en" style="width:706px;height:594px"><div style="position:absolute;background:#010101;height:594px;left:0;top:0;width:706px" data-node-id="2971:105"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:normal;left:26px;font-size:21px;color:white;top:26px;white-space:nowrap" data-node-id="2285:1496">
+        OUTCOMES
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:normal;left:39px;font-size:16px;color:white;top:59px;white-space:nowrap" data-node-id="2977:118">
+        Design Features
+      </p>
+<div style="position:absolute;left:102.66px;width:378.068px;height:378.068px;top:180.55px" data-node-id="2981:147"><img loading="lazy" decoding="async" alt="" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%" src="../assets/kinx/p7-Group33434.svg" ></div>
+<div style="position:absolute;height:483px;left:26px;top:85px;width:510px" data-node-id="2979:127" data-name="image 206"><img loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;max-width:none;object-position:bottom;pointer-events:none;width:100%;height:100%" src="../assets/kinx/p7-Image206.png" ></div>
+<div style="position:absolute;background:white;height:28px;left:26px;top:55px;width:4px" data-node-id="2977:120"></div>
+<div style="position:absolute;height:333.279px;left:189.22px;top:221.22px;width:291.779px" data-node-id="2981:155"><div style="position:absolute;inset:-0.48% -0.55% -0.48% 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p7-Group33435.svg" ></div></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;height:28px;line-height:normal;left:242px;font-size:12px;color:white;top:88px;width:445px" data-node-id="2986:156">
+        A modular prosthetic system integrating motion sensing, plantar pressure monitoring, and a servo-driven knee locking mechanism.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:490px;font-size:12px;color:white;top:215px;white-space:nowrap" data-node-id="2989:157">
+        Upper IMU (MPU6050)
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:490px;color:#aaaba6;font-size:10px;top:230px;white-space:nowrap" data-node-id="2989:163">
+        Tracks upper-segment motion and orientation.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:273px;color:#aaaba6;font-size:10px;top:153px;white-space:nowrap" data-node-id="2989:177">
+        Dual IMUs
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:434px;color:#aaaba6;font-size:10px;top:153px;white-space:nowrap" data-node-id="2989:180">
+        FSR × 3
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:580px;color:#aaaba6;font-size:10px;top:153px;white-space:nowrap" data-node-id="2989:181">
+        Servo + Pawl
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:490px;color:#aaaba6;font-size:10px;top:407px;width:197px" data-node-id="2989:164">
+        A servo-driven pawl engages the locking disc to restrict knee rotation.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:287px;color:#aaaba6;font-size:10px;top:559px;white-space:nowrap" data-node-id="2989:165">
+        Detects foot loading and gait phases.
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:490px;font-size:12px;color:white;top:391px;white-space:nowrap" data-node-id="2989:158">
+        Knee Locking Mechanism
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:478px;font-size:12px;color:white;top:490px;white-space:nowrap" data-node-id="2989:159">
+        Lower IMU (MPU6050)
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:449px;font-size:12px;color:white;top:509px;white-space:nowrap" data-node-id="2989:160">
+        Control Unit (Arduino UNO)
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:490px;font-size:12px;color:white;top:528px;white-space:nowrap" data-node-id="2989:161">
+        Battery Module
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:normal;left:287px;font-size:12px;color:white;top:544px;white-space:nowrap" data-node-id="2989:162">
+        FSR × 3 (Plantar Sensors)
+      </p>
+<div style="position:absolute;background:#0d34e9;height:17px;left:242px;border-radius:20px;top:129px;width:108px" data-node-id="2989:166"></div>
+<div style="position:absolute;height:0;left:337.5px;top:137px;width:50.5px" data-node-id="2989:182"><div style="position:absolute;inset:-0.5px 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p7-Vector462.svg" ></div></div>
+<div style="position:absolute;height:0;left:511px;top:137px;width:47px" data-node-id="2989:184"><div style="position:absolute;inset:-2.89px 0"><img loading="lazy" decoding="async" alt="" style="display:block;max-width:none;width:100%;height:100%" src="../assets/kinx/p7-Vector463.svg" ></div></div>
+<div style="position:absolute;background:#0d34e9;height:17px;left:388px;border-radius:20px;top:129px;width:125px" data-node-id="2989:171"></div>
+<div style="position:absolute;background:#0d34e9;height:17px;left:558px;border-radius:20px;top:129px;width:99px" data-node-id="2989:178"></div>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:500;line-height:normal;left:254px;font-size:12px;color:white;top:131px;white-space:nowrap" data-node-id="2989:167">
+        Motion Sensing
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:500;line-height:normal;left:402px;font-size:12px;color:white;top:131px;white-space:nowrap" data-node-id="2989:172">
+        Pressure Detection
+      </p>
+<p style="overflow-wrap:break-word;position:absolute;font-family:Arial,Helvetica,sans-serif;font-weight:500;line-height:normal;left:572px;font-size:12px;color:white;top:131px;white-space:nowrap" data-node-id="2989:179">
+        Knee Locking
+      </p></div></div><figcaption><span>Exploded view & design features</span><button class="expand-figure" aria-label="放大：Exploded view & design features" type="button">放大图文 ↗</button></figcaption></figure></div></section><footer class="case-end"><p>Thank you for reading.</p><a href="/projects/kinx">← 返回 Projects，继续看其他作品</a><a href="#top">回到顶部 ↑</a></footer></div></main>
+<dialog id="figure-dialog" aria-labelledby="dialog-title"><header class="dialog-toolbar"><h2 id="dialog-title">图文细节</h2><div class="zoom-controls"><button id="zoom-out" aria-label="缩小">−</button><output id="zoom-label">100%</output><button id="zoom-in" aria-label="放大">＋</button><button id="zoom-fit">适合窗口</button></div><button id="close-dialog" aria-label="关闭放大图文">关闭 ×</button></header><div class="dialog-scroll" tabindex="0" aria-label="可滚动的放大图文"><div class="dialog-stage"></div></div><p class="dialog-help">用缩放按钮调整大小，滚动查看细节；按 Esc 退出。</p></dialog></body></html>
