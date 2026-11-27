@@ -1,6 +1,6 @@
 import type { Text } from '../lang'
 export type Note = { date: string; title: Text; body: Text }
-export const portrait = {src:'/celia/celia.png',alt:'Celia Chen'}
+export const portrait = {src:'/celia/celia.png.webp',alt:'Celia Chen'}
 export const notes: Note[] = [
   {
     "date": "2026-11-20",

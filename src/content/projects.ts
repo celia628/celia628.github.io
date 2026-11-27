@@ -75,12 +75,12 @@ export const allProjects: Project[] = [
       "en": "Exploring instability sensing and knee assistance through a wearable prosthesis."
     },
     "cover": {
-      "src": "/celia/hardware.png",
+      "src": "/celia/hardware.png.webp",
       "alt": "KINX"
     },
     "slides": [
       {
-        "src": "/case-studies/assets/kinx/hero-prosthesis-cutout-v1.png",
+        "src": "/case-studies/assets/kinx/hero-prosthesis-cutout-v1.png.webp",
         "alt": "KINX 义肢造型",
         "title": {
           "zh": "让每一次出发，多一点信心",
@@ -133,7 +133,7 @@ export const allProjects: Project[] = [
       "en": "Connect learning materials, knowledge points, source-based self-tests and feedback."
     },
     "cover": {
-      "src": "/celia/recall.png",
+      "src": "/celia/recall.png.webp",
       "alt": "RECALL"
     },
     "slides": [],
@@ -170,12 +170,12 @@ export const allProjects: Project[] = [
       "en": "Bringing rider experience, AI voice interaction and geographic information into delivery decisions."
     },
     "cover": {
-      "src": "/celia/systems.png",
+      "src": "/celia/systems.png.webp",
       "alt": "MEDIATION"
     },
     "slides": [
       {
-        "src": "/celia/rider-route.png",
+        "src": "/celia/rider-route.png.webp",
         "alt": "MEDIATION 1",
         "title": {
           "zh": "路线与空间",
@@ -187,7 +187,7 @@ export const allProjects: Project[] = [
         }
       },
       {
-        "src": "/celia/rider-voice.png",
+        "src": "/celia/rider-voice.png.webp",
         "alt": "MEDIATION 2",
         "title": {
           "zh": "语音交互",
@@ -199,7 +199,7 @@ export const allProjects: Project[] = [
         }
       },
       {
-        "src": "/celia/rider-orders.png",
+        "src": "/celia/rider-orders.png.webp",
         "alt": "MEDIATION 3",
         "title": {
           "zh": "配送协作",
@@ -243,7 +243,7 @@ export const allProjects: Project[] = [
       "en": "KOC research, campaign planning and review for a summer learning check-in campaign."
     },
     "cover": {
-      "src": "/celia/growth.png",
+      "src": "/celia/growth.png.webp",
       "alt": "暑假先学30天再说"
     },
     "slides": [],
@@ -278,7 +278,7 @@ export const allProjects: Project[] = [
       "en": "Model evaluation and selection, and multi-turn dialogue strategy for the Xiao P voice assistant."
     },
     "cover": {
-      "src": "/celia/ai.png",
+      "src": "/celia/ai.png.webp",
       "alt": "小鹏 · 小P"
     },
     "slides": [],
@@ -322,7 +322,7 @@ export const allProjects: Project[] = [
       "en": "Using data analysis to understand relocation, changes in social circles and adaptation."
     },
     "cover": {
-      "src": "/celia/relocation.png",
+      "src": "/celia/relocation.png.webp",
       "alt": "迁居适应"
     },
     "slides": [],
@@ -357,7 +357,7 @@ export const allProjects: Project[] = [
       "en": "Recruitment, community communication, materials and on-site coordination for a brand anniversary event."
     },
     "cover": {
-      "src": "/celia/growth.png",
+      "src": "/celia/growth.png.webp",
       "alt": "品牌周年线下活动"
     },
     "slides": [],
@@ -392,7 +392,7 @@ export const allProjects: Project[] = [
       "en": "Creator selection, script collaboration and content review on TikTok and Instagram."
     },
     "cover": {
-      "src": "/celia/growth.png",
+      "src": "/celia/growth.png.webp",
       "alt": "Vita Mahjong"
     },
     "slides": [],
@@ -428,7 +428,7 @@ export const allProjects: Project[] = [
       "en": "Scripts, storyboards, AI generation and content experiments for miniature character CC."
     },
     "cover": {
-      "src": "/celia/bubblucc.png",
+      "src": "/celia/bubblucc.png.webp",
       "alt": "Bubblucc"
     },
     "slides": [],
@@ -464,7 +464,7 @@ export const allProjects: Project[] = [
       "en": "Exploring historic district renewal through urban culture and public space."
     },
     "cover": {
-      "src": "/celia/jingshan.png",
+      "src": "/celia/jingshan.png.webp",
       "alt": "景山历史街区更新"
     },
     "slides": [],
