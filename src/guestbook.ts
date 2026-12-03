@@ -23,7 +23,12 @@ export async function refreshNotes() {
   emit()
 }
 export async function sendNote(draft: NoteDraft) {
-  const response = await fetch(notesEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(draft) })
+  let response: Response
+  try {
+    response = await fetch(notesEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(draft) })
+  } catch {
+    throw Error('暂时连接不到留言服务，你的文字仍保留在这里。请稍后查看留言是否已保存，再决定是否重试。')
+  }
   if (!response.headers.get('content-type')?.includes('application/json')) throw Error('留言服务暂时不可用，你的文字仍保留在这里。')
   const data = await response.json()
   if (!response.ok) throw Error(data.error || '发送失败，请重试。')

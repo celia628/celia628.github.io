@@ -4,6 +4,7 @@ dist
 .claude/worktrees/
 public/projects/*/film.mp4
 .wrangler
+.netlify/
 .local-preview/
 .env
 .env.*

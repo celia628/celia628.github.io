@@ -3,12 +3,13 @@
 - `portfolio-v3`: React / Vite source and deployment tools.
 - `main`: built static website for https://celia628.github.io/.
 - Visitor notes: separate Cloudflare Worker with persistent D1 storage.
-- Production notes origin: `https://celia-portfolio-notes.jaxxi628.workers.dev`.
+- Browser notes origin: `https://celia628-notes.netlify.app`.
+- Upstream notes origin (same D1 database): `https://celia-portfolio-notes.jaxxi628.workers.dev`.
 - Old Git commits remain available for rollback. Local preview notes, browser profiles and credentials are never published.
 
 ## Build the website
 
-Use Node 22.12+ and run `npm ci`. Set `VITE_NOTES_API_URL` to the deployed notes Worker's HTTPS origin, without a trailing slash.
+Use Node 22.12+ and run `npm ci`. Set `VITE_NOTES_API_URL=https://celia628-notes.netlify.app` (without a trailing slash).
 
 ```sh
 npm run check
@@ -29,3 +30,9 @@ npx wrangler deploy --config wrangler.notes.jsonc
 `wrangler.jsonc` is the original optional static-host template; the GitHub Pages release does not use it.
 
 The API permits the production website origin, validates requests, uses parameterized SQL and a per-IP Worker rate limiter. Manage notes through the Cloudflare D1 console; no administrative credentials are exposed to the browser.
+
+## Optional Netlify notes gateway
+
+`server/netlify-notes` is a separate deployable Netlify project. Its `/api/notes` function forwards GET and POST to the existing Worker and D1 database. It never initializes, imports, clears or deletes database records. No automatic POST retries are used, because a timed-out response may already have been saved. The upstream Worker rate limit remains active; visitors through this gateway may share an upstream IP quota.
+
+Deploy from that directory with Netlify CLI after account authorization. Before changing `VITE_NOTES_API_URL`, verify the deployed address without a proxy, CORS preflight from `https://celia628.github.io`, and existing-note IDs via read-only checks. Then build the GitHub Pages frontend using the verified Netlify HTTPS origin. Keep the original Worker endpoint available for rollback. Never create test notes in production without arranging cleanup of those exact test IDs.
